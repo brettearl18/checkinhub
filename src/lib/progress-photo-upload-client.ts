@@ -2,6 +2,7 @@ import {
   MAX_PHOTO_PICK_BYTES,
   PhotoPrepareError,
   resizeImageForUpload,
+  shouldSkipClientResize,
   yieldForUiPaint,
 } from "@/lib/resize-image-for-upload";
 
@@ -38,41 +39,51 @@ export async function uploadProgressPhotoDirect(options: {
   fetchWithAuth: FetchWithAuth;
   /** Default: client portal. Coach backfill passes a client-scoped path. */
   apiBase?: string;
+  /** Optional UI status updates (Preparing / Uploading / Saving). */
+  onStatus?: (status: string) => void;
 }): Promise<ProgressPhotoUploadResult> {
-  const { file, meta, fetchWithAuth } = options;
+  const { file, meta, fetchWithAuth, onStatus } = options;
   const apiBase = options.apiBase ?? "/api/client/progress-images";
 
   if (file.size > MAX_PHOTO_PICK_BYTES) {
     throw new PhotoPrepareError("Photo is too large (max 20 MB). Please choose a smaller photo.");
   }
 
+  onStatus?.("Preparing…");
+  // Paint status before any file work (critical on iOS Safari).
   await yieldForUiPaint();
+  await new Promise<void>((r) => setTimeout(r, 50));
 
-  // Best effort: shrink on device when Safari can decode it. If that fails
-  // (common with HEIC / huge Pro photos), upload the original for server processing.
   let uploadBlob: Blob = file;
   let contentType = file.type || "application/octet-stream";
   let fileName = file.name || "photo.jpg";
-  try {
-    const prepared = await resizeImageForUpload(file);
-    uploadBlob = prepared;
-    contentType = prepared.type || "image/jpeg";
-    fileName = prepared.name || "photo.jpg";
-  } catch {
-    // Keep original; server will convert/resize.
-    if (!contentType || contentType === "application/octet-stream") {
-      const lower = fileName.toLowerCase();
-      if (lower.endsWith(".heic")) contentType = "image/heic";
-      else if (lower.endsWith(".heif")) contentType = "image/heif";
-      else if (lower.endsWith(".png")) contentType = "image/png";
-      else if (lower.endsWith(".webp")) contentType = "image/webp";
-      else contentType = "image/jpeg";
+
+  // iPhone/iPad + HEIC + large files: never decode in the browser (freezes Safari).
+  const useOriginal = shouldSkipClientResize(file);
+  if (!useOriginal) {
+    try {
+      const prepared = await resizeImageForUpload(file);
+      uploadBlob = prepared;
+      contentType = prepared.type || "image/jpeg";
+      fileName = prepared.name || "photo.jpg";
+    } catch {
+      // Keep original; server will convert/resize.
     }
+  }
+
+  if (!contentType || contentType === "application/octet-stream") {
+    const lower = fileName.toLowerCase();
+    if (lower.endsWith(".heic")) contentType = "image/heic";
+    else if (lower.endsWith(".heif")) contentType = "image/heif";
+    else if (lower.endsWith(".png")) contentType = "image/png";
+    else if (lower.endsWith(".webp")) contentType = "image/webp";
+    else contentType = "image/jpeg";
   }
 
   const origins =
     typeof window !== "undefined" ? [window.location.origin, ...APP_ORIGINS] : APP_ORIGINS;
 
+  onStatus?.("Starting upload…");
   const startRes = await fetchWithAuth(`${apiBase}/direct`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -100,6 +111,7 @@ export async function uploadProgressPhotoDirect(options: {
     storagePath: string;
   };
 
+  onStatus?.("Uploading photo…");
   const putRes = await fetch(start.uploadUrl, {
     method: "PUT",
     headers: { "Content-Type": contentType },
@@ -111,6 +123,7 @@ export async function uploadProgressPhotoDirect(options: {
     );
   }
 
+  onStatus?.("Saving…");
   const completeRes = await fetchWithAuth(`${apiBase}/direct`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

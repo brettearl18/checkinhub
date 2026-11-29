@@ -2,13 +2,18 @@
  * Browser-only best-effort shrink before upload.
  * Direct Storage upload is the source of truth for large/HEIC iPhone photos;
  * this path only speeds things up when Safari can decode the file cheaply.
+ *
+ * iPhone/iPad: never decode in the browser — Pro/HEIC photos freeze Safari.
+ * Upload the original and let the server convert/resize.
  */
 
 export const MAX_PHOTO_PICK_BYTES = 20 * 1024 * 1024;
 
-/** Shown on file inputs so iPhone Photos (incl. HEIC) is offered. */
-export const PHOTO_FILE_ACCEPT =
-  "image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/*";
+/**
+ * Keep accept simple — long MIME lists have caused iOS Photos picker freezes.
+ * HEIC still comes through as image/* from the Photos app.
+ */
+export const PHOTO_FILE_ACCEPT = "image/*";
 
 const MAX_LONG_EDGE_PX = 1600;
 const SKIP_RESIZE_UNDER_BYTES = 1.5 * 1024 * 1024;
@@ -32,7 +37,7 @@ export function yieldForUiPaint(): Promise<void> {
       });
       return;
     }
-    setTimeout(resolve, 0);
+    setTimeout(resolve, 50);
   });
 }
 
@@ -41,6 +46,27 @@ function isHeicLike(file: File): boolean {
   if (type.includes("heic") || type.includes("heif")) return true;
   const name = (file.name || "").toLowerCase();
   return name.endsWith(".heic") || name.endsWith(".heif");
+}
+
+/** True on iPhone / iPad (incl. iPadOS desktop UA). */
+export function isAppleMobileDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/i.test(ua)) return true;
+  // iPadOS 13+ can report as MacIntel with touch
+  return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+}
+
+/**
+ * Skip in-browser decode/resize when it tends to freeze Safari or OOM Pro photos.
+ * Caller should upload the original for server-side processing instead.
+ */
+export function shouldSkipClientResize(file: File): boolean {
+  if (isHeicLike(file)) return true;
+  if (isAppleMobileDevice()) return true;
+  // Large desktop picks are safer on the server too
+  if (file.size > 4 * 1024 * 1024) return true;
+  return false;
 }
 
 async function decodeDownscaled(
@@ -124,9 +150,9 @@ export async function resizeImageForUpload(file: File): Promise<File> {
   if (file.size > MAX_PHOTO_PICK_BYTES) {
     throw new PhotoPrepareError("Photo is too large (max 20 MB). Please choose a smaller photo.");
   }
-  // Let the server handle HEIC — decoding it in Safari is unreliable and can freeze.
-  if (isHeicLike(file)) {
-    throw new PhotoPrepareError("HEIC needs server processing");
+  // Never decode on iPhone/iPad or HEIC — that path freezes Safari on Pro photos.
+  if (shouldSkipClientResize(file)) {
+    throw new PhotoPrepareError("Needs server processing");
   }
   if (file.type === "image/gif") return file;
   if (file.size <= SKIP_RESIZE_UNDER_BYTES && PASSTHROUGH_TYPES.has(file.type)) return file;

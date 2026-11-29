@@ -15,6 +15,7 @@ import { uploadProgressPhotoDirect } from "@/lib/progress-photo-upload-client";
 import {
   PHOTO_FILE_ACCEPT,
   photoUploadCatchMessage,
+  yieldForUiPaint,
 } from "@/lib/resize-image-for-upload";
 import { formatProgressPhotoDate } from "@/lib/progress-photo-dates";
 import { todayPerth } from "@/lib/perth-date";
@@ -62,6 +63,7 @@ export default function ProgressPhotosPage() {
   const [list, setList] = useState<ProgressImage[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState<string | null>(null);
   const [authError, setAuthError] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [imageType, setImageType] = useState("after_front");
@@ -135,6 +137,7 @@ export default function ProgressPhotosPage() {
     setBaselineUploading(true);
     setBaselineError(null);
     setBaselineSuccess(null);
+    await yieldForUiPaint();
     try {
       await uploadProgressPhotoDirect({
         file: input.files[0]!,
@@ -166,7 +169,10 @@ export default function ProgressPhotosPage() {
     if (!input?.files?.length) return;
     const file = input.files[0];
     setUploading(true);
+    setUploadStatus("Preparing…");
     setError(null);
+    // Let Safari paint the disabled button before any file work.
+    await yieldForUiPaint();
     try {
       await uploadProgressPhotoDirect({
         file,
@@ -175,6 +181,7 @@ export default function ProgressPhotosPage() {
           caption: caption.trim() || null,
         },
         fetchWithAuth,
+        onStatus: setUploadStatus,
       });
       setCaption("");
       input.value = "";
@@ -188,6 +195,7 @@ export default function ProgressPhotosPage() {
       setError(photoUploadCatchMessage(err));
     } finally {
       setUploading(false);
+      setUploadStatus(null);
     }
   };
 
@@ -289,11 +297,11 @@ export default function ProgressPhotosPage() {
               </p>
             )}
             <Button type="submit" disabled={uploading}>
-              {uploading ? "Uploading photo…" : "Save current photo"}
+              {uploading ? uploadStatus || "Uploading…" : "Save current photo"}
             </Button>
             {uploading && (
               <p className="text-xs text-stone-500">
-                Large iPhone photos can take a little longer. Keep this screen open.
+                iPhone photos upload as-is and are processed on our servers — keep this screen open.
               </p>
             )}
           </form>
@@ -315,7 +323,19 @@ export default function ProgressPhotosPage() {
         />
       )}
 
-      {!loading && list.length > 0 && (
+      {/* Unmount gallery while uploading — frees iPhone memory for large HEIC/Pro files. */}
+      {uploading && list.length > 0 && (
+        <Card className="vana-card p-6 text-center">
+          <p className="text-sm font-medium text-stone-700">
+            {uploadStatus || "Uploading…"}
+          </p>
+          <p className="mt-1 text-xs text-stone-500">
+            Gallery paused until your photo finishes saving.
+          </p>
+        </Card>
+      )}
+
+      {!loading && !uploading && list.length > 0 && (
         <Card className="vana-card overflow-hidden p-4 sm:p-6">
           <div className="mb-5 border-b border-stone-200/80 pb-4">
             <h2 className="font-display text-lg font-medium text-stone-800">Your progress</h2>
