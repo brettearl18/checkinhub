@@ -8,7 +8,7 @@ import {
   HEALTH_ASSESSMENT_RESPONSES,
   type HealthAssessmentAnswers,
 } from "@/lib/health-assessment/types";
-import { getHealthAssessmentTitle } from "@/lib/health-assessment/female-form-spec";
+import { notifyCoachHealthAssessmentSubmitted } from "@/lib/health-assessment/notify-coach";
 
 /**
  * POST /api/client/health-assessment/submit
@@ -88,28 +88,19 @@ export async function POST(request: Request) {
     .join(" ")
     .trim() || "A client";
 
-  try {
-    const coachUserId =
-      typeof clientData.coachId === "string" ? (clientData.coachId as string) : null;
-    if (coachUserId) {
-      await db.collection("notifications").add({
-        userId: coachUserId,
-        type: "health_assessment_submitted",
-        title: "Health assessment submitted",
-        message: `${clientName} completed their ${getHealthAssessmentTitle()}.`,
-        actionUrl: `/coach/clients/${clientId}/health-assessment`,
-        metadata: {
-          assignmentId: open.assignment.id,
-          responseId,
-          clientId,
-          formKey: HEALTH_ASSESSMENT_FORM_KEY,
-        },
-        isRead: false,
-        createdAt: now,
+  if (coachId) {
+    try {
+      await notifyCoachHealthAssessmentSubmitted({
+        db,
+        clientId,
+        coachId,
+        clientName,
+        assignmentId: open.assignment.id,
+        responseId,
       });
+    } catch (err) {
+      console.error("[health-assessment/submit] coach notification failed (non-fatal):", err);
     }
-  } catch (err) {
-    console.error("[health-assessment/submit] coach notification failed (non-fatal):", err);
   }
 
   return NextResponse.json({

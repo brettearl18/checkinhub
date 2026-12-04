@@ -865,24 +865,22 @@ export default function CoachClientSettingsPage() {
                     ? "Resend email"
                     : "Send Health Assessment"}
               </Button>
-              {healthAssessment?.assignment?.status === "completed" && (
+              {healthAssessment?.assignment && (
                 <Link
                   href={`/coach/clients/${clientId}/health-assessment`}
-                  className="text-sm font-medium text-[var(--color-primary)] hover:underline"
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-4 text-sm font-medium text-[var(--color-primary)] hover:bg-[var(--color-primary-subtle)]"
                 >
-                  View submission →
+                  {healthAssessment.assignment.status === "completed"
+                    ? "View submitted form →"
+                    : "View form / progress →"}
                 </Link>
               )}
-              {healthAssessment?.assignment &&
-                healthAssessment.assignment.status !== "completed" && (
-                  <Link
-                    href={`/coach/clients/${clientId}/health-assessment`}
-                    className="text-sm text-[var(--color-text-muted)] hover:underline"
-                  >
-                    View status
-                  </Link>
-                )}
             </div>
+            {healthAssessment?.assignment?.status === "completed" && (
+              <p className="mt-3 text-sm text-[var(--color-text-muted)]">
+                Submitted answers are available on the review page linked above.
+              </p>
+            )}
             {healthAssessmentMessage && (
               <p
                 className={`mt-3 text-sm ${healthAssessmentMessage.type === "success" ? "text-green-600 dark:text-green-400" : "text-[var(--color-error)]"}`}

@@ -61,6 +61,10 @@ In the Vercel project: **Settings → Environment Variables**. Add these for **P
 | `MAILGUN_FROM_EMAIL` | From address (e.g. `noreply@mg.yourdomain.com`) |
 | `MAILGUN_FROM_NAME` | From display name (e.g. `CheckinHUB`) |
 | `MAILGUN_TEST_EMAIL` | Optional: redirect all emails to this address and prefix subject with `[TEST]` |
+| `TWILIO_ACCOUNT_SID` | Optional: Twilio SID for coach SMS alerts (health assessment submitted) |
+| `TWILIO_AUTH_TOKEN` | Optional: Twilio auth token |
+| `TWILIO_FROM_NUMBER` | Optional: Twilio From number (E.164, e.g. `+614…`) |
+| `COACH_NOTIFY_SMS` | Optional: Silvana’s mobile for SMS alerts (E.164 or `04…`) |
 
 ### Cron (check-in reminders)
 

@@ -44,6 +44,7 @@ Emails are sent via **Mailgun**. If Mailgun is not configured, no emails are sen
 | **Deletion warning** | Client (+ CC info@) | Your CheckinHUB data will be deleted in 30 days | Cron ~11 months after closure |
 | Manual check-in nudge | Client | Quick reminder – your check-in is waiting | Coach sends from client page |
 | Health assessment | Client | Your health assessment from {Coach} | Coach sends from Client Settings |
+| Health assessment submitted | Coach | {Client} submitted a health assessment | Client submits form (also in-app + optional SMS) |
 
 Account closed / reactivated / deletion emails use the branded template and send **from Coach Silvi** (or `CLIENT_EMAIL_COACH_NAME`).
 
