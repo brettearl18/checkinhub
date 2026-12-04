@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireCoach } from "@/lib/api-auth";
 import { getAdminDb, isAdminConfigured } from "@/lib/firebase-admin";
-import {
-  getLatestHealthAssessmentForClient,
-  packageEligibleFromClientData,
-} from "@/lib/health-assessment/server";
+import { getLatestHealthAssessmentForClient } from "@/lib/health-assessment/server";
 import { getHealthAssessmentTitle } from "@/lib/health-assessment/female-form-spec";
 
 /**
@@ -39,7 +36,6 @@ export async function GET(
   return NextResponse.json({
     formKey: "symptom_assessment_female",
     formTitle: getHealthAssessmentTitle(),
-    packageEligible: packageEligibleFromClientData(clientData),
     assignment: latest.assignment,
     response: latest.response,
   });

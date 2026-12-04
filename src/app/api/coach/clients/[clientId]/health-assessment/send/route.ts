@@ -5,10 +5,7 @@ import { sendEmail } from "@/lib/email-service";
 import { resolveAppBaseUrl } from "@/lib/app-url";
 import { isClosedClientStatus } from "@/lib/client-status";
 import { buildHealthAssessmentEmailContent } from "@/lib/health-assessment/email";
-import {
-  getLatestHealthAssessmentForClient,
-  packageEligibleFromClientData,
-} from "@/lib/health-assessment/server";
+import { getLatestHealthAssessmentForClient } from "@/lib/health-assessment/server";
 import {
   HEALTH_ASSESSMENT_ASSIGNMENTS,
   HEALTH_ASSESSMENT_FORM_KEY,
@@ -45,15 +42,6 @@ export async function POST(
   if (isClosedClientStatus(data.status as string | undefined)) {
     return NextResponse.json(
       { error: "Cancelled clients cannot receive a health assessment." },
-      { status: 400 }
-    );
-  }
-  if (!packageEligibleFromClientData(data)) {
-    return NextResponse.json(
-      {
-        error:
-          "Health assessment is only available for clients with an active upfront package. Set package paid date and months, then try again.",
-      },
       { status: 400 }
     );
   }
@@ -151,6 +139,5 @@ export async function POST(
       : "Health assessment sent",
     assignment: refreshed.assignment,
     response: refreshed.response,
-    packageEligible: true,
   });
 }

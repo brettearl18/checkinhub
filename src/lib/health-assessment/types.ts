@@ -104,7 +104,6 @@ export type HealthAssessmentResponseDoc = {
 };
 
 export type HealthAssessmentStatusPayload = {
-  packageEligible: boolean;
   assignment: {
     id: string;
     status: HealthAssessmentAssignmentStatus;

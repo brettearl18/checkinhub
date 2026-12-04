@@ -8,8 +8,6 @@ import {
   type HealthAssessmentResponseStatus,
   type HealthAssessmentStatusPayload,
 } from "@/lib/health-assessment/types";
-import { hasActiveUpfrontPackage } from "@/lib/client-account-closure";
-
 function asIso(value: unknown): string | null {
   if (typeof value === "string" && value.trim()) return value;
   if (value && typeof value === "object" && "toDate" in value) {
@@ -105,10 +103,6 @@ function mapResponse(
     updatedAt: asIso(r.updatedAt) || new Date().toISOString(),
     submittedAt: asIso(r.submittedAt),
   };
-}
-
-export function packageEligibleFromClientData(data: Record<string, unknown>): boolean {
-  return hasActiveUpfrontPackage(data);
 }
 
 /** Open = pending or started (not completed). */

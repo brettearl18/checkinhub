@@ -149,7 +149,6 @@ export default function CoachClientSettingsPage() {
   const [reminderLoading, setReminderLoading] = useState(false);
   const [reminderMessage, setReminderMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [healthAssessment, setHealthAssessment] = useState<{
-    packageEligible: boolean;
     formTitle: string;
     assignment: {
       id: string;
@@ -335,7 +334,6 @@ export default function CoachClientSettingsPage() {
         if (res.ok) {
           const data = await res.json();
           setHealthAssessment({
-            packageEligible: Boolean(data.packageEligible),
             formTitle: typeof data.formTitle === "string" ? data.formTitle : "Health Assessment",
             assignment: data.assignment ?? null,
           });
@@ -798,7 +796,7 @@ export default function CoachClientSettingsPage() {
             )}
           </Card>
 
-          {/* Health assessment (package clients) */}
+          {/* Health assessment */}
           <Card className="p-6">
             <h2 className="text-lg font-medium text-[var(--color-text)] mb-1">Health assessment</h2>
             <p className="text-sm text-[var(--color-text-muted)] mb-3">
@@ -817,20 +815,11 @@ export default function CoachClientSettingsPage() {
                       : `Sent${healthAssessment.assignment.sentAt ? ` · ${formatDateDisplay(healthAssessment.assignment.sentAt)}` : ""}`}
               </span>
             </p>
-            {!healthAssessment?.packageEligible && (
-              <p className="mb-3 text-sm text-amber-800">
-                Available when this client has an active upfront package (set paid date and months below).
-              </p>
-            )}
             <div className="flex flex-wrap items-center gap-3">
               <Button
                 type="button"
                 variant="secondary"
-                disabled={
-                  healthAssessmentLoading ||
-                  !form.email?.trim() ||
-                  !healthAssessment?.packageEligible
-                }
+                disabled={healthAssessmentLoading || !form.email?.trim()}
                 onClick={async () => {
                   setHealthAssessmentMessage(null);
                   setHealthAssessmentLoading(true);
@@ -846,7 +835,6 @@ export default function CoachClientSettingsPage() {
                     }
                     if (res.ok) {
                       setHealthAssessment({
-                        packageEligible: true,
                         formTitle:
                           typeof data.formTitle === "string"
                             ? data.formTitle
