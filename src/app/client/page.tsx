@@ -280,7 +280,9 @@ export default function ClientHomePage() {
   const [perthWeather, setPerthWeather] = useState<PerthWeather | null>(null);
   const [localTimeLabel, setLocalTimeLabel] = useState("");
   const [savingWeatherCity, setSavingWeatherCity] = useState(false);
-  const [healthAssessmentOpen, setHealthAssessmentOpen] = useState(false);
+  const [healthAssessmentStatus, setHealthAssessmentStatus] = useState<
+    "pending" | "started" | null
+  >(null);
 
   useEffect(() => {
     setWeatherCityId(getStoredWeatherCityId());
@@ -379,9 +381,11 @@ export default function ClientHomePage() {
       if (healthRes.ok) {
         const data = await healthRes.json();
         const status = data.assignment?.status as string | undefined;
-        setHealthAssessmentOpen(status === "pending" || status === "started");
+        setHealthAssessmentStatus(
+          status === "pending" || status === "started" ? status : null
+        );
       } else {
-        setHealthAssessmentOpen(false);
+        setHealthAssessmentStatus(null);
       }
       if (measRes.ok) {
         const data = await measRes.json();
@@ -657,6 +661,37 @@ export default function ClientHomePage() {
         </div>
       </header>
 
+      {!loading && healthAssessmentStatus ? (
+        <div
+          className="flex flex-col gap-3 rounded-[18px] border border-[#DAA450]/45 bg-[#FBF6EE] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+          role="status"
+        >
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C48E3A]">
+              Health assessment
+            </p>
+            <p className="mt-1 font-display text-base font-semibold text-[#1C1A17]">
+              {healthAssessmentStatus === "started"
+                ? "Finish your health assessment"
+                : "Your health assessment is waiting"}
+            </p>
+            <p className="mt-1 text-sm text-[#6E6A65]">
+              {healthAssessmentStatus === "started"
+                ? "You’ve started — pick up where you left off. You can save and continue anytime."
+                : "Your coach sent a detailed symptom assessment. It only takes a little while, and you can save as you go."}
+            </p>
+          </div>
+          <Link
+            href="/client/health-assessment"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#DAA450] px-5 text-sm font-semibold text-[#1C1A17] transition hover:bg-[#C48E3A]"
+          >
+            {healthAssessmentStatus === "started"
+              ? "Continue assessment →"
+              : "Start assessment →"}
+          </Link>
+        </div>
+      ) : null}
+
       {loading ? (
         <Card className="rounded-[18px] border border-[#ECE8E3] p-10 text-center text-sm text-[#6E6A65]">
           Loading dashboard…
@@ -824,12 +859,14 @@ export default function ClientHomePage() {
                   >
                     {checkInCta.label}
                   </Link>
-                  {healthAssessmentOpen ? (
+                  {healthAssessmentStatus ? (
                     <Link
                       href="/client/health-assessment"
                       className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/40 bg-white/15 px-5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/25"
                     >
-                      Complete health assessment →
+                      {healthAssessmentStatus === "started"
+                        ? "Continue assessment →"
+                        : "Complete health assessment →"}
                     </Link>
                   ) : null}
                 </div>
