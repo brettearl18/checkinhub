@@ -1,0 +1,4492 @@
+{
+  "title": "Detailed Symptom Assessment - Female",
+  "source": "https://form.jotform.com/231845806807867",
+  "intro": "Please click the link to complete this form.",
+  "submit_label": "Submit",
+  "sections": [
+    {
+      "key": "general_information",
+      "title": "General Information",
+      "fields": [
+        {
+          "order": 1,
+          "key": "name",
+          "label": "Name",
+          "type": "name",
+          "required": false,
+          "subfields": [
+            "first_name",
+            "last_name"
+          ]
+        },
+        {
+          "order": 2,
+          "key": "date_of_birth",
+          "label": "Date Of Birth",
+          "type": "date",
+          "required": false,
+          "jotform_format": "MM-DD-YYYY"
+        },
+        {
+          "order": 3,
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "required": false,
+          "placeholder": "example@example.com"
+        },
+        {
+          "order": 4,
+          "key": "phone_number",
+          "label": "Phone Number",
+          "type": "phone",
+          "required": false,
+          "jotform_format": "(000) 000-0000"
+        },
+        {
+          "order": 5,
+          "key": "what_are_your_health_goals",
+          "label": "What are your health goals?",
+          "type": "long_text",
+          "required": false,
+          "placeholder": "Type here..."
+        },
+        {
+          "order": 6,
+          "key": "what_are_the_key_things_holding",
+          "label": "What are the key things holding you back from achieving your health goals?",
+          "type": "long_text",
+          "required": false,
+          "placeholder": "Type here..."
+        },
+        {
+          "order": 7,
+          "key": "what_health_issues_are_you_currently",
+          "label": "What health issues are you currently experiencing? For example, acne, weight gain, bloating, irregular cycles, sleep issues etc.. Please list ALL symptoms you are experiencing, big or small:",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "order": 8,
+          "key": "do_you_follow_a_specific_diet",
+          "label": "Do you follow a specific diet outline (e.g. Vegetarian, Carnivore, Paleo, etc)?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 9,
+          "key": "give_me_an_example_of_what",
+          "label": "Give me an example of what everything you consume in a day (breakfast, lunch, dinner, snacks, drinks...):",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "order": 10,
+          "key": "are_you_allergic_to_any_foods",
+          "label": "Are you allergic to any foods or do you have any food intolerances?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 11,
+          "key": "average_daily_calorie_consumption",
+          "label": "Average daily calorie consumption (if you know):",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 12,
+          "key": "do_you_currently_take_any_prescription",
+          "label": "Do you currently take any prescription medication? If so, what type, why, what dosages, and how long have you taken it for? (This includes any contraceptive medication).",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "order": 13,
+          "key": "please_list_all_the_supplements_you",
+          "label": "Please list all the supplements you take and the dosages:",
+          "type": "long_text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "lifestyle_history",
+      "title": "Lifestyle & Medical History",
+      "fields": [
+        {
+          "order": 14,
+          "key": "which_of_the_below_currently_reflects",
+          "label": "Which of the below currently reflects your lifestyle?",
+          "type": "single_select",
+          "required": false,
+          "follow_up": {
+            "key": "exercise_type_and_frequency",
+            "label": "What type of exercise are you doing and how many days a week (e.g. weight training, walking, yoga...)?",
+            "type": "short_text"
+          },
+          "note": "JotForm uses checkboxes, but only one answer makes sense",
+          "options": [
+            {
+              "value": "sedentary_lifestyle",
+              "label": "Sedentary lifestyle (less than 5,000 steps daily)"
+            },
+            {
+              "value": "moderate_lifestyle",
+              "label": "Moderate lifestyle (5,000 - 7,500 steps daily)"
+            },
+            {
+              "value": "active_lifestyle",
+              "label": "Active lifestyle (7,500 - 10,000 steps daily)"
+            },
+            {
+              "value": "highly_active",
+              "label": "Highly active (10,000 - 12,500 steps daily)"
+            }
+          ]
+        },
+        {
+          "order": 15,
+          "key": "have_you_been_diagnosed_with_experienced",
+          "label": "Have you been diagnosed with, experienced, or undergone any of the following:",
+          "type": "multi_select",
+          "required": false,
+          "other_option": {
+            "label": "Other",
+            "type": "short_text"
+          },
+          "options": [
+            {
+              "value": "anemia",
+              "label": "Anemia"
+            },
+            {
+              "value": "anorexia",
+              "label": "Anorexia"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "carpal_tunnel_syndrome",
+              "label": "Carpal Tunnel Syndrome"
+            },
+            {
+              "value": "chronic_fatigue",
+              "label": "Chronic Fatigue"
+            },
+            {
+              "value": "diabetes_type_1",
+              "label": "Diabetes Type 1"
+            },
+            {
+              "value": "diabetes_type_2",
+              "label": "Diabetes Type 2"
+            },
+            {
+              "value": "endometriosis",
+              "label": "Endometriosis"
+            },
+            {
+              "value": "gallbladder_removal",
+              "label": "Gallbladder Removal"
+            },
+            {
+              "value": "graves_disease",
+              "label": "Graves Disease"
+            },
+            {
+              "value": "hashimotos",
+              "label": "Hashimotos"
+            },
+            {
+              "value": "under_active_thyroid",
+              "label": "Under Active Thyroid"
+            },
+            {
+              "value": "over_active_thyroid",
+              "label": "Over Active Thyroid"
+            },
+            {
+              "value": "hiatus_hernia",
+              "label": "Hiatus Hernia"
+            },
+            {
+              "value": "ibs",
+              "label": "IBS"
+            },
+            {
+              "value": "ibd",
+              "label": "IBD"
+            },
+            {
+              "value": "polycystic_ovary_syndrome",
+              "label": "Polycystic Ovary Syndrome"
+            },
+            {
+              "value": "root_canal",
+              "label": "Root Canal"
+            },
+            {
+              "value": "seizures",
+              "label": "Seizures"
+            },
+            {
+              "value": "trigeminal_neuralgia",
+              "label": "Trigeminal Neuralgia"
+            },
+            {
+              "value": "ulcers",
+              "label": "Ulcers (stomach)"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "order": 16,
+          "key": "physical_history",
+          "label": "Physical History",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "unexplained_numbness",
+              "label": "Unexplained numbness"
+            },
+            {
+              "value": "change_in_bladder_bowel_function",
+              "label": "Change in bladder/bowel function"
+            },
+            {
+              "value": "current_illness_or_disease",
+              "label": "Current illness or disease"
+            },
+            {
+              "value": "previous_illness_or_disease",
+              "label": "Previous illness or disease"
+            },
+            {
+              "value": "night_pain_unremitting_or_unexplained_pain",
+              "label": "Night pain, unremitting or unexplained pain"
+            },
+            {
+              "value": "when_stressed_do_you_get_sick",
+              "label": "When stressed do you get sick, fatigues, cold sores etc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nutrient_profile",
+      "title": "Nutrient Profile",
+      "fields": [
+        {
+          "order": 17,
+          "key": "vitamin_a",
+          "label": "Vitamin A",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "poor_immunity",
+              "label": "Poor immunity"
+            },
+            {
+              "value": "poor_night_vision",
+              "label": "Poor night vision"
+            },
+            {
+              "value": "macular_degeneration",
+              "label": "Macular degeneration"
+            },
+            {
+              "value": "dry_mucus_membranes",
+              "label": "Dry mucus membranes"
+            },
+            {
+              "value": "dry_hair",
+              "label": "Dry hair"
+            },
+            {
+              "value": "dry_skin",
+              "label": "Dry skin"
+            },
+            {
+              "value": "reoccurring_infections",
+              "label": "Reoccurring infections"
+            },
+            {
+              "value": "hyper_follicular_keratosis",
+              "label": "Hyper follicular keratosis"
+            },
+            {
+              "value": "asthma",
+              "label": "Asthma"
+            }
+          ]
+        },
+        {
+          "order": 18,
+          "key": "vitamin_d",
+          "label": "Vitamin D",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "multiple_bone_fractures",
+              "label": "Multiple bone fractures"
+            },
+            {
+              "value": "spongy_feel_of_tibia_under_pressure",
+              "label": "Spongy feel of tibia under pressure"
+            },
+            {
+              "value": "hair_is_painful_to_brush",
+              "label": "Hair is painful to brush"
+            },
+            {
+              "value": "exposure_to_sunlight",
+              "label": "Exposure to sunlight"
+            },
+            {
+              "value": "live_far_from_the_equator",
+              "label": "Live far from the equator"
+            },
+            {
+              "value": "high_body_fat",
+              "label": "High body fat %"
+            }
+          ]
+        },
+        {
+          "order": 19,
+          "key": "vitamin_e",
+          "label": "Vitamin E",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "night_blindness",
+              "label": "Night blindness"
+            },
+            {
+              "value": "muscle_weakness",
+              "label": "Muscle weakness"
+            },
+            {
+              "value": "low_immune_tolerance",
+              "label": "Low immune tolerance"
+            },
+            {
+              "value": "poor_proprioception",
+              "label": "Poor proprioception"
+            },
+            {
+              "value": "dry_skin",
+              "label": "Dry skin"
+            },
+            {
+              "value": "brittle_hair",
+              "label": "Brittle hair"
+            },
+            {
+              "value": "premature_greying",
+              "label": "Premature greying"
+            },
+            {
+              "value": "low_sperm_count",
+              "label": "Low sperm count"
+            }
+          ]
+        },
+        {
+          "order": 20,
+          "key": "vitamin_k",
+          "label": "Vitamin K",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "blood_clotting_defect",
+              "label": "Blood clotting defect"
+            },
+            {
+              "value": "easy_bruising",
+              "label": "Easy bruising"
+            },
+            {
+              "value": "osteopenia",
+              "label": "Osteopenia"
+            },
+            {
+              "value": "osteoporosis",
+              "label": "Osteoporosis"
+            },
+            {
+              "value": "soft_tissue_calcification",
+              "label": "Soft tissue calcification"
+            },
+            {
+              "value": "kidney_disease",
+              "label": "Kidney disease"
+            },
+            {
+              "value": "kidney_stones",
+              "label": "Kidney stones"
+            }
+          ]
+        },
+        {
+          "order": 21,
+          "key": "vitamin_b1",
+          "label": "Vitamin B1",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "poor_glucose_tolerance",
+              "label": "Poor glucose tolerance"
+            },
+            {
+              "value": "energy_neurological_improvements_on_low_carb",
+              "label": "Energy/neurological improvements on low-carb diet"
+            },
+            {
+              "value": "tender_muscles",
+              "label": "Tender muscles"
+            },
+            {
+              "value": "eye_pain",
+              "label": "Eye pain"
+            },
+            {
+              "value": "irritability",
+              "label": "Irritability"
+            },
+            {
+              "value": "poor_concetration",
+              "label": "Poor concetration"
+            },
+            {
+              "value": "numb_tingly_legs",
+              "label": "Numb/ tingly legs"
+            },
+            {
+              "value": "stomach_pains",
+              "label": "Stomach pains"
+            },
+            {
+              "value": "constipation",
+              "label": "Constipation"
+            },
+            {
+              "value": "tingling_hands_or_feet",
+              "label": "Tingling hands or feet"
+            },
+            {
+              "value": "rapid_heartbeat",
+              "label": "Rapid heartbeat"
+            },
+            {
+              "value": "beriberi",
+              "label": "Beriberi (a disease caused by a vitamin B1 deficiency)"
+            },
+            {
+              "value": "wernicke_s_encephalopathy",
+              "label": "Wernicke's encephalopathy (a degenerative brain disorder caused by the lack of vitamin B1)"
+            },
+            {
+              "value": "korsakoff_s_psychosis",
+              "label": "Korsakoff's psychosis (a chronic memory disorder caused by severe deficiency of thiamine (vitamin B-1)"
+            }
+          ]
+        },
+        {
+          "order": 22,
+          "key": "vitamin_b2",
+          "label": "Vitamin B2",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "migraines",
+              "label": "Migraines"
+            },
+            {
+              "value": "conjunctivitis",
+              "label": "Conjunctivitis"
+            },
+            {
+              "value": "photophobia",
+              "label": "Photophobia"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "loss_of_appetite",
+              "label": "Loss of appetite"
+            },
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "inflamed_tongue",
+              "label": "Inflamed tongue"
+            },
+            {
+              "value": "cracked_corner_of_mouth",
+              "label": "Cracked corner of mouth"
+            },
+            {
+              "value": "seborrheic_dermatitis",
+              "label": "Seborrheic dermatitis (skin condition)"
+            },
+            {
+              "value": "mouth_sores",
+              "label": "Mouth sores (Stomatitis)"
+            },
+            {
+              "value": "light_sensitivity",
+              "label": "Light sensitivity"
+            },
+            {
+              "value": "durr_or_oily_hair",
+              "label": "Durr or oily hair"
+            },
+            {
+              "value": "cracked_lips",
+              "label": "Cracked lips"
+            },
+            {
+              "value": "split_nails",
+              "label": "Split nails"
+            },
+            {
+              "value": "bloodshot_eyes",
+              "label": "Bloodshot eyes"
+            }
+          ]
+        },
+        {
+          "order": 23,
+          "key": "vitamin_b3",
+          "label": "Vitamin B3",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "dermatitis",
+              "label": "Dermatitis"
+            },
+            {
+              "value": "diarrhea",
+              "label": "Diarrhea"
+            },
+            {
+              "value": "dementia",
+              "label": "Dementia"
+            },
+            {
+              "value": "mouth_sores",
+              "label": "Mouth sores (Stomatitis)"
+            },
+            {
+              "value": "weakness",
+              "label": "Weakness"
+            },
+            {
+              "value": "weight_loss",
+              "label": "Weight-loss"
+            },
+            {
+              "value": "poor_appetite",
+              "label": "Poor appetite"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "pellagra",
+              "label": "Pellagra"
+            }
+          ]
+        },
+        {
+          "order": 24,
+          "key": "vitamin_b5",
+          "label": "Vitamin B5",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "numbness_or_painful_burning_tingling_in",
+              "label": "Numbness or painful burning / tingling in feet"
+            },
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "insomnia",
+              "label": "Insomnia"
+            },
+            {
+              "value": "intestinal_disturbances",
+              "label": "Intestinal disturbances"
+            },
+            {
+              "value": "headaches",
+              "label": "Headaches"
+            },
+            {
+              "value": "anemia",
+              "label": "Anemia"
+            },
+            {
+              "value": "skin_irritations",
+              "label": "Skin irritations"
+            },
+            {
+              "value": "slow_wound_healing",
+              "label": "Slow wound healing"
+            },
+            {
+              "value": "greying_hair",
+              "label": "Greying hair"
+            }
+          ]
+        },
+        {
+          "order": 25,
+          "key": "vitamin_b6",
+          "label": "Vitamin B6",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "dry_cracked_lips",
+              "label": "Dry cracked lips"
+            },
+            {
+              "value": "swollen_tongue",
+              "label": "Swollen tongue"
+            },
+            {
+              "value": "mouth_sores",
+              "label": "Mouth sores"
+            },
+            {
+              "value": "dermatitis",
+              "label": "Dermatitis"
+            },
+            {
+              "value": "nervous_system_disorders",
+              "label": "Nervous system disorders"
+            },
+            {
+              "value": "sleeplessness",
+              "label": "Sleeplessness"
+            },
+            {
+              "value": "confusion",
+              "label": "Confusion"
+            },
+            {
+              "value": "nervousness",
+              "label": "Nervousness"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "irritability",
+              "label": "Irritability"
+            }
+          ]
+        },
+        {
+          "order": 26,
+          "key": "vitamin_b7",
+          "label": "Vitamin B7",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "slow_metabolism",
+              "label": "Slow metabolism"
+            },
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "learning_deficits",
+              "label": "Learning deficits"
+            },
+            {
+              "value": "dermatitis",
+              "label": "Dermatitis"
+            },
+            {
+              "value": "eczema",
+              "label": "Eczema"
+            },
+            {
+              "value": "hair_loss",
+              "label": "Hair loss"
+            },
+            {
+              "value": "brittle_nails",
+              "label": "Brittle nails"
+            }
+          ]
+        },
+        {
+          "order": 27,
+          "key": "vitamin_b9",
+          "label": "Vitamin B9",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "anemia",
+              "label": "Anemia"
+            },
+            {
+              "value": "weakness",
+              "label": "Weakness"
+            },
+            {
+              "value": "leukopenia",
+              "label": "Leukopenia (a low white blood cell count)"
+            },
+            {
+              "value": "thrombocytopenia",
+              "label": "Thrombocytopenia (a low blood platelet count)"
+            },
+            {
+              "value": "weight_loss",
+              "label": "Weight loss"
+            },
+            {
+              "value": "cracking_redness_of_tongue_mouth",
+              "label": "Cracking / redness of tongue / mouth"
+            },
+            {
+              "value": "diarrhea",
+              "label": "Diarrhea"
+            },
+            {
+              "value": "low_birth_weight_or_preterm_delivery",
+              "label": "Low birth weight or preterm delivery"
+            },
+            {
+              "value": "megaloblastic_anemia",
+              "label": "Megaloblastic anemia"
+            }
+          ]
+        },
+        {
+          "order": 28,
+          "key": "vitamin_b12",
+          "label": "Vitamin B12",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "pernicious_anemia",
+              "label": "Pernicious anemia"
+            },
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "neurological_problem",
+              "label": "Neurological problem (tinging/numbness/degeneration)"
+            },
+            {
+              "value": "low_stomach_acid",
+              "label": "Low stomach acid"
+            },
+            {
+              "value": "metformin_use",
+              "label": "Metformin use"
+            },
+            {
+              "value": "ppi_use",
+              "label": "PPI use (proton pump inhibitor to decrease stomach acid production)"
+            },
+            {
+              "value": "ocp_use",
+              "label": "OCP use (oral contraceptive pills)"
+            },
+            {
+              "value": "vegetarian_vegan",
+              "label": "Vegetarian / vegan"
+            }
+          ]
+        },
+        {
+          "order": 29,
+          "key": "vitamin_c",
+          "label": "Vitamin C",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "bruising",
+              "label": "Bruising"
+            },
+            {
+              "value": "gum_infections",
+              "label": "Gum infections"
+            },
+            {
+              "value": "lethargy",
+              "label": "Lethargy"
+            },
+            {
+              "value": "dental_cavities",
+              "label": "Dental cavities"
+            },
+            {
+              "value": "tissue_swelling",
+              "label": "Tissue swelling"
+            },
+            {
+              "value": "dry_hair_or_skin",
+              "label": "Dry hair or skin"
+            },
+            {
+              "value": "bleeding_gums",
+              "label": "Bleeding gums"
+            },
+            {
+              "value": "dry_eyes",
+              "label": "Dry eyes"
+            },
+            {
+              "value": "hair_loss",
+              "label": "Hair loss"
+            },
+            {
+              "value": "pitting_edema",
+              "label": "Pitting edema"
+            },
+            {
+              "value": "anemia",
+              "label": "Anemia"
+            },
+            {
+              "value": "delayed_wound_healing",
+              "label": "Delayed wound healing"
+            }
+          ]
+        },
+        {
+          "order": 30,
+          "key": "magnesium",
+          "label": "Magnesium",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "arrhythmia",
+              "label": "Arrhythmia"
+            },
+            {
+              "value": "cataracts",
+              "label": "Cataracts"
+            },
+            {
+              "value": "convulsions",
+              "label": "Convulsions"
+            },
+            {
+              "value": "lowered_immunity",
+              "label": "Lowered immunity"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "hearing_loss",
+              "label": "Hearing loss"
+            },
+            {
+              "value": "hypertension",
+              "label": "Hypertension"
+            },
+            {
+              "value": "migraines_headaches",
+              "label": "Migraines / headaches"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "irritability",
+              "label": "Irritability"
+            },
+            {
+              "value": "muscle_weakness",
+              "label": "Muscle weakness"
+            },
+            {
+              "value": "pain_hypersensitivity",
+              "label": "Pain hypersensitivity"
+            },
+            {
+              "value": "tinnitus",
+              "label": "Tinnitus"
+            },
+            {
+              "value": "tremors",
+              "label": "Tremors"
+            },
+            {
+              "value": "light_sensitivity",
+              "label": "Light sensitivity"
+            },
+            {
+              "value": "cramps",
+              "label": "Cramps"
+            }
+          ]
+        },
+        {
+          "order": 31,
+          "key": "calcium",
+          "label": "Calcium",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "hip_fractures",
+              "label": "Hip fractures"
+            },
+            {
+              "value": "osteoprosis",
+              "label": "Osteoprosis"
+            },
+            {
+              "value": "coronary_artery_disease",
+              "label": "Coronary artery disease"
+            },
+            {
+              "value": "cardiovascular_disease",
+              "label": "Cardiovascular disease"
+            },
+            {
+              "value": "poorly_regulated_appetite",
+              "label": "Poorly regulated appetite"
+            },
+            {
+              "value": "kidney_stones",
+              "label": "Kidney stones"
+            },
+            {
+              "value": "high_salt_intake",
+              "label": "High salt intake"
+            },
+            {
+              "value": "high_protein_intake",
+              "label": "High protein intake"
+            },
+            {
+              "value": "alcohol_consumption",
+              "label": "Alcohol consumption"
+            },
+            {
+              "value": "lactose_intolerance",
+              "label": "Lactose intolerance"
+            },
+            {
+              "value": "veganism",
+              "label": "Veganism"
+            },
+            {
+              "value": "menopause",
+              "label": "Menopause"
+            }
+          ]
+        },
+        {
+          "order": 32,
+          "key": "phosphorus",
+          "label": "Phosphorus",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "anorexia",
+              "label": "Anorexia"
+            },
+            {
+              "value": "muscle_wasting",
+              "label": "Muscle wasting"
+            },
+            {
+              "value": "rickets",
+              "label": "Rickets"
+            },
+            {
+              "value": "hyperparathyroidism",
+              "label": "Hyperparathyroidism"
+            },
+            {
+              "value": "kidney_tubule_defects",
+              "label": "Kidney tubule defects"
+            },
+            {
+              "value": "diabetic_ketoacidosis",
+              "label": "Diabetic ketoacidosis"
+            },
+            {
+              "value": "alcohol_consumption",
+              "label": "Alcohol consumption"
+            },
+            {
+              "value": "kidney_stones",
+              "label": "Kidney stones"
+            },
+            {
+              "value": "copd",
+              "label": "COPD (Chronic obstructive pulmonary disease)"
+            }
+          ]
+        },
+        {
+          "order": 33,
+          "key": "copper",
+          "label": "Copper",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "low_energy_availability",
+              "label": "Low energy availability"
+            },
+            {
+              "value": "poor_muscular_contraction",
+              "label": "Poor muscular contraction"
+            },
+            {
+              "value": "low_oxygen_levels",
+              "label": "Low oxygen levels"
+            },
+            {
+              "value": "low_immune_system",
+              "label": "Low immune system"
+            },
+            {
+              "value": "headaches",
+              "label": "Headaches"
+            },
+            {
+              "value": "tremors",
+              "label": "Tremors"
+            },
+            {
+              "value": "pale_skin",
+              "label": "Pale skin"
+            },
+            {
+              "value": "cold_sensitivity",
+              "label": "Cold sensitivity"
+            },
+            {
+              "value": "weakness",
+              "label": "Weakness"
+            }
+          ]
+        },
+        {
+          "order": 34,
+          "key": "iron",
+          "label": "Iron",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "anemia",
+              "label": "Anemia"
+            },
+            {
+              "value": "shortness_of_breath",
+              "label": "Shortness of breath"
+            },
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "pale_skin",
+              "label": "Pale skin"
+            },
+            {
+              "value": "headaches",
+              "label": "Headaches"
+            },
+            {
+              "value": "heart_palpitations",
+              "label": "Heart palpitations"
+            },
+            {
+              "value": "dry_hair_and_skin",
+              "label": "Dry hair and skin"
+            },
+            {
+              "value": "swollen_sore_mouth_tongue",
+              "label": "Swollen / sore mouth / tongue"
+            },
+            {
+              "value": "restless_legs",
+              "label": "Restless legs"
+            },
+            {
+              "value": "brittle_nails",
+              "label": "Brittle nails"
+            },
+            {
+              "value": "pale_flesh_behind_eyelids",
+              "label": "Pale flesh behind eyelids"
+            }
+          ]
+        },
+        {
+          "order": 35,
+          "key": "zinc",
+          "label": "Zinc",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "low_immune_system",
+              "label": "Low immune system"
+            },
+            {
+              "value": "low_stomach_acid",
+              "label": "Low stomach acid"
+            },
+            {
+              "value": "lost_desire_to_consume_meat",
+              "label": "Lost desire to consume meat"
+            },
+            {
+              "value": "slow_wound_healing",
+              "label": "Slow wound healing"
+            },
+            {
+              "value": "lack_of_alertness",
+              "label": "Lack of alertness"
+            },
+            {
+              "value": "decreased_sense_of_smell_or_taste",
+              "label": "Decreased sense of smell or taste"
+            },
+            {
+              "value": "diarrhea",
+              "label": "Diarrhea"
+            },
+            {
+              "value": "lowered_libido",
+              "label": "Lowered libido"
+            },
+            {
+              "value": "dermatitis",
+              "label": "Dermatitis"
+            },
+            {
+              "value": "brittle_nails",
+              "label": "Brittle nails"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "digestive_health",
+      "title": "Digestive Health",
+      "fields": [
+        {
+          "order": 36,
+          "key": "stomach",
+          "label": "Stomach",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "burping_after_eating",
+              "label": "Burping after eating"
+            },
+            {
+              "value": "frequent_hiccups",
+              "label": "Frequent Hiccups"
+            },
+            {
+              "value": "passing_gas_shortly_after_meals",
+              "label": "Passing gas shortly after meals"
+            },
+            {
+              "value": "upper_abdominal_bloating",
+              "label": "Upper abdominal bloating"
+            },
+            {
+              "value": "history_of_bulimia",
+              "label": "History of bulimia"
+            },
+            {
+              "value": "anemia",
+              "label": "Anemia"
+            },
+            {
+              "value": "bad_breath",
+              "label": "Bad breath"
+            },
+            {
+              "value": "lost_desire_to_consume_meat",
+              "label": "Lost desire to consume meat"
+            },
+            {
+              "value": "vegetarianism_veganism",
+              "label": "Vegetarianism / Veganism"
+            },
+            {
+              "value": "difficulty_digesting_meat",
+              "label": "Difficulty digesting meat"
+            },
+            {
+              "value": "bloating_after_eating",
+              "label": "Bloating after eating"
+            },
+            {
+              "value": "frequent_use_of_ppi_s_or",
+              "label": "Frequent use of PPI's or antacids"
+            },
+            {
+              "value": "previously_diagnosed_with_h_pylori",
+              "label": "Previously diagnosed with H. Pylori"
+            },
+            {
+              "value": "heartburn_or_acid_reflux",
+              "label": "Heartburn or acid reflux"
+            },
+            {
+              "value": "feel_better_if_you_skip_meals",
+              "label": "Feel better if you skip meals"
+            },
+            {
+              "value": "fragile_fingernails",
+              "label": "Fragile fingernails"
+            },
+            {
+              "value": "brittle_hair_hair_loss",
+              "label": "Brittle hair / hair loss"
+            },
+            {
+              "value": "diarrhea_after_eating",
+              "label": "Diarrhea after eating"
+            },
+            {
+              "value": "discomfort_when_swallowing_tablets",
+              "label": "Discomfort when swallowing tablets"
+            },
+            {
+              "value": "rosacea",
+              "label": "Rosacea (skin condition - redness of the cheeks, chin, nose...))"
+            },
+            {
+              "value": "persistent_cough",
+              "label": "Persistent Cough"
+            },
+            {
+              "value": "esophageal_diaphragm_spasms",
+              "label": "Esophageal / diaphragm spasms"
+            }
+          ]
+        },
+        {
+          "order": 37,
+          "key": "gastric_or_duodenal_ulcer_health_check",
+          "label": "Gastric or Duodenal Ulcer Health Check",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "stomach_pain_aching_or_burning_1",
+              "label": "Stomach pain, aching or burning 1-4 hours after eating"
+            },
+            {
+              "value": "use_of_antacids",
+              "label": "Use of antacids"
+            },
+            {
+              "value": "heartburn_when_lying_down_or_bending",
+              "label": "Heartburn when lying down or bending forward"
+            },
+            {
+              "value": "feeling_hungry_an_hour_or_two",
+              "label": "Feeling hungry an hour or two after eating"
+            },
+            {
+              "value": "temporary_relief_when_eating_food_or",
+              "label": "Temporary relief when eating food or drinking carbonated beverages"
+            },
+            {
+              "value": "digestive_problems_subside_with_rest_and",
+              "label": "Digestive problems subside with rest and relaxation"
+            },
+            {
+              "value": "heartburn_due_to_spicy_foods_chocolate",
+              "label": "Heartburn due to spicy foods, chocolate, citrus, peppers, alcohol or caffeine"
+            },
+            {
+              "value": "previous_or_current_diagnosis_of_h",
+              "label": "Previous or current diagnosis of H. Pylori"
+            }
+          ]
+        },
+        {
+          "order": 38,
+          "key": "pancreatic_exocrine_function",
+          "label": "Pancreatic Exocrine Function",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "difficulty_digesting_roughage_and_fiber",
+              "label": "Difficulty digesting roughage and fiber"
+            },
+            {
+              "value": "indigestion_and_fullness_last_2_4",
+              "label": "Indigestion and fullness last 2-4 hours after eating"
+            },
+            {
+              "value": "pain_tenderness_soreness_on_the_left",
+              "label": "Pain, tenderness, soreness on the left side under the rib cage"
+            },
+            {
+              "value": "excessive_passage_of_gas",
+              "label": "Excessive passage of gas"
+            },
+            {
+              "value": "nausea_and_or_vomiting",
+              "label": "Nausea and / or vomiting"
+            },
+            {
+              "value": "undigested_food_in_stools",
+              "label": "Undigested food in stools"
+            },
+            {
+              "value": "foul_smelling_stool",
+              "label": "Foul smelling stool"
+            },
+            {
+              "value": "frequent_loss_of_appetite",
+              "label": "Frequent loss of appetite"
+            },
+            {
+              "value": "systemic_inflammation",
+              "label": "Systemic inflammation"
+            },
+            {
+              "value": "obesity",
+              "label": "Obesity"
+            },
+            {
+              "value": "consistently_elevated_blood_sugar",
+              "label": "Consistently elevated blood sugar"
+            },
+            {
+              "value": "low_stomach_acid",
+              "label": "Low stomach acid"
+            }
+          ]
+        },
+        {
+          "order": 39,
+          "key": "biliary_and_gallbladder",
+          "label": "Biliary and Gallbladder",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "gallbladder_removed",
+              "label": "Gallbladder removed"
+            },
+            {
+              "value": "dry_ear_canal",
+              "label": "Dry ear canal"
+            },
+            {
+              "value": "dark_ear_wax",
+              "label": "Dark ear wax"
+            },
+            {
+              "value": "headaches_isolated_to_above_the_eyes",
+              "label": "Headaches isolated to above the eyes"
+            },
+            {
+              "value": "yellowish_cast_to_eyes",
+              "label": "Yellowish cast to eyes"
+            },
+            {
+              "value": "yellowish_cast_to_tongue",
+              "label": "Yellowish cast to tongue"
+            },
+            {
+              "value": "floating_stools",
+              "label": "Floating stools"
+            },
+            {
+              "value": "foul_smelling_stool",
+              "label": "Foul smelling stool"
+            },
+            {
+              "value": "greasy_stool",
+              "label": "Greasy stool"
+            },
+            {
+              "value": "clay_colored_stool",
+              "label": "Clay colored stool"
+            },
+            {
+              "value": "pain_below_the_right_side_of",
+              "label": "Pain below the right side of the rib cage"
+            },
+            {
+              "value": "difficulty_losing_weight",
+              "label": "Difficulty losing weight"
+            },
+            {
+              "value": "bitter_metallic_taste_in_the_mouth",
+              "label": "Bitter metallic taste in the mouth, particularly in the morning"
+            },
+            {
+              "value": "burping_fishy_taste_after_consuming_fish",
+              "label": "Burping & fishy taste after consuming fish oils"
+            },
+            {
+              "value": "unexplained_itchy_skin",
+              "label": "Unexplained itchy skin"
+            },
+            {
+              "value": "reddened_palms",
+              "label": "Reddened palms"
+            },
+            {
+              "value": "dry_or_flaky_skin",
+              "label": "Dry or flaky skin"
+            },
+            {
+              "value": "dry_hair",
+              "label": "Dry hair"
+            },
+            {
+              "value": "history_of_poor_liver_health",
+              "label": "History of poor liver health"
+            },
+            {
+              "value": "gallstones",
+              "label": "Gallstones"
+            },
+            {
+              "value": "heartburn",
+              "label": "Heartburn"
+            },
+            {
+              "value": "get_easily_hungover_if_you_drink",
+              "label": "Get easily hungover if you drink alcohol"
+            },
+            {
+              "value": "mucosal_film_on_the_surface_of",
+              "label": "Mucosal film on the surface of water after passing stool"
+            },
+            {
+              "value": "pain_between_shoulder_blades_around_the",
+              "label": "Pain between shoulder blades / around the upper right shoulder blade"
+            },
+            {
+              "value": "sensitive_to_chemicals_perfumes",
+              "label": "Sensitive to chemicals / perfumes"
+            },
+            {
+              "value": "chronic_fatigue_or_lethargy",
+              "label": "Chronic fatigue or lethargy"
+            },
+            {
+              "value": "feel_sluggish_after_consuming_fats",
+              "label": "Feel sluggish after consuming fats"
+            },
+            {
+              "value": "difficulty_digesting_high_fat_foods",
+              "label": "Difficulty digesting high fat foods (Bloating, water retention, feeling full for an extended period of time)"
+            }
+          ]
+        },
+        {
+          "order": 40,
+          "key": "hepatic_biotransformation",
+          "label": "Hepatic Biotransformation",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "acne_or_unhealthy_skin",
+              "label": "Acne or unhealthy skin"
+            },
+            {
+              "value": "profuse_smelling_sweat",
+              "label": "Profuse smelling sweat"
+            },
+            {
+              "value": "excessive_hair_loss",
+              "label": "Excessive hair loss"
+            },
+            {
+              "value": "overall_sense_of_bloating",
+              "label": "Overall sense of bloating"
+            },
+            {
+              "value": "poor_bowel_function",
+              "label": "Poor bowel function"
+            },
+            {
+              "value": "hormone_imbalances",
+              "label": "Hormone imbalances"
+            },
+            {
+              "value": "bodily_swelling_for_no_reason",
+              "label": "Bodily swelling for no reason"
+            }
+          ]
+        },
+        {
+          "order": 41,
+          "key": "small_intestines_microbiome",
+          "label": "Small Intestines / Microbiome",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "bloating_after_eating",
+              "label": "Bloating after eating (around belly button region)"
+            },
+            {
+              "value": "food_allergies_sensitivities",
+              "label": "Food allergies / sensitivities"
+            },
+            {
+              "value": "hay_fever_congested_sinuses_or_seasonal",
+              "label": "Hay fever, congested sinuses or seasonal rashes"
+            },
+            {
+              "value": "diarrhoea_or_loose_stools",
+              "label": "Diarrhoea or loose stools"
+            },
+            {
+              "value": "constipation",
+              "label": "Constipation"
+            },
+            {
+              "value": "history_of_food_poisoning_or_traveler",
+              "label": "History of food poisoning or traveler's bug (even if once off)"
+            },
+            {
+              "value": "history_of_uti_s",
+              "label": "History of UTI's (Urinary tract infections)"
+            },
+            {
+              "value": "dry_eyes_or_mouth",
+              "label": "Dry eyes or mouth"
+            },
+            {
+              "value": "nerve_pain",
+              "label": "Nerve pain"
+            },
+            {
+              "value": "pins_and_needles_or_sleeping_limbs",
+              "label": "Pins and needles or sleeping limbs"
+            },
+            {
+              "value": "brittle_hair_fingernails",
+              "label": "Brittle hair / fingernails"
+            },
+            {
+              "value": "poor_facial_skin_tone",
+              "label": "Poor facial skin tone (e.g. looking washed out)"
+            },
+            {
+              "value": "poor_exercise_tolerance",
+              "label": "Poor exercise tolerance (e.g. bad muscle soreness)"
+            },
+            {
+              "value": "joint_pain_neck_stiffness_knee_pain",
+              "label": "Joint Pain / Neck Stiffness / Knee Pain / Finger Pain"
+            },
+            {
+              "value": "tooth_or_mouth_sensitivity",
+              "label": "Tooth or Mouth Sensitivity"
+            }
+          ]
+        },
+        {
+          "order": 42,
+          "key": "large_intestines_colon",
+          "label": "Large Intestines / Colon",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "bloating_lower_down",
+              "label": "Bloating lower down (below belly button)"
+            },
+            {
+              "value": "immediate_bowel_movements",
+              "label": "Immediate bowel movements"
+            },
+            {
+              "value": "itchy_inner_ears",
+              "label": "Itchy Inner Ears"
+            },
+            {
+              "value": "anus_or_vaginal_itching",
+              "label": "Anus or Vaginal itching"
+            },
+            {
+              "value": "history_of_fungal_or_yeast_infections",
+              "label": "History of fungal or yeast infections (including athlete's foot)"
+            },
+            {
+              "value": "jock_itch_dermatitis_or_fungal_rashes",
+              "label": "Jock itch, dermatitis, or fungal rashes"
+            },
+            {
+              "value": "flakey_skin_on_bottom_of_feet",
+              "label": "Flakey skin on bottom of feet / heels"
+            },
+            {
+              "value": "excessively_bad_smelling_gas",
+              "label": "Excessively bad smelling gas"
+            },
+            {
+              "value": "frequently_pass_gas",
+              "label": "Frequently pass gas"
+            },
+            {
+              "value": "stomach_cramps",
+              "label": "Stomach cramps"
+            },
+            {
+              "value": "lower_abdominal_pain",
+              "label": "Lower abdominal pain"
+            },
+            {
+              "value": "itchy_scalp_dandruff",
+              "label": "Itchy Scalp / Dandruff"
+            },
+            {
+              "value": "anxiety_or_low_motivation",
+              "label": "Anxiety or low motivation"
+            },
+            {
+              "value": "lethargy_fatigue",
+              "label": "Lethargy / fatigue"
+            },
+            {
+              "value": "feelings_that_your_bowels_do_not",
+              "label": "Feelings that your bowels do not completely empty"
+            },
+            {
+              "value": "clinically_diagnosed_with_ibd_ulcerative_colitis",
+              "label": "Clinically diagnosed with IBD / Ulcerative colitis, Crohn's, Celiac disease etc."
+            },
+            {
+              "value": "blood_in_stool",
+              "label": "Blood in stool"
+            },
+            {
+              "value": "sugar_craving",
+              "label": "Sugar Craving"
+            },
+            {
+              "value": "rectal_bleeding",
+              "label": "Rectal bleeding"
+            },
+            {
+              "value": "blood_after_wiping",
+              "label": "Blood after wiping"
+            },
+            {
+              "value": "black_colored_stool",
+              "label": "Black colored stool"
+            },
+            {
+              "value": "passing_stool_brings_on_exhaustion",
+              "label": "Passing stool brings on exhaustion"
+            },
+            {
+              "value": "history_of_morphine_use",
+              "label": "History of morphine use"
+            },
+            {
+              "value": "born_via_caesarean_section",
+              "label": "Born via caesarean section"
+            },
+            {
+              "value": "coating_on_your_tongue",
+              "label": "Coating on your tongue"
+            },
+            {
+              "value": "overly_sensitive_to_alcohol",
+              "label": "Overly sensitive to alcohol"
+            },
+            {
+              "value": "taken_more_than_5_courses_of",
+              "label": "Taken more than 5 courses of antibiotics in your life"
+            },
+            {
+              "value": "history_of_roaccutane_or_other_acne",
+              "label": "History of Roaccutane or other acne medication"
+            },
+            {
+              "value": "history_of_chemotherapy",
+              "label": "History of chemotherapy"
+            }
+          ]
+        },
+        {
+          "order": 43,
+          "key": "bacteria",
+          "label": "Bacteria",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "more_than_3_bowel_movements_per",
+              "label": "More than 3 bowel movements per day"
+            },
+            {
+              "value": "diarrhea_loose_stools",
+              "label": "Diarrhea / loose stools"
+            },
+            {
+              "value": "constipation",
+              "label": "Constipation"
+            },
+            {
+              "value": "alternating_stool_consistency",
+              "label": "Alternating stool consistency"
+            },
+            {
+              "value": "over_5_courses_of_antibiotics_in",
+              "label": "Over 5 courses of antibiotics in lifetime"
+            },
+            {
+              "value": "used_antibiotics_within_the_past_2",
+              "label": "Used antibiotics within the past 2 years"
+            },
+            {
+              "value": "history_of_binge_eating_disorder",
+              "label": "History of binge eating disorder"
+            },
+            {
+              "value": "high_histamine",
+              "label": "High histamine"
+            },
+            {
+              "value": "pass_gas_daily",
+              "label": "Pass gas daily"
+            },
+            {
+              "value": "bloat_in_the_evening",
+              "label": "Bloat in the evening"
+            },
+            {
+              "value": "bloat_after_carbohydrates",
+              "label": "Bloat after carbohydrates"
+            },
+            {
+              "value": "crave_carbohydrates",
+              "label": "Crave carbohydrates"
+            },
+            {
+              "value": "wake_up_multiple_times_during_the",
+              "label": "Wake up multiple times during the night"
+            },
+            {
+              "value": "bacterial_infections_utis",
+              "label": "Bacterial infections / UTIs (Urinary tract infections)"
+            },
+            {
+              "value": "intimate_partner_suffers_from_bacterial_infection",
+              "label": "Intimate partner suffers from bacterial infection"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "apathy",
+              "label": "Apathy"
+            },
+            {
+              "value": "unexplained_brain_fog",
+              "label": "Unexplained brain fog"
+            },
+            {
+              "value": "swim_in_chlorinated_pool_5_times",
+              "label": "Swim in chlorinated pool >5 times per week / spa"
+            }
+          ]
+        },
+        {
+          "order": 44,
+          "key": "parasites",
+          "label": "Parasites",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "unexplained_weight_loss",
+              "label": "Unexplained weight loss"
+            },
+            {
+              "value": "fever",
+              "label": "Fever"
+            },
+            {
+              "value": "anal_itching",
+              "label": "Anal itching"
+            },
+            {
+              "value": "wake_up_multiple_times_during_the",
+              "label": "Wake up multiple times during the night"
+            },
+            {
+              "value": "insomnia",
+              "label": "Insomnia"
+            },
+            {
+              "value": "nightmares",
+              "label": "Nightmares"
+            },
+            {
+              "value": "night_sweats",
+              "label": "Night sweats"
+            },
+            {
+              "value": "teeth_grinding",
+              "label": "Teeth grinding"
+            },
+            {
+              "value": "muscle_aches",
+              "label": "Muscle aches"
+            },
+            {
+              "value": "joint_pain",
+              "label": "Joint pain"
+            },
+            {
+              "value": "chronic_fatigue",
+              "label": "Chronic fatigue"
+            },
+            {
+              "value": "constantly_hungry",
+              "label": "Constantly hungry"
+            },
+            {
+              "value": "intense_cravings",
+              "label": "Intense cravings"
+            },
+            {
+              "value": "presence_of_worm_in_stool",
+              "label": "Presence of worm in stool"
+            },
+            {
+              "value": "excess_mucus_in_stool",
+              "label": "Excess mucus in stool"
+            },
+            {
+              "value": "cramps",
+              "label": "Cramps"
+            },
+            {
+              "value": "intrusive_thoughts",
+              "label": "Intrusive thoughts"
+            },
+            {
+              "value": "symptoms_worsen_around_the_full_moon",
+              "label": "Symptoms worsen around the full moon"
+            },
+            {
+              "value": "history_of_food_poisoning",
+              "label": "History of food poisoning"
+            },
+            {
+              "value": "traveler_s_diarrhea",
+              "label": "Traveler's diarrhea"
+            },
+            {
+              "value": "anemia",
+              "label": "Anemia"
+            },
+            {
+              "value": "biting_nails",
+              "label": "Biting nails"
+            },
+            {
+              "value": "unexplained_brain_fog",
+              "label": "Unexplained brain fog"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "apathy",
+              "label": "Apathy"
+            },
+            {
+              "value": "dry_eyes",
+              "label": "Dry eyes"
+            },
+            {
+              "value": "red_eyes",
+              "label": "Red eyes"
+            },
+            {
+              "value": "itchy_skin",
+              "label": "Itchy skin"
+            }
+          ]
+        },
+        {
+          "order": 45,
+          "key": "candida",
+          "label": "Candida",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "oral_thrush",
+              "label": "Oral thrush"
+            },
+            {
+              "value": "white_patches_in_the_mouth_tongue",
+              "label": "White patches in the mouth & tongue"
+            },
+            {
+              "value": "red_spots_on_tongue",
+              "label": "Red spots on tongue"
+            },
+            {
+              "value": "cottony_feeling_in_the_mouth",
+              "label": "Cottony feeling in the mouth"
+            },
+            {
+              "value": "yeast_infections",
+              "label": "Yeast infections"
+            },
+            {
+              "value": "vaginal_itching",
+              "label": "Vaginal itching"
+            },
+            {
+              "value": "jock_itch",
+              "label": "Jock itch"
+            },
+            {
+              "value": "diarrhea",
+              "label": "Diarrhea"
+            },
+            {
+              "value": "cramps",
+              "label": "Cramps"
+            },
+            {
+              "value": "nausea",
+              "label": "Nausea"
+            },
+            {
+              "value": "gas",
+              "label": "Gas"
+            },
+            {
+              "value": "bloating",
+              "label": "Bloating"
+            },
+            {
+              "value": "vision_changes",
+              "label": "Vision changes"
+            },
+            {
+              "value": "headaches",
+              "label": "Headaches"
+            },
+            {
+              "value": "feel_worse_after_sugar",
+              "label": "Feel worse after sugar"
+            },
+            {
+              "value": "brain_fog",
+              "label": "Brain fog"
+            },
+            {
+              "value": "uti_s",
+              "label": "UTI's (Urinary tract infections)"
+            },
+            {
+              "value": "chronic_sinusitis",
+              "label": "Chronic sinusitis"
+            },
+            {
+              "value": "toenail_fungus",
+              "label": "Toenail fungus"
+            },
+            {
+              "value": "athletes_foot",
+              "label": "Athletes foot"
+            },
+            {
+              "value": "skin_fungus",
+              "label": "Skin fungus"
+            },
+            {
+              "value": "joint_pain",
+              "label": "Joint pain"
+            },
+            {
+              "value": "low_mood",
+              "label": "Low mood"
+            },
+            {
+              "value": "recurrent_herpes_outbrakes",
+              "label": "Recurrent herpes outbrakes"
+            }
+          ]
+        },
+        {
+          "order": 46,
+          "key": "mycotoxins",
+          "label": "Mycotoxins",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "weakness",
+              "label": "Weakness"
+            },
+            {
+              "value": "aches",
+              "label": "Aches"
+            },
+            {
+              "value": "cramps",
+              "label": "Cramps"
+            },
+            {
+              "value": "unusual_numbness",
+              "label": "Unusual numbness"
+            },
+            {
+              "value": "ice_pick_pains",
+              "label": "Ice pick pains"
+            },
+            {
+              "value": "headaches",
+              "label": "Headaches"
+            },
+            {
+              "value": "light_sensitivity",
+              "label": "Light sensitivity"
+            },
+            {
+              "value": "tearing_of_the_eyes",
+              "label": "Tearing of the eyes"
+            },
+            {
+              "value": "blurred_vision",
+              "label": "Blurred vision"
+            },
+            {
+              "value": "red_eyes",
+              "label": "Red eyes"
+            },
+            {
+              "value": "sinus_issues",
+              "label": "Sinus issues"
+            },
+            {
+              "value": "persistent_tickly_cough",
+              "label": "Persistent tickly cough"
+            },
+            {
+              "value": "shortness_of_breath",
+              "label": "Shortness of breath"
+            },
+            {
+              "value": "acute_short_sharp_abdominal_pains",
+              "label": "Acute, short, sharp abdominal pains"
+            },
+            {
+              "value": "diarrhea",
+              "label": "Diarrhea"
+            },
+            {
+              "value": "joint_pain",
+              "label": "Joint pain"
+            },
+            {
+              "value": "cognitive_issues",
+              "label": "Cognitive issues"
+            },
+            {
+              "value": "poor_concentration",
+              "label": "Poor concentration"
+            },
+            {
+              "value": "profuse_sweat",
+              "label": "Profuse sweat"
+            },
+            {
+              "value": "disorientation",
+              "label": "Disorientation"
+            },
+            {
+              "value": "apathy",
+              "label": "Apathy"
+            },
+            {
+              "value": "skin_sensitivity",
+              "label": "Skin sensitivity"
+            },
+            {
+              "value": "loss_of_apatite",
+              "label": "Loss of apatite"
+            },
+            {
+              "value": "increased_frequency_of_static_shocks",
+              "label": "Increased frequency of static shocks"
+            },
+            {
+              "value": "tingling",
+              "label": "Tingling"
+            },
+            {
+              "value": "excessive_urination",
+              "label": "Excessive urination"
+            },
+            {
+              "value": "tremors",
+              "label": "Tremors"
+            },
+            {
+              "value": "metalic_taste",
+              "label": "Metalic taste"
+            },
+            {
+              "value": "low_temperature",
+              "label": "Low temperature"
+            },
+            {
+              "value": "water_retention",
+              "label": "Water retention"
+            },
+            {
+              "value": "mold_exposure_in_home",
+              "label": "Mold exposure in home"
+            },
+            {
+              "value": "feel_worse_after_coffee",
+              "label": "Feel worse after coffee"
+            },
+            {
+              "value": "air_conditioning_constantly_on_with_no",
+              "label": "Air conditioning constantly on with no ventilation"
+            },
+            {
+              "value": "lived_in_asia",
+              "label": "Lived in Asia"
+            },
+            {
+              "value": "lived_worked_in_water_damaged_building",
+              "label": "Lived / worked in water damaged building"
+            }
+          ]
+        },
+        {
+          "order": 47,
+          "key": "intestinal_permeability",
+          "label": "Intestinal Permeability",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "increasing_frequency_of_food_reactions",
+              "label": "Increasing frequency of food reactions"
+            },
+            {
+              "value": "unpredictable_food_reactions",
+              "label": "Unpredictable food reactions"
+            },
+            {
+              "value": "aches_pains_swelling_throughout_the_body",
+              "label": "Aches, pains & swelling throughout the body"
+            },
+            {
+              "value": "frequent_bloating_after_eating",
+              "label": "Frequent bloating after eating"
+            },
+            {
+              "value": "long_term_injuries_which_won_t",
+              "label": "Long-term injuries which won't heal"
+            },
+            {
+              "value": "sensitivity_to_gluten",
+              "label": "Sensitivity to gluten"
+            },
+            {
+              "value": "clinically_diagnosed_with_ibd_ulcerative_colitis",
+              "label": "Clinically diagnosed with IBD / Ulcerative colitis, Crohn's, Celiac disease etc."
+            },
+            {
+              "value": "pain_on_the_left_side_of",
+              "label": "Pain on the left side of the rib cage"
+            }
+          ]
+        },
+        {
+          "order": 48,
+          "key": "endotoxemia_health_check",
+          "label": "Endotoxemia Health Check",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "have_not_felt_the_same_after",
+              "label": "Have not felt the same after antibiotic"
+            },
+            {
+              "value": "nafld",
+              "label": "NAFLD (Non-alcoholic fatty liver disease)"
+            },
+            {
+              "value": "old_injuries_flare_up_during_anti",
+              "label": "Old injuries flare up during anti-microbial phase"
+            },
+            {
+              "value": "constipation",
+              "label": "Constipation"
+            },
+            {
+              "value": "hemorrhoids",
+              "label": "Hemorrhoids"
+            },
+            {
+              "value": "blood_in_stool",
+              "label": "Blood in stool"
+            },
+            {
+              "value": "blood_after_wiping",
+              "label": "Blood after wiping"
+            },
+            {
+              "value": "extended_herxheimer_reactions_over_7_days",
+              "label": "Extended Herxheimer reactions over 7 days (flu-like symptoms including headache, joint and muscle pain, body aches, sore throat, general malaise, sweating, chills, nausea, or other symptoms)."
+            }
+          ]
+        },
+        {
+          "order": 49,
+          "key": "stool_analysis",
+          "label": "Stool Analysis",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "follow_up": {
+            "key": "bowel_movement_frequency",
+            "label": "How often do you have bowel movements & how many times a day?",
+            "type": "short_text"
+          },
+          "options": [
+            {
+              "value": "type_1_separate_hard_lumps_rabbit",
+              "label": "Type 1 - Separate hard lumps / \"rabbit droppings\""
+            },
+            {
+              "value": "type_2_lumps_compacted_together",
+              "label": "Type 2 - Lumps compacted together"
+            },
+            {
+              "value": "type_3_log_with_cracks_in",
+              "label": "Type 3 - Log with cracks in the surface"
+            },
+            {
+              "value": "type_4_smooth_log",
+              "label": "Type 4 - Smooth log"
+            },
+            {
+              "value": "type_5_soft_blobs_with_clear",
+              "label": "Type 5 - Soft blobs with clear-cut edges"
+            },
+            {
+              "value": "type_6_mushy_consistency_with_ragged",
+              "label": "Type 6 - Mushy consistency with ragged-edges"
+            },
+            {
+              "value": "type_7_liquid_consistency_with_no",
+              "label": "Type 7 - Liquid consistency with no solid pieces"
+            }
+          ]
+        },
+        {
+          "order": 50,
+          "key": "bristol_stool_chart",
+          "label": "Bristol Stool Chart (reference image shown under Stool Analysis)",
+          "type": "image",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "metabolic_endocrine",
+      "title": "Blood Sugar, Adrenal, Kidney & Thyroid",
+      "fields": [
+        {
+          "order": 51,
+          "key": "blood_sugar",
+          "label": "Blood Sugar",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "irritable_if_a_meal_is_mised",
+              "label": "Irritable if a meal is mised"
+            },
+            {
+              "value": "shaky_if_a_meal_is_missed",
+              "label": "Shaky if a meal is missed"
+            },
+            {
+              "value": "unable_to_train_for_long_period",
+              "label": "Unable to train for long period of time"
+            },
+            {
+              "value": "tired_or_weak_when_a_meal",
+              "label": "Tired or weak when a meal is missed / or following a low-carb diet"
+            },
+            {
+              "value": "lightheaded_if_a_meal_is_missed",
+              "label": "Lightheaded if a meal is missed / or following a low-carb diet"
+            },
+            {
+              "value": "unable_to_follow_a_low_carb",
+              "label": "Unable to follow a low-carb diet or Intermittent fasting"
+            },
+            {
+              "value": "eating_relieves_fatigue",
+              "label": "Eating relieves fatigue"
+            },
+            {
+              "value": "history_of_diabetes_in_family",
+              "label": "History of diabetes in family"
+            },
+            {
+              "value": "tired_immediately_after_eating",
+              "label": "Tired immediately after eating"
+            },
+            {
+              "value": "frequent_urination",
+              "label": "Frequent urination"
+            },
+            {
+              "value": "constant_thirst",
+              "label": "Constant thirst"
+            },
+            {
+              "value": "numbness_in_toes",
+              "label": "Numbness in toes"
+            }
+          ]
+        },
+        {
+          "order": 52,
+          "key": "adrenal_function",
+          "label": "Adrenal Function",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "difficulty_falling_asleep",
+              "label": "Difficulty falling asleep"
+            },
+            {
+              "value": "difficulty_waking_up_or_getting_going",
+              "label": "Difficulty waking up or getting going in the morning"
+            },
+            {
+              "value": "history_of_high_or_low_blood",
+              "label": "History of high or low blood pressure"
+            },
+            {
+              "value": "grinding_teeth_at_night",
+              "label": "Grinding teeth at night"
+            },
+            {
+              "value": "chronic_back_or_knee_pain",
+              "label": "Chronic back or knee pain"
+            },
+            {
+              "value": "become_dizzy_when_standing_suddenly",
+              "label": "Become dizzy when standing suddenly"
+            },
+            {
+              "value": "crave_salty_foods",
+              "label": "Crave salty foods"
+            },
+            {
+              "value": "emotionally_traumatic_events_in_the_past",
+              "label": "Emotionally traumatic events in the past"
+            }
+          ]
+        },
+        {
+          "order": 53,
+          "key": "kidney_function",
+          "label": "Kidney Function",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "urination_problem",
+              "label": "Urination problem"
+            },
+            {
+              "value": "pain_in_lower_back",
+              "label": "Pain in lower back"
+            },
+            {
+              "value": "swelling_around_the_ankles",
+              "label": "Swelling around the ankles"
+            },
+            {
+              "value": "excessive_thirst",
+              "label": "Excessive thirst"
+            },
+            {
+              "value": "you_drink_less_than_2_liters",
+              "label": "You drink less than 2 liters of water a day"
+            },
+            {
+              "value": "clear_urine",
+              "label": "Clear urine"
+            },
+            {
+              "value": "you_drink_alcohol_more_than_once",
+              "label": "You drink alcohol more than once a month"
+            },
+            {
+              "value": "you_take_synthetic_recreational_drugs",
+              "label": "You take synthetic recreational drugs"
+            }
+          ]
+        },
+        {
+          "order": 54,
+          "key": "hypothyroidism",
+          "label": "Hypothyroidism",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "poor_short_term_memory",
+              "label": "Poor short term memory"
+            },
+            {
+              "value": "struggle_working_under_pressure",
+              "label": "Struggle working under pressure"
+            },
+            {
+              "value": "losing_the_outer_third_of_the",
+              "label": "Losing the outer third of the eyebrow"
+            },
+            {
+              "value": "mercury_fillings",
+              "label": "Mercury fillings"
+            },
+            {
+              "value": "enlarged_eyes",
+              "label": "Enlarged eyes"
+            },
+            {
+              "value": "difficulty_losing_weight",
+              "label": "Difficulty losing weight"
+            },
+            {
+              "value": "difficulty_waking_up_or_getting_going",
+              "label": "Difficulty waking up or getting going in the morning"
+            },
+            {
+              "value": "stiff_muscles_in_the_morning",
+              "label": "Stiff muscles in the morning"
+            },
+            {
+              "value": "weakened_muscle",
+              "label": "Weakened muscle"
+            },
+            {
+              "value": "easily_fatigued_or_sleepy_during_the",
+              "label": "Easily fatigued or sleepy during the day"
+            },
+            {
+              "value": "constipation",
+              "label": "Constipation"
+            },
+            {
+              "value": "hair_loss",
+              "label": "Hair loss"
+            },
+            {
+              "value": "diagnosed_with_thyroid_condition",
+              "label": "Diagnosed with thyroid condition"
+            },
+            {
+              "value": "consistently_low_mood",
+              "label": "Consistently low mood"
+            },
+            {
+              "value": "don_t_use_a_fluoride_water",
+              "label": "Don't use a fluoride water filter for drinking"
+            },
+            {
+              "value": "consume_large_fish_more_than_twice",
+              "label": "Consume large fish more than twice per week (salmon, tuna, shark etc.)"
+            },
+            {
+              "value": "pale_skin",
+              "label": "Pale skin"
+            },
+            {
+              "value": "dry_skin",
+              "label": "Dry skin"
+            },
+            {
+              "value": "brittle_hair_and_or_nails",
+              "label": "Brittle hair and / or nails"
+            },
+            {
+              "value": "cold_hands_and_or_feet",
+              "label": "Cold hands and / or feet"
+            },
+            {
+              "value": "sensitive_to_cold_temperatures",
+              "label": "Sensitive to cold temperatures"
+            },
+            {
+              "value": "muscle_cramps",
+              "label": "Muscle cramps"
+            },
+            {
+              "value": "fertility_issues",
+              "label": "Fertility issues"
+            },
+            {
+              "value": "menstrual_irregularities",
+              "label": "Menstrual irregularities"
+            },
+            {
+              "value": "water_retention",
+              "label": "Water retention"
+            },
+            {
+              "value": "history_of_epstein_barr_virus",
+              "label": "History of Epstein Barr Virus"
+            },
+            {
+              "value": "average_morning_body_temperature_36_5",
+              "label": "Average morning body temperature 36.5°C"
+            },
+            {
+              "value": "currently_on_the_birth_control_pill",
+              "label": "Currently on the birth control pill"
+            },
+            {
+              "value": "chronic_dieting",
+              "label": "Chronic dieting"
+            }
+          ]
+        },
+        {
+          "order": 55,
+          "key": "hyperthyroidism",
+          "label": "Hyperthyroidism",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "heat_intolerance",
+              "label": "Heat intolerance"
+            },
+            {
+              "value": "nervousness",
+              "label": "Nervousness"
+            },
+            {
+              "value": "hard_to_put_on_weight_or",
+              "label": "Hard to put on weight or build muscle"
+            },
+            {
+              "value": "warm_moist_skin",
+              "label": "Warm moist skin"
+            },
+            {
+              "value": "trembling_hands",
+              "label": "Trembling hands"
+            },
+            {
+              "value": "heart_palpitations",
+              "label": "Heart palpitations"
+            },
+            {
+              "value": "nausea",
+              "label": "Nausea"
+            },
+            {
+              "value": "fast_heart_rate",
+              "label": "Fast heart rate"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "insomnia",
+              "label": "Insomnia"
+            },
+            {
+              "value": "night_sweats",
+              "label": "Night sweats"
+            },
+            {
+              "value": "breathlessness",
+              "label": "Breathlessness"
+            },
+            {
+              "value": "increased_bowel_movements",
+              "label": "Increased bowel movements"
+            },
+            {
+              "value": "loose_stools",
+              "label": "Loose stools"
+            },
+            {
+              "value": "light_or_absent_menstrual_cycle",
+              "label": "Light or absent menstrual cycle"
+            },
+            {
+              "value": "use_of_thyroid_medication",
+              "label": "Use of thyroid medication"
+            },
+            {
+              "value": "hair_loss",
+              "label": "Hair loss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "female_health",
+      "title": "Female Health",
+      "fields": [
+        {
+          "order": 56,
+          "key": "do_you_take_birth_control_if",
+          "label": "Do you take birth control? If yes, which one?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 57,
+          "key": "do_you_know_that_being_on",
+          "label": "Do you know that being on birth control, you are not experiencing a true cycle?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 58,
+          "key": "do_you_experience_any_side_effects",
+          "label": "Do you experience any side effects with birth control?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 59,
+          "key": "were_you_placed_on_birth_control",
+          "label": "Were you placed on birth control for any other reason than birth control (acne, PCOS, endometriosis, migraines, irregular cycles etc.)?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 60,
+          "key": "if_no_birth_control_do_you",
+          "label": "IF NO BIRTH CONTROL - Do you have a regular cycle? How long is it?",
+          "type": "short_text",
+          "required": false,
+          "conditional": "Only show if the birth control answer is \"No\""
+        },
+        {
+          "order": 61,
+          "key": "do_you_currently_track_ovulation_and",
+          "label": "Do you currently track ovulation and cervical mucus?",
+          "type": "single_select",
+          "required": false,
+          "placeholder": "Please Select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "YES"
+            },
+            {
+              "value": "no",
+              "label": "NO"
+            }
+          ]
+        },
+        {
+          "order": 62,
+          "key": "do_you_track_your_morning_body",
+          "label": "Do you track your morning body temperature?",
+          "type": "single_select",
+          "required": false,
+          "placeholder": "Please Select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "YES"
+            },
+            {
+              "value": "no",
+              "label": "NO"
+            }
+          ]
+        },
+        {
+          "order": 63,
+          "key": "what_current_pms_symptoms_do_you",
+          "label": "What current PMS symptoms do you experience?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 64,
+          "key": "have_you_been_diagnosed_with_pcos",
+          "label": "Have you been diagnosed with PCOS? If so, how (ultrasound, bloodwork...)?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 65,
+          "key": "have_you_been_diagnosed_endometriosis_adenomyosis",
+          "label": "Have you been diagnosed endometriosis, adenomyosis, fibroids or cysts?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "order": 66,
+          "key": "high_progesterone",
+          "label": "High Progesterone",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "breast_discomfort",
+              "label": "Breast discomfort"
+            },
+            {
+              "value": "insomnia",
+              "label": "Insomnia"
+            },
+            {
+              "value": "drowsiness",
+              "label": "Drowsiness"
+            },
+            {
+              "value": "slight_dizziness",
+              "label": "Slight dizziness"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "sense_of_physical_instability",
+              "label": "Sense of physical instability"
+            },
+            {
+              "value": "feeling_of_being_drunk_or_spinning",
+              "label": "feeling of being drunk or spinning"
+            },
+            {
+              "value": "heaviness_of_the_extremities",
+              "label": "Heaviness of the extremities"
+            },
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "feeling_tense_or_irritable",
+              "label": "Feeling tense or irritable"
+            },
+            {
+              "value": "nausea",
+              "label": "Nausea"
+            },
+            {
+              "value": "change_in_appetite",
+              "label": "Change in appetite"
+            },
+            {
+              "value": "water_retention",
+              "label": "Water retention"
+            },
+            {
+              "value": "weight_gain",
+              "label": "Weight gain"
+            },
+            {
+              "value": "acne",
+              "label": "Acne"
+            }
+          ]
+        },
+        {
+          "order": 67,
+          "key": "low_progesterone",
+          "label": "Low Progesterone",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "insomnia",
+              "label": "Insomnia"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "spoting",
+              "label": "Spoting"
+            },
+            {
+              "value": "amenorrhea",
+              "label": "Amenorrhea"
+            },
+            {
+              "value": "oligomenorrhea",
+              "label": "Oligomenorrhea"
+            },
+            {
+              "value": "frequent_periods",
+              "label": "Frequent periods"
+            },
+            {
+              "value": "pms_with_early_onset",
+              "label": "PMS with early onset"
+            },
+            {
+              "value": "endometriosis",
+              "label": "Endometriosis"
+            },
+            {
+              "value": "fibrocystic_breast_tissue",
+              "label": "Fibrocystic breast tissue"
+            },
+            {
+              "value": "water_retention",
+              "label": "Water retention"
+            }
+          ]
+        },
+        {
+          "order": 68,
+          "key": "high_estrogen",
+          "label": "High Estrogen",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "endometriosis",
+              "label": "Endometriosis"
+            },
+            {
+              "value": "heavy_menstrual_cycle",
+              "label": "Heavy menstrual cycle"
+            },
+            {
+              "value": "uterine_fibroids",
+              "label": "Uterine fibroids"
+            },
+            {
+              "value": "fibrocystic_breasts",
+              "label": "Fibrocystic breasts"
+            },
+            {
+              "value": "excessive_mental_chatter_dwell_on_things",
+              "label": "Excessive mental chatter, dwell on things longer or harder to switch off from things"
+            },
+            {
+              "value": "exaggerated_stress_response",
+              "label": "Exaggerated stress response"
+            },
+            {
+              "value": "hold_onto_fat_easily",
+              "label": "Hold onto fat easily"
+            },
+            {
+              "value": "store_fat_or_hold_onto_water",
+              "label": "Store fat or hold onto water retention easily on the glutes"
+            },
+            {
+              "value": "store_fat_or_hold_onto_water",
+              "label": "Store fat or hold onto water retention easily on the thighs"
+            },
+            {
+              "value": "store_fat_or_hold_onto_water",
+              "label": "Store fat or hold onto water retention easily on the back of the arms"
+            },
+            {
+              "value": "store_fat_or_hold_onto_water",
+              "label": "Store fat or hold onto water retention easily on the hips"
+            },
+            {
+              "value": "store_fat_or_hold_onto_water",
+              "label": "Store fat or hold onto water retention easily on the lower abdomen"
+            },
+            {
+              "value": "store_fat_or_hold_onto_water",
+              "label": "Store fat or hold onto water retention easily on the chest"
+            },
+            {
+              "value": "crave_sugar",
+              "label": "Crave sugar"
+            },
+            {
+              "value": "crave_chocolate",
+              "label": "Crave chocolate"
+            },
+            {
+              "value": "mood_swings",
+              "label": "Mood swings"
+            },
+            {
+              "value": "headaches",
+              "label": "Headaches"
+            },
+            {
+              "value": "poor_circulation",
+              "label": "Poor circulation (including varicose veins)"
+            },
+            {
+              "value": "easy_bruising",
+              "label": "Easy bruising"
+            },
+            {
+              "value": "bloating",
+              "label": "Bloating"
+            },
+            {
+              "value": "intolerance_to_heat",
+              "label": "Intolerance to heat"
+            },
+            {
+              "value": "sensitivity_to_caffeine",
+              "label": "Sensitivity to caffeine"
+            },
+            {
+              "value": "histamine_issues",
+              "label": "Histamine issues"
+            },
+            {
+              "value": "poor_motility",
+              "label": "Poor motility"
+            }
+          ]
+        },
+        {
+          "order": 69,
+          "key": "low_estrogen",
+          "label": "Low Estrogen",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "hot_flushes",
+              "label": "Hot flushes"
+            },
+            {
+              "value": "night_sweats",
+              "label": "Night sweats"
+            },
+            {
+              "value": "peri_menopausal_post_menopausal",
+              "label": "Peri-menopausal / post-menopausal"
+            },
+            {
+              "value": "pcos",
+              "label": "PCOS"
+            },
+            {
+              "value": "absence_of_menstrual_cycle",
+              "label": "Absence of menstrual cycle"
+            },
+            {
+              "value": "incontinence",
+              "label": "Incontinence"
+            },
+            {
+              "value": "frequent_uti_infections",
+              "label": "Frequent UTI infections"
+            },
+            {
+              "value": "brain_fog",
+              "label": "Brain fog"
+            },
+            {
+              "value": "lack_of_motivation",
+              "label": "Lack of motivation"
+            },
+            {
+              "value": "forgetfulness",
+              "label": "Forgetfulness"
+            },
+            {
+              "value": "insomnia",
+              "label": "Insomnia"
+            },
+            {
+              "value": "gaining_fat_around_the_mid_section",
+              "label": "Gaining fat around the mid-section"
+            },
+            {
+              "value": "poor_bone_mineral_density_osteoporosis",
+              "label": "Poor bone mineral density / osteoporosis"
+            },
+            {
+              "value": "loss_of_fat_and_muscle_on",
+              "label": "Loss of fat and muscle on the lower body"
+            },
+            {
+              "value": "feel_better_in_week_2_of",
+              "label": "Feel better in week 2 of the menstrual cycle"
+            },
+            {
+              "value": "facial_hair",
+              "label": "Facial hair"
+            },
+            {
+              "value": "thinning_hair",
+              "label": "Thinning hair"
+            },
+            {
+              "value": "loss_of_breast_fullness_sagging",
+              "label": "Loss of breast fullness / sagging"
+            },
+            {
+              "value": "vaginal_dryness",
+              "label": "Vaginal dryness"
+            },
+            {
+              "value": "menstrual_flow_is_less_than_3",
+              "label": "Menstrual flow is less than 3 days"
+            },
+            {
+              "value": "painful_intercourse",
+              "label": "Painful intercourse"
+            },
+            {
+              "value": "feel_better_after_a_glass_of",
+              "label": "Feel better after a glass of red wine"
+            }
+          ]
+        },
+        {
+          "order": 70,
+          "key": "low_testosterone",
+          "label": "Low Testosterone (females)",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "loss_of_libido",
+              "label": "Loss of libido"
+            },
+            {
+              "value": "impaired_sexual_function",
+              "label": "Impaired sexual function"
+            },
+            {
+              "value": "increased_aches_and_pains",
+              "label": "Increased aches and pains"
+            },
+            {
+              "value": "incontinence",
+              "label": "Incontinence"
+            },
+            {
+              "value": "thinning_skin",
+              "label": "Thinning skin"
+            },
+            {
+              "value": "thin_tissue_of_the_vulva_and",
+              "label": "Thin tissue of the vulva and labia"
+            },
+            {
+              "value": "loss_of_muscle_tone",
+              "label": "Loss of muscle tone"
+            },
+            {
+              "value": "wrinkled_skin",
+              "label": "Wrinkled skin"
+            },
+            {
+              "value": "hot_flashes",
+              "label": "Hot flashes"
+            },
+            {
+              "value": "depression",
+              "label": "Depression"
+            },
+            {
+              "value": "lack_of_drive_and_confidence",
+              "label": "Lack of drive and confidence"
+            },
+            {
+              "value": "lichen_sclerosus",
+              "label": "Lichen Sclerosus"
+            }
+          ]
+        },
+        {
+          "order": 71,
+          "key": "pcos",
+          "label": "PCOS",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "excess_hair_growth",
+              "label": "Excess hair growth"
+            },
+            {
+              "value": "male_pattern_hair_loss_on_head",
+              "label": "Male pattern hair loss on head"
+            },
+            {
+              "value": "weight_gain",
+              "label": "Weight gain"
+            },
+            {
+              "value": "acne",
+              "label": "Acne"
+            },
+            {
+              "value": "irregular_cycles",
+              "label": "Irregular cycles"
+            },
+            {
+              "value": "anovulatory_cycles",
+              "label": "Anovulatory cycles (absence of ovulation)"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "sub_fertility",
+              "label": "Sub-fertility"
+            },
+            {
+              "value": "ibs",
+              "label": "IBS"
+            },
+            {
+              "value": "food_tolerances",
+              "label": "Food tolerances"
+            },
+            {
+              "value": "sugar_cravings",
+              "label": "Sugar cravings"
+            },
+            {
+              "value": "insulin_resistance",
+              "label": "Insulin resistance"
+            }
+          ]
+        },
+        {
+          "order": 72,
+          "key": "endometriosis",
+          "label": "Endometriosis",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "heavy_bleeding",
+              "label": "Heavy bleeding"
+            },
+            {
+              "value": "painful_periods",
+              "label": "Painful periods"
+            },
+            {
+              "value": "ovulation_pain",
+              "label": "Ovulation pain"
+            },
+            {
+              "value": "ibs",
+              "label": "IBS"
+            },
+            {
+              "value": "nickel_allergies",
+              "label": "Nickel allergies"
+            },
+            {
+              "value": "painful_intercourse",
+              "label": "Painful intercourse"
+            },
+            {
+              "value": "blood_clots",
+              "label": "Blood clots"
+            },
+            {
+              "value": "histamine_intolerance",
+              "label": "Histamine intolerance"
+            },
+            {
+              "value": "long_follicular_phase",
+              "label": "Long follicular phase"
+            },
+            {
+              "value": "short_luteal_phase",
+              "label": "Short luteal phase"
+            },
+            {
+              "value": "fertility_challenges",
+              "label": "Fertility challenges"
+            },
+            {
+              "value": "estrogen_dominant_profile",
+              "label": "Estrogen dominant profile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "systems_and_stress",
+      "title": "Lymphatic, Environment, Sleep, Oral, Vagus & Stress",
+      "fields": [
+        {
+          "order": 73,
+          "key": "lymphatic_system",
+          "label": "Lymphatic System",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "swollen_lymph_glands",
+              "label": "Swollen lymph glands"
+            },
+            {
+              "value": "feeling_stiff_after_sitting_too_long",
+              "label": "Feeling stiff after sitting too long"
+            },
+            {
+              "value": "feeling_stiff_in_the_morning",
+              "label": "Feeling stiff in the morning"
+            },
+            {
+              "value": "imbalanced_body_temperature_from_one_side",
+              "label": "Imbalanced body temperature from one side to another"
+            },
+            {
+              "value": "reoccurring_infections_of_the_ears_nose",
+              "label": "Reoccurring infections of the ears, nose and / or throat"
+            },
+            {
+              "value": "cold_sores",
+              "label": "Cold sores"
+            },
+            {
+              "value": "low_immune_system",
+              "label": "Low immune system"
+            },
+            {
+              "value": "boils_sites",
+              "label": "Boils & sites"
+            },
+            {
+              "value": "slow_wound_healing",
+              "label": "Slow wound healing"
+            },
+            {
+              "value": "allergic_symptoms",
+              "label": "Allergic symptoms (Discharge from the eyes, puffiness under eyes, excessive mucosa production)"
+            },
+            {
+              "value": "frequent_headaches",
+              "label": "Frequent headaches"
+            },
+            {
+              "value": "tattoos",
+              "label": "Tattoos"
+            }
+          ]
+        },
+        {
+          "order": 74,
+          "key": "environmental_factors",
+          "label": "Environmental Factors",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "follow_up": {
+            "key": "natural_light_hours",
+            "label": "How may hours of natural light are you exposed each day?",
+            "type": "short_text"
+          },
+          "options": [
+            {
+              "value": "you_lived_or_worked_in_buildings",
+              "label": "You lived or worked in buildings with mold."
+            },
+            {
+              "value": "you_do_not_use_a_water",
+              "label": "You do NOT use a water filter for drinking."
+            },
+            {
+              "value": "there_is_a_wi_fi_router",
+              "label": "There is a Wi-Fi router in your bedroom."
+            },
+            {
+              "value": "you_have_mercury_fillings",
+              "label": "You have mercury fillings."
+            },
+            {
+              "value": "you_do_not_stand_barefoot_outdoors",
+              "label": "You do NOT stand barefoot outdoors or on cement daily."
+            },
+            {
+              "value": "you_live_next_to_power_lines",
+              "label": "You live next to power lines or industrial plants."
+            },
+            {
+              "value": "you_work_with_chemicals_or_petroleum",
+              "label": "You work with chemicals or petroleum (e.g. hairdresser, at a factory, gas station etc.)."
+            }
+          ]
+        },
+        {
+          "order": 75,
+          "key": "sleep",
+          "label": "Sleep",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "average_duration_of_sleep_6_hours",
+              "label": "Average duration of sleep < 6 hours"
+            },
+            {
+              "value": "go_to_sleep_after_10pm",
+              "label": "Go to sleep after 10PM"
+            },
+            {
+              "value": "sleep_more_than_9_hours_per",
+              "label": "Sleep more than 9 hours per night"
+            },
+            {
+              "value": "wake_during_sleep",
+              "label": "Wake during sleep"
+            },
+            {
+              "value": "travel_across_time_zones_more_than",
+              "label": "Travel across time zones more than once a month"
+            },
+            {
+              "value": "work_shifts",
+              "label": "Work shifts"
+            },
+            {
+              "value": "use_electronic_screens_within_1_hour",
+              "label": "Use electronic screens within 1 hour of bed"
+            },
+            {
+              "value": "use_polyester_bedsheets",
+              "label": "Use polyester bedsheets"
+            },
+            {
+              "value": "poor_air_quality_in_bedroom",
+              "label": "Poor air quality in bedroom"
+            },
+            {
+              "value": "consume_caffeine_after_3pm",
+              "label": "Consume caffeine after 3PM"
+            },
+            {
+              "value": "train_after_5pm",
+              "label": "Train after 5PM"
+            },
+            {
+              "value": "eat_within_2_hours_of_sleeping",
+              "label": "Eat within 2 hours of sleeping"
+            }
+          ]
+        },
+        {
+          "order": 76,
+          "key": "mastication",
+          "label": "Mastication",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "tmj_issues",
+              "label": "TMJ issues"
+            },
+            {
+              "value": "jaws_clicks_or_crunches_when_chewing",
+              "label": "Jaws clicks or crunches when chewing"
+            },
+            {
+              "value": "chew_predominantly_on_one_side",
+              "label": "Chew predominantly on one side"
+            },
+            {
+              "value": "pain_in_jaw",
+              "label": "Pain in jaw"
+            }
+          ]
+        },
+        {
+          "order": 77,
+          "key": "oral_tolerance",
+          "label": "Oral Tolerance",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "last_person_to_finish_meals",
+              "label": "Last person to finish meals"
+            },
+            {
+              "value": "mouth_does_not_reflect_light",
+              "label": "Mouth does not reflect light"
+            },
+            {
+              "value": "bubbles_near_the_sub_mandibular_glands",
+              "label": "Bubbles near the sub-mandibular glands"
+            },
+            {
+              "value": "high_fiber_food_challenging_to_eat",
+              "label": "High fiber food challenging to eat"
+            },
+            {
+              "value": "poorly_controlled_diabetes",
+              "label": "Poorly controlled diabetes"
+            },
+            {
+              "value": "use_of_prescribed_medicines_xanax_or",
+              "label": "Use of prescribed medicines, Xanax or Zoloft"
+            },
+            {
+              "value": "increasing_frequency_of_food_reactions",
+              "label": "Increasing frequency of food reactions"
+            },
+            {
+              "value": "unpredictable_food_reactions",
+              "label": "Unpredictable food reactions"
+            }
+          ]
+        },
+        {
+          "order": 78,
+          "key": "mouth_health",
+          "label": "Mouth Health",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "white_patches",
+              "label": "White patches"
+            },
+            {
+              "value": "bleeding_gums",
+              "label": "Bleeding gums"
+            }
+          ]
+        },
+        {
+          "order": 79,
+          "key": "vagus_nerve_function",
+          "label": "Vagus Nerve Function",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "zero_visible_sof_palate_contraction",
+              "label": "Zero visible sof palate contraction"
+            },
+            {
+              "value": "fatigues_soft_palate_contraction",
+              "label": "Fatigues soft palate contraction"
+            },
+            {
+              "value": "lack_of_gag_reflex",
+              "label": "Lack of gag reflex"
+            },
+            {
+              "value": "hypersensitive_gag_reflex",
+              "label": "Hypersensitive gag reflex"
+            },
+            {
+              "value": "inability_to_swallow_supplements",
+              "label": "Inability to swallow supplements"
+            },
+            {
+              "value": "suffered_from_head_trauma",
+              "label": "Suffered from head trauma (whiplash etc.)"
+            },
+            {
+              "value": "elevated_hrv",
+              "label": "Elevated HRV"
+            },
+            {
+              "value": "delayed_pupil_response",
+              "label": "Delayed pupil response"
+            },
+            {
+              "value": "lack_of_smell",
+              "label": "Lack of smell"
+            },
+            {
+              "value": "dysautonomia",
+              "label": "Dysautonomia"
+            },
+            {
+              "value": "globus_pharynges",
+              "label": "Globus pharynges"
+            },
+            {
+              "value": "suffer_from_either_gastroparesis_or_achalasia",
+              "label": "Suffer from either Gastroparesis or Achalasia"
+            }
+          ]
+        },
+        {
+          "order": 80,
+          "key": "psychoemotional_stress",
+          "label": "Psychoemotional Stress",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "perfectionism",
+              "label": "Perfectionism"
+            },
+            {
+              "value": "competitiveness",
+              "label": "Competitiveness"
+            },
+            {
+              "value": "self_doubt",
+              "label": "Self doubt"
+            },
+            {
+              "value": "lack_of_self_worth",
+              "label": "Lack of self-worth"
+            },
+            {
+              "value": "lack_of_self_identity",
+              "label": "Lack of self-identity"
+            },
+            {
+              "value": "lack_of_direction",
+              "label": "Lack of direction"
+            },
+            {
+              "value": "distrust",
+              "label": "Distrust"
+            },
+            {
+              "value": "trauma",
+              "label": "Trauma"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            },
+            {
+              "value": "irrational_phobias",
+              "label": "Irrational phobias"
+            },
+            {
+              "value": "lack_of_social_interaction",
+              "label": "Lack of social interaction"
+            },
+            {
+              "value": "lack_of_support",
+              "label": "Lack of support"
+            },
+            {
+              "value": "anger",
+              "label": "Anger"
+            },
+            {
+              "value": "heartbreak",
+              "label": "Heartbreak"
+            },
+            {
+              "value": "economic_struggles",
+              "label": "Economic struggles"
+            },
+            {
+              "value": "body_image",
+              "label": "Body image"
+            }
+          ]
+        },
+        {
+          "order": 81,
+          "key": "physiological_stress",
+          "label": "Physiological Stress",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "parasites",
+              "label": "Parasites"
+            },
+            {
+              "value": "dysbiosis",
+              "label": "Dysbiosis"
+            },
+            {
+              "value": "mold_exposure_fungal_infection",
+              "label": "Mold exposure / fungal infection"
+            },
+            {
+              "value": "intestinal_permeability",
+              "label": "Intestinal permeability"
+            },
+            {
+              "value": "endotoxemia",
+              "label": "Endotoxemia"
+            },
+            {
+              "value": "viruses",
+              "label": "Viruses"
+            },
+            {
+              "value": "dyslipidemia",
+              "label": "Dyslipidemia"
+            },
+            {
+              "value": "high_toxic_load",
+              "label": "High toxic load"
+            },
+            {
+              "value": "andropause_menopause",
+              "label": "Andropause / menopause"
+            },
+            {
+              "value": "hypothyroidism",
+              "label": "Hypothyroidism"
+            },
+            {
+              "value": "diabetes_insulin_resistance",
+              "label": "Diabetes / Insulin resistance"
+            },
+            {
+              "value": "nutrient_deficiencies",
+              "label": "Nutrient deficiencies"
+            },
+            {
+              "value": "inflammation",
+              "label": "Inflammation"
+            },
+            {
+              "value": "lack_of_sunlight",
+              "label": "Lack of sunlight"
+            },
+            {
+              "value": "obesity",
+              "label": "Obesity"
+            },
+            {
+              "value": "liver_kidney_dysfunction",
+              "label": "Liver / kidney dysfunction"
+            }
+          ]
+        },
+        {
+          "order": 82,
+          "key": "physical_stress",
+          "label": "Physical Stress",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "excessive_doms",
+              "label": "Excessive DOMS (Delayed onset muscle soreness )"
+            },
+            {
+              "value": "high_training_volume",
+              "label": "High training volume"
+            },
+            {
+              "value": "poor_posture",
+              "label": "Poor posture"
+            },
+            {
+              "value": "injury",
+              "label": "Injury"
+            },
+            {
+              "value": "lack_of_aerobic_capacity",
+              "label": "Lack of aerobic capacity"
+            },
+            {
+              "value": "restricted_nasal_breathing",
+              "label": "Restricted nasal breathing"
+            },
+            {
+              "value": "constipation",
+              "label": "Constipation"
+            },
+            {
+              "value": "stagnant_insufficient_movement",
+              "label": "Stagnant / insufficient movement"
+            }
+          ]
+        },
+        {
+          "order": 83,
+          "key": "dietary_stress",
+          "label": "Dietary Stress",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "overconsumption",
+              "label": "Overconsumption"
+            },
+            {
+              "value": "underconsumption",
+              "label": "Underconsumption"
+            },
+            {
+              "value": "stimulants",
+              "label": "Stimulants"
+            },
+            {
+              "value": "dehydration",
+              "label": "Dehydration"
+            },
+            {
+              "value": "trigger_foods",
+              "label": "Trigger foods"
+            },
+            {
+              "value": "blood_sugar_dysregulation",
+              "label": "Blood sugar dysregulation"
+            },
+            {
+              "value": "poor_relationship_to_food",
+              "label": "Poor relationship to food"
+            },
+            {
+              "value": "limited_food_diversity",
+              "label": "Limited food diversity"
+            }
+          ]
+        },
+        {
+          "order": 84,
+          "key": "lifestyle_stress",
+          "label": "Lifestyle Stress",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "loss_of_a_loved_one",
+              "label": "Loss of a loved one"
+            },
+            {
+              "value": "loss_of_job",
+              "label": "Loss of job"
+            },
+            {
+              "value": "changing_job",
+              "label": "Changing job"
+            },
+            {
+              "value": "moving_house",
+              "label": "Moving house"
+            },
+            {
+              "value": "divorce_break_up",
+              "label": "Divorce / break-up"
+            },
+            {
+              "value": "travel",
+              "label": "Travel"
+            },
+            {
+              "value": "school",
+              "label": "School"
+            },
+            {
+              "value": "lockdown",
+              "label": "Lockdown"
+            }
+          ]
+        },
+        {
+          "order": 85,
+          "key": "hyperfunction",
+          "label": "Hyperfunction",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "wake_up_before_alarm_clock",
+              "label": "Wake up before alarm clock"
+            },
+            {
+              "value": "crave_sugar",
+              "label": "Crave sugar"
+            },
+            {
+              "value": "central_obesity",
+              "label": "Central obesity"
+            },
+            {
+              "value": "shaky_between_meals",
+              "label": "Shaky between meals"
+            },
+            {
+              "value": "irritable",
+              "label": "Irritable"
+            },
+            {
+              "value": "easily_angered_short_fused",
+              "label": "Easily angered / short-fused"
+            },
+            {
+              "value": "amenorrhea",
+              "label": "Amenorrhea (loss of menstrual cycle)"
+            },
+            {
+              "value": "hypertension_high_blood_pressure",
+              "label": "Hypertension / high blood pressure"
+            },
+            {
+              "value": "grind_teeth",
+              "label": "Grind teeth"
+            },
+            {
+              "value": "frequent_headaches",
+              "label": "Frequent headaches"
+            },
+            {
+              "value": "crave_carbohydrates_after_midday_especially_in",
+              "label": "Crave carbohydrates after midday / especially in the evening"
+            },
+            {
+              "value": "wake_up_multiple_times_during_the",
+              "label": "Wake up multiple times during the night"
+            },
+            {
+              "value": "takes_longer_than_30_minutes_to",
+              "label": "Takes longer than 30 minutes to fall asleep"
+            },
+            {
+              "value": "thoughts_racing_through_head",
+              "label": "Thoughts racing through head"
+            },
+            {
+              "value": "sweet_easily",
+              "label": "Sweet easily"
+            },
+            {
+              "value": "tight_muscles",
+              "label": "Tight muscles"
+            }
+          ]
+        },
+        {
+          "order": 86,
+          "key": "hypofunction",
+          "label": "Hypofunction",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "use_snooze_button_set_several_alarms",
+              "label": "Use snooze button / set several alarms"
+            },
+            {
+              "value": "require_coffee_in_the_mornings_feel",
+              "label": "Require coffee in the mornings / feel tired without coffee"
+            },
+            {
+              "value": "desire_to_nap_midday",
+              "label": "Desire to nap midday"
+            },
+            {
+              "value": "afternoon_crash_in_energy",
+              "label": "Afternoon crash in energy"
+            },
+            {
+              "value": "chronic_weakness",
+              "label": "Chronic weakness"
+            },
+            {
+              "value": "fatigue",
+              "label": "Fatigue"
+            },
+            {
+              "value": "decrease_stamina_poor_exercise_tolerance",
+              "label": "Decrease stamina / poor exercise tolerance"
+            },
+            {
+              "value": "decreased_libido_amenorrhea",
+              "label": "Decreased libido / Amenorrhea (loss of menstrual cycle)"
+            },
+            {
+              "value": "crave_salt",
+              "label": "Crave salt"
+            },
+            {
+              "value": "postural_dizziness",
+              "label": "Postural dizziness"
+            },
+            {
+              "value": "muscle_or_joint_pain_excessive_doms",
+              "label": "Muscle or joint pain / excessive DOMS"
+            },
+            {
+              "value": "skin_tender_to_apply_pressure",
+              "label": "Skin tender to apply pressure"
+            },
+            {
+              "value": "bruise_easily",
+              "label": "Bruise easily"
+            },
+            {
+              "value": "hypotension_low_blood_pressure",
+              "label": "Hypotension / low blood pressure"
+            },
+            {
+              "value": "emotionally_flat",
+              "label": "Emotionally flat"
+            },
+            {
+              "value": "poor_concertation_memory",
+              "label": "Poor concertation & memory"
+            },
+            {
+              "value": "feel_overcommitted_in_daily_life",
+              "label": "Feel overcommitted in daily life"
+            },
+            {
+              "value": "reclusive_behavior",
+              "label": "Reclusive behavior"
+            },
+            {
+              "value": "hypermobile_joints",
+              "label": "Hypermobile joints"
+            },
+            {
+              "value": "medial_bilateral_knee_pain",
+              "label": "Medial bilateral knee pain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "biofeedback_markers",
+      "title": "Biofeedback Visual Markers",
+      "fields": [
+        {
+          "order": 87,
+          "key": "nails",
+          "label": "Nails",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "vertical_ridges",
+              "label": "Vertical ridges"
+            },
+            {
+              "value": "brittle_nails",
+              "label": "Brittle nails"
+            },
+            {
+              "value": "bite",
+              "label": "Bite"
+            },
+            {
+              "value": "splitting",
+              "label": "Splitting"
+            },
+            {
+              "value": "hangnails",
+              "label": "Hangnails"
+            },
+            {
+              "value": "discoloration_to_nails",
+              "label": "Discoloration to nails"
+            },
+            {
+              "value": "thin_dark_band_near_the_bottom",
+              "label": "Thin dark band near the bottom of the finger nail"
+            },
+            {
+              "value": "thick_transverse_lines_which_disappear_under",
+              "label": "Thick transverse lines which disappear under pressure"
+            },
+            {
+              "value": "curve_over_the_fingertip",
+              "label": "Curve over the fingertip"
+            },
+            {
+              "value": "curve_backwards_away_from_the_fingertip",
+              "label": "Curve backwards away from the fingertip"
+            }
+          ]
+        },
+        {
+          "order": 88,
+          "key": "nose",
+          "label": "Nose",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "stuffy",
+              "label": "Stuffy"
+            },
+            {
+              "value": "sneezing",
+              "label": "Sneezing"
+            },
+            {
+              "value": "lost_sense_of_smell",
+              "label": "Lost sense of smell"
+            },
+            {
+              "value": "visible_small_red_vessels",
+              "label": "Visible small red vessels"
+            }
+          ]
+        },
+        {
+          "order": 89,
+          "key": "ears",
+          "label": "Ears",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "ear_infection",
+              "label": "Ear infection"
+            },
+            {
+              "value": "deafness",
+              "label": "Deafness"
+            },
+            {
+              "value": "dry_patches_behind_the_ear",
+              "label": "Dry patches behind the ear"
+            },
+            {
+              "value": "ear_piercings",
+              "label": "Ear piercings"
+            }
+          ]
+        },
+        {
+          "order": 90,
+          "key": "eyes",
+          "label": "Eyes",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "dark_circles_under_the_eyes",
+              "label": "Dark circles under the eyes"
+            },
+            {
+              "value": "swollen_puffy",
+              "label": "Swollen / puffy"
+            },
+            {
+              "value": "lymphatic_rosary",
+              "label": "Lymphatic rosary"
+            },
+            {
+              "value": "chronic_red_eyes",
+              "label": "Chronic red eyes"
+            },
+            {
+              "value": "pale_flesh_behind_the_eye_lid",
+              "label": "Pale flesh behind the eye lid"
+            },
+            {
+              "value": "cataract",
+              "label": "Cataract"
+            },
+            {
+              "value": "delayed_pupil_delation",
+              "label": "Delayed pupil delation"
+            },
+            {
+              "value": "yellow_spots_and_pimples_under_eye",
+              "label": "Yellow spots and pimples under eye"
+            }
+          ]
+        },
+        {
+          "order": 91,
+          "key": "skin",
+          "label": "Skin",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "eczema_dermatitis_psoriasis",
+              "label": "Eczema, dermatitis, psoriasis"
+            },
+            {
+              "value": "yellow_tone",
+              "label": "Yellow tone"
+            },
+            {
+              "value": "rashes",
+              "label": "Rashes"
+            },
+            {
+              "value": "brown_red_tint_on_shins",
+              "label": "Brown / red tint on shins"
+            },
+            {
+              "value": "itching",
+              "label": "Itching"
+            },
+            {
+              "value": "red_nodules_on_triceps",
+              "label": "Red nodules on triceps"
+            },
+            {
+              "value": "red_tone",
+              "label": "Red tone"
+            },
+            {
+              "value": "red_yellow_or_purple_mottling_on",
+              "label": "Red, yellow or purple mottling on palms"
+            },
+            {
+              "value": "easy_bruising",
+              "label": "Easy bruising"
+            },
+            {
+              "value": "thick_skin",
+              "label": "Thick skin (tough to pinch)"
+            },
+            {
+              "value": "dry",
+              "label": "Dry"
+            },
+            {
+              "value": "cracked_heels",
+              "label": "Cracked heels"
+            }
+          ]
+        },
+        {
+          "order": 92,
+          "key": "tongue",
+          "label": "Tongue",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "yellow_cast",
+              "label": "Yellow cast"
+            },
+            {
+              "value": "quivering",
+              "label": "Quivering"
+            },
+            {
+              "value": "mucosal_film",
+              "label": "Mucosal film"
+            },
+            {
+              "value": "lateral_serrations",
+              "label": "Lateral serrations"
+            },
+            {
+              "value": "red_spots",
+              "label": "Red spots"
+            },
+            {
+              "value": "glossitis",
+              "label": "Glossitis"
+            }
+          ]
+        },
+        {
+          "order": 93,
+          "key": "hair",
+          "label": "Hair",
+          "type": "multi_select",
+          "required": false,
+          "helper_text": "Please tick all symptoms that apply",
+          "scored": true,
+          "options": [
+            {
+              "value": "painful_to_brush",
+              "label": "Painful to brush"
+            },
+            {
+              "value": "dandruff",
+              "label": "Dandruff"
+            },
+            {
+              "value": "dull_flat",
+              "label": "Dull & flat"
+            },
+            {
+              "value": "premature_greying",
+              "label": "Premature greying"
+            },
+            {
+              "value": "hirsutism",
+              "label": "Hirsutism"
+            },
+            {
+              "value": "male_pattern_baldness",
+              "label": "Male pattern baldness"
+            },
+            {
+              "value": "losing_the_outer_third_of_eyebrow",
+              "label": "Losing the outer third of eyebrow"
+            },
+            {
+              "value": "hair_falling_out",
+              "label": "Hair falling out"
+            },
+            {
+              "value": "alopecia",
+              "label": "Alopecia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sign_off",
+      "title": "Sign-off",
+      "fields": [
+        {
+          "order": 94,
+          "key": "date",
+          "label": "Date",
+          "type": "date",
+          "required": false,
+          "jotform_format": "MM-DD-YYYY"
+        },
+        {
+          "order": 95,
+          "key": "signature",
+          "label": "Signature",
+          "type": "signature",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

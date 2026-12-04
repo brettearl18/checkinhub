@@ -1,0 +1,889 @@
+section,question_no,question,type,option
+General Information,1,Name,name,
+General Information,2,Date Of Birth,date,
+General Information,3,Email,email,
+General Information,4,Phone Number,phone,
+General Information,5,What are your health goals?,long_text,
+General Information,6,What are the key things holding you back from achieving your health goals?,long_text,
+General Information,7,"What health issues are you currently experiencing? For example, acne, weight gain, bloating, irregular cycles, sleep issues etc.. Please list ALL symptoms you are experiencing, big or small:",long_text,
+General Information,8,"Do you follow a specific diet outline (e.g. Vegetarian, Carnivore, Paleo, etc)?",short_text,
+General Information,9,"Give me an example of what everything you consume in a day (breakfast, lunch, dinner, snacks, drinks...):",long_text,
+General Information,10,Are you allergic to any foods or do you have any food intolerances?,short_text,
+General Information,11,Average daily calorie consumption (if you know):,short_text,
+General Information,12,"Do you currently take any prescription medication? If so, what type, why, what dosages, and how long have you taken it for? (This includes any contraceptive medication).",long_text,
+General Information,13,Please list all the supplements you take and the dosages:,long_text,
+Lifestyle & Medical History,14,Which of the below currently reflects your lifestyle?,single_select,"Sedentary lifestyle (less than 5,000 steps daily)"
+Lifestyle & Medical History,14,Which of the below currently reflects your lifestyle?,single_select,"Moderate lifestyle (5,000 - 7,500 steps daily)"
+Lifestyle & Medical History,14,Which of the below currently reflects your lifestyle?,single_select,"Active lifestyle (7,500 - 10,000 steps daily)"
+Lifestyle & Medical History,14,Which of the below currently reflects your lifestyle?,single_select,"Highly active (10,000 - 12,500 steps daily)"
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Anemia
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Anorexia
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Anxiety
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Depression
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Carpal Tunnel Syndrome
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Chronic Fatigue
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Diabetes Type 1
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Diabetes Type 2
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Endometriosis
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Gallbladder Removal
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Graves Disease
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Hashimotos
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Under Active Thyroid
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Over Active Thyroid
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Hiatus Hernia
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,IBS
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,IBD
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Polycystic Ovary Syndrome
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Root Canal
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Seizures
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Trigeminal Neuralgia
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Ulcers (stomach)
+Lifestyle & Medical History,15,"Have you been diagnosed with, experienced, or undergone any of the following:",multi_select,Other
+Lifestyle & Medical History,16,Physical History,multi_select,Unexplained numbness
+Lifestyle & Medical History,16,Physical History,multi_select,Change in bladder/bowel function
+Lifestyle & Medical History,16,Physical History,multi_select,Current illness or disease
+Lifestyle & Medical History,16,Physical History,multi_select,Previous illness or disease
+Lifestyle & Medical History,16,Physical History,multi_select,"Night pain, unremitting or unexplained pain"
+Lifestyle & Medical History,16,Physical History,multi_select,"When stressed do you get sick, fatigues, cold sores etc."
+Nutrient Profile,17,Vitamin A,multi_select,Poor immunity
+Nutrient Profile,17,Vitamin A,multi_select,Poor night vision
+Nutrient Profile,17,Vitamin A,multi_select,Macular degeneration
+Nutrient Profile,17,Vitamin A,multi_select,Dry mucus membranes
+Nutrient Profile,17,Vitamin A,multi_select,Dry hair
+Nutrient Profile,17,Vitamin A,multi_select,Dry skin
+Nutrient Profile,17,Vitamin A,multi_select,Reoccurring infections
+Nutrient Profile,17,Vitamin A,multi_select,Hyper follicular keratosis
+Nutrient Profile,17,Vitamin A,multi_select,Asthma
+Nutrient Profile,18,Vitamin D,multi_select,Multiple bone fractures
+Nutrient Profile,18,Vitamin D,multi_select,Spongy feel of tibia under pressure
+Nutrient Profile,18,Vitamin D,multi_select,Hair is painful to brush
+Nutrient Profile,18,Vitamin D,multi_select,Exposure to sunlight
+Nutrient Profile,18,Vitamin D,multi_select,Live far from the equator
+Nutrient Profile,18,Vitamin D,multi_select,High body fat %
+Nutrient Profile,19,Vitamin E,multi_select,Night blindness
+Nutrient Profile,19,Vitamin E,multi_select,Muscle weakness
+Nutrient Profile,19,Vitamin E,multi_select,Low immune tolerance
+Nutrient Profile,19,Vitamin E,multi_select,Poor proprioception
+Nutrient Profile,19,Vitamin E,multi_select,Dry skin
+Nutrient Profile,19,Vitamin E,multi_select,Brittle hair
+Nutrient Profile,19,Vitamin E,multi_select,Premature greying
+Nutrient Profile,19,Vitamin E,multi_select,Low sperm count
+Nutrient Profile,20,Vitamin K,multi_select,Blood clotting defect
+Nutrient Profile,20,Vitamin K,multi_select,Easy bruising
+Nutrient Profile,20,Vitamin K,multi_select,Osteopenia
+Nutrient Profile,20,Vitamin K,multi_select,Osteoporosis
+Nutrient Profile,20,Vitamin K,multi_select,Soft tissue calcification
+Nutrient Profile,20,Vitamin K,multi_select,Kidney disease
+Nutrient Profile,20,Vitamin K,multi_select,Kidney stones
+Nutrient Profile,21,Vitamin B1,multi_select,Poor glucose tolerance
+Nutrient Profile,21,Vitamin B1,multi_select,Energy/neurological improvements on low-carb diet
+Nutrient Profile,21,Vitamin B1,multi_select,Tender muscles
+Nutrient Profile,21,Vitamin B1,multi_select,Eye pain
+Nutrient Profile,21,Vitamin B1,multi_select,Irritability
+Nutrient Profile,21,Vitamin B1,multi_select,Poor concetration
+Nutrient Profile,21,Vitamin B1,multi_select,Numb/ tingly legs
+Nutrient Profile,21,Vitamin B1,multi_select,Stomach pains
+Nutrient Profile,21,Vitamin B1,multi_select,Constipation
+Nutrient Profile,21,Vitamin B1,multi_select,Tingling hands or feet
+Nutrient Profile,21,Vitamin B1,multi_select,Rapid heartbeat
+Nutrient Profile,21,Vitamin B1,multi_select,Beriberi (a disease caused by a vitamin B1 deficiency)
+Nutrient Profile,21,Vitamin B1,multi_select,Wernicke's encephalopathy (a degenerative brain disorder caused by the lack of vitamin B1)
+Nutrient Profile,21,Vitamin B1,multi_select,Korsakoff's psychosis (a chronic memory disorder caused by severe deficiency of thiamine (vitamin B-1)
+Nutrient Profile,22,Vitamin B2,multi_select,Migraines
+Nutrient Profile,22,Vitamin B2,multi_select,Conjunctivitis
+Nutrient Profile,22,Vitamin B2,multi_select,Photophobia
+Nutrient Profile,22,Vitamin B2,multi_select,Anxiety
+Nutrient Profile,22,Vitamin B2,multi_select,Loss of appetite
+Nutrient Profile,22,Vitamin B2,multi_select,Fatigue
+Nutrient Profile,22,Vitamin B2,multi_select,Inflamed tongue
+Nutrient Profile,22,Vitamin B2,multi_select,Cracked corner of mouth
+Nutrient Profile,22,Vitamin B2,multi_select,Seborrheic dermatitis (skin condition)
+Nutrient Profile,22,Vitamin B2,multi_select,Mouth sores (Stomatitis)
+Nutrient Profile,22,Vitamin B2,multi_select,Light sensitivity
+Nutrient Profile,22,Vitamin B2,multi_select,Durr or oily hair
+Nutrient Profile,22,Vitamin B2,multi_select,Cracked lips
+Nutrient Profile,22,Vitamin B2,multi_select,Split nails
+Nutrient Profile,22,Vitamin B2,multi_select,Bloodshot eyes
+Nutrient Profile,23,Vitamin B3,multi_select,Dermatitis
+Nutrient Profile,23,Vitamin B3,multi_select,Diarrhea
+Nutrient Profile,23,Vitamin B3,multi_select,Dementia
+Nutrient Profile,23,Vitamin B3,multi_select,Mouth sores (Stomatitis)
+Nutrient Profile,23,Vitamin B3,multi_select,Weakness
+Nutrient Profile,23,Vitamin B3,multi_select,Weight-loss
+Nutrient Profile,23,Vitamin B3,multi_select,Poor appetite
+Nutrient Profile,23,Vitamin B3,multi_select,Anxiety
+Nutrient Profile,23,Vitamin B3,multi_select,Pellagra
+Nutrient Profile,24,Vitamin B5,multi_select,Numbness or painful burning / tingling in feet
+Nutrient Profile,24,Vitamin B5,multi_select,Fatigue
+Nutrient Profile,24,Vitamin B5,multi_select,Insomnia
+Nutrient Profile,24,Vitamin B5,multi_select,Intestinal disturbances
+Nutrient Profile,24,Vitamin B5,multi_select,Headaches
+Nutrient Profile,24,Vitamin B5,multi_select,Anemia
+Nutrient Profile,24,Vitamin B5,multi_select,Skin irritations
+Nutrient Profile,24,Vitamin B5,multi_select,Slow wound healing
+Nutrient Profile,24,Vitamin B5,multi_select,Greying hair
+Nutrient Profile,25,Vitamin B6,multi_select,Dry cracked lips
+Nutrient Profile,25,Vitamin B6,multi_select,Swollen tongue
+Nutrient Profile,25,Vitamin B6,multi_select,Mouth sores
+Nutrient Profile,25,Vitamin B6,multi_select,Dermatitis
+Nutrient Profile,25,Vitamin B6,multi_select,Nervous system disorders
+Nutrient Profile,25,Vitamin B6,multi_select,Sleeplessness
+Nutrient Profile,25,Vitamin B6,multi_select,Confusion
+Nutrient Profile,25,Vitamin B6,multi_select,Nervousness
+Nutrient Profile,25,Vitamin B6,multi_select,Depression
+Nutrient Profile,25,Vitamin B6,multi_select,Irritability
+Nutrient Profile,26,Vitamin B7,multi_select,Slow metabolism
+Nutrient Profile,26,Vitamin B7,multi_select,Fatigue
+Nutrient Profile,26,Vitamin B7,multi_select,Depression
+Nutrient Profile,26,Vitamin B7,multi_select,Learning deficits
+Nutrient Profile,26,Vitamin B7,multi_select,Dermatitis
+Nutrient Profile,26,Vitamin B7,multi_select,Eczema
+Nutrient Profile,26,Vitamin B7,multi_select,Hair loss
+Nutrient Profile,26,Vitamin B7,multi_select,Brittle nails
+Nutrient Profile,27,Vitamin B9,multi_select,Anemia
+Nutrient Profile,27,Vitamin B9,multi_select,Weakness
+Nutrient Profile,27,Vitamin B9,multi_select,Leukopenia (a low white blood cell count)
+Nutrient Profile,27,Vitamin B9,multi_select,Thrombocytopenia (a low blood platelet count)
+Nutrient Profile,27,Vitamin B9,multi_select,Weight loss
+Nutrient Profile,27,Vitamin B9,multi_select,Cracking / redness of tongue / mouth
+Nutrient Profile,27,Vitamin B9,multi_select,Diarrhea
+Nutrient Profile,27,Vitamin B9,multi_select,Low birth weight or preterm delivery
+Nutrient Profile,27,Vitamin B9,multi_select,Megaloblastic anemia
+Nutrient Profile,28,Vitamin B12,multi_select,Pernicious anemia
+Nutrient Profile,28,Vitamin B12,multi_select,Fatigue
+Nutrient Profile,28,Vitamin B12,multi_select,Neurological problem (tinging/numbness/degeneration)
+Nutrient Profile,28,Vitamin B12,multi_select,Low stomach acid
+Nutrient Profile,28,Vitamin B12,multi_select,Metformin use
+Nutrient Profile,28,Vitamin B12,multi_select,PPI use (proton pump inhibitor to decrease stomach acid production)
+Nutrient Profile,28,Vitamin B12,multi_select,OCP use (oral contraceptive pills)
+Nutrient Profile,28,Vitamin B12,multi_select,Vegetarian / vegan
+Nutrient Profile,29,Vitamin C,multi_select,Bruising
+Nutrient Profile,29,Vitamin C,multi_select,Gum infections
+Nutrient Profile,29,Vitamin C,multi_select,Lethargy
+Nutrient Profile,29,Vitamin C,multi_select,Dental cavities
+Nutrient Profile,29,Vitamin C,multi_select,Tissue swelling
+Nutrient Profile,29,Vitamin C,multi_select,Dry hair or skin
+Nutrient Profile,29,Vitamin C,multi_select,Bleeding gums
+Nutrient Profile,29,Vitamin C,multi_select,Dry eyes
+Nutrient Profile,29,Vitamin C,multi_select,Hair loss
+Nutrient Profile,29,Vitamin C,multi_select,Pitting edema
+Nutrient Profile,29,Vitamin C,multi_select,Anemia
+Nutrient Profile,29,Vitamin C,multi_select,Delayed wound healing
+Nutrient Profile,30,Magnesium,multi_select,Arrhythmia
+Nutrient Profile,30,Magnesium,multi_select,Cataracts
+Nutrient Profile,30,Magnesium,multi_select,Convulsions
+Nutrient Profile,30,Magnesium,multi_select,Lowered immunity
+Nutrient Profile,30,Magnesium,multi_select,Depression
+Nutrient Profile,30,Magnesium,multi_select,Hearing loss
+Nutrient Profile,30,Magnesium,multi_select,Hypertension
+Nutrient Profile,30,Magnesium,multi_select,Migraines / headaches
+Nutrient Profile,30,Magnesium,multi_select,Anxiety
+Nutrient Profile,30,Magnesium,multi_select,Irritability
+Nutrient Profile,30,Magnesium,multi_select,Muscle weakness
+Nutrient Profile,30,Magnesium,multi_select,Pain hypersensitivity
+Nutrient Profile,30,Magnesium,multi_select,Tinnitus
+Nutrient Profile,30,Magnesium,multi_select,Tremors
+Nutrient Profile,30,Magnesium,multi_select,Light sensitivity
+Nutrient Profile,30,Magnesium,multi_select,Cramps
+Nutrient Profile,31,Calcium,multi_select,Hip fractures
+Nutrient Profile,31,Calcium,multi_select,Osteoprosis
+Nutrient Profile,31,Calcium,multi_select,Coronary artery disease
+Nutrient Profile,31,Calcium,multi_select,Cardiovascular disease
+Nutrient Profile,31,Calcium,multi_select,Poorly regulated appetite
+Nutrient Profile,31,Calcium,multi_select,Kidney stones
+Nutrient Profile,31,Calcium,multi_select,High salt intake
+Nutrient Profile,31,Calcium,multi_select,High protein intake
+Nutrient Profile,31,Calcium,multi_select,Alcohol consumption
+Nutrient Profile,31,Calcium,multi_select,Lactose intolerance
+Nutrient Profile,31,Calcium,multi_select,Veganism
+Nutrient Profile,31,Calcium,multi_select,Menopause
+Nutrient Profile,32,Phosphorus,multi_select,Anorexia
+Nutrient Profile,32,Phosphorus,multi_select,Muscle wasting
+Nutrient Profile,32,Phosphorus,multi_select,Rickets
+Nutrient Profile,32,Phosphorus,multi_select,Hyperparathyroidism
+Nutrient Profile,32,Phosphorus,multi_select,Kidney tubule defects
+Nutrient Profile,32,Phosphorus,multi_select,Diabetic ketoacidosis
+Nutrient Profile,32,Phosphorus,multi_select,Alcohol consumption
+Nutrient Profile,32,Phosphorus,multi_select,Kidney stones
+Nutrient Profile,32,Phosphorus,multi_select,COPD (Chronic obstructive pulmonary disease)
+Nutrient Profile,33,Copper,multi_select,Low energy availability
+Nutrient Profile,33,Copper,multi_select,Poor muscular contraction
+Nutrient Profile,33,Copper,multi_select,Low oxygen levels
+Nutrient Profile,33,Copper,multi_select,Low immune system
+Nutrient Profile,33,Copper,multi_select,Headaches
+Nutrient Profile,33,Copper,multi_select,Tremors
+Nutrient Profile,33,Copper,multi_select,Pale skin
+Nutrient Profile,33,Copper,multi_select,Cold sensitivity
+Nutrient Profile,33,Copper,multi_select,Weakness
+Nutrient Profile,34,Iron,multi_select,Anemia
+Nutrient Profile,34,Iron,multi_select,Shortness of breath
+Nutrient Profile,34,Iron,multi_select,Fatigue
+Nutrient Profile,34,Iron,multi_select,Pale skin
+Nutrient Profile,34,Iron,multi_select,Headaches
+Nutrient Profile,34,Iron,multi_select,Heart palpitations
+Nutrient Profile,34,Iron,multi_select,Dry hair and skin
+Nutrient Profile,34,Iron,multi_select,Swollen / sore mouth / tongue
+Nutrient Profile,34,Iron,multi_select,Restless legs
+Nutrient Profile,34,Iron,multi_select,Brittle nails
+Nutrient Profile,34,Iron,multi_select,Pale flesh behind eyelids
+Nutrient Profile,35,Zinc,multi_select,Low immune system
+Nutrient Profile,35,Zinc,multi_select,Low stomach acid
+Nutrient Profile,35,Zinc,multi_select,Lost desire to consume meat
+Nutrient Profile,35,Zinc,multi_select,Slow wound healing
+Nutrient Profile,35,Zinc,multi_select,Lack of alertness
+Nutrient Profile,35,Zinc,multi_select,Decreased sense of smell or taste
+Nutrient Profile,35,Zinc,multi_select,Diarrhea
+Nutrient Profile,35,Zinc,multi_select,Lowered libido
+Nutrient Profile,35,Zinc,multi_select,Dermatitis
+Nutrient Profile,35,Zinc,multi_select,Brittle nails
+Digestive Health,36,Stomach,multi_select,Burping after eating
+Digestive Health,36,Stomach,multi_select,Frequent Hiccups
+Digestive Health,36,Stomach,multi_select,Passing gas shortly after meals
+Digestive Health,36,Stomach,multi_select,Upper abdominal bloating
+Digestive Health,36,Stomach,multi_select,History of bulimia
+Digestive Health,36,Stomach,multi_select,Anemia
+Digestive Health,36,Stomach,multi_select,Bad breath
+Digestive Health,36,Stomach,multi_select,Lost desire to consume meat
+Digestive Health,36,Stomach,multi_select,Vegetarianism / Veganism
+Digestive Health,36,Stomach,multi_select,Difficulty digesting meat
+Digestive Health,36,Stomach,multi_select,Bloating after eating
+Digestive Health,36,Stomach,multi_select,Frequent use of PPI's or antacids
+Digestive Health,36,Stomach,multi_select,Previously diagnosed with H. Pylori
+Digestive Health,36,Stomach,multi_select,Heartburn or acid reflux
+Digestive Health,36,Stomach,multi_select,Feel better if you skip meals
+Digestive Health,36,Stomach,multi_select,Fragile fingernails
+Digestive Health,36,Stomach,multi_select,Brittle hair / hair loss
+Digestive Health,36,Stomach,multi_select,Diarrhea after eating
+Digestive Health,36,Stomach,multi_select,Discomfort when swallowing tablets
+Digestive Health,36,Stomach,multi_select,"Rosacea (skin condition - redness of the cheeks, chin, nose...))"
+Digestive Health,36,Stomach,multi_select,Persistent Cough
+Digestive Health,36,Stomach,multi_select,Esophageal / diaphragm spasms
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,"Stomach pain, aching or burning 1-4 hours after eating"
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,Use of antacids
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,Heartburn when lying down or bending forward
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,Feeling hungry an hour or two after eating
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,Temporary relief when eating food or drinking carbonated beverages
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,Digestive problems subside with rest and relaxation
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,"Heartburn due to spicy foods, chocolate, citrus, peppers, alcohol or caffeine"
+Digestive Health,37,Gastric Or Duodenal Ulcer Health Check,multi_select,Previous or current diagnosis of H. Pylori
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Difficulty digesting roughage and fiber
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Indigestion and fullness last 2-4 hours after eating
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,"Pain, tenderness, soreness on the left side under the rib cage"
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Excessive passage of gas
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Nausea and / or vomiting
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Undigested food in stools
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Foul smelling stool
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Frequent loss of appetite
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Systemic inflammation
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Obesity
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Consistently elevated blood sugar
+Digestive Health,38,Pancreatic Exocrine Function,multi_select,Low stomach acid
+Digestive Health,39,Biliary And Gallbladder,multi_select,Gallbladder removed
+Digestive Health,39,Biliary And Gallbladder,multi_select,Dry ear canal
+Digestive Health,39,Biliary And Gallbladder,multi_select,Dark ear wax
+Digestive Health,39,Biliary And Gallbladder,multi_select,Headaches isolated to above the eyes
+Digestive Health,39,Biliary And Gallbladder,multi_select,Yellowish cast to eyes
+Digestive Health,39,Biliary And Gallbladder,multi_select,Yellowish cast to tongue
+Digestive Health,39,Biliary And Gallbladder,multi_select,Floating stools
+Digestive Health,39,Biliary And Gallbladder,multi_select,Foul smelling stool
+Digestive Health,39,Biliary And Gallbladder,multi_select,Greasy stool
+Digestive Health,39,Biliary And Gallbladder,multi_select,Clay colored stool
+Digestive Health,39,Biliary And Gallbladder,multi_select,Pain below the right side of the rib cage
+Digestive Health,39,Biliary And Gallbladder,multi_select,Difficulty losing weight
+Digestive Health,39,Biliary And Gallbladder,multi_select,"Bitter metallic taste in the mouth, particularly in the morning"
+Digestive Health,39,Biliary And Gallbladder,multi_select,Burping & fishy taste after consuming fish oils
+Digestive Health,39,Biliary And Gallbladder,multi_select,Unexplained itchy skin
+Digestive Health,39,Biliary And Gallbladder,multi_select,Reddened palms
+Digestive Health,39,Biliary And Gallbladder,multi_select,Dry or flaky skin
+Digestive Health,39,Biliary And Gallbladder,multi_select,Dry hair
+Digestive Health,39,Biliary And Gallbladder,multi_select,History of poor liver health
+Digestive Health,39,Biliary And Gallbladder,multi_select,Gallstones
+Digestive Health,39,Biliary And Gallbladder,multi_select,Heartburn
+Digestive Health,39,Biliary And Gallbladder,multi_select,Get easily hungover if you drink alcohol
+Digestive Health,39,Biliary And Gallbladder,multi_select,Mucosal film on the surface of water after passing stool
+Digestive Health,39,Biliary And Gallbladder,multi_select,Pain between shoulder blades / around the upper right shoulder blade
+Digestive Health,39,Biliary And Gallbladder,multi_select,Sensitive to chemicals / perfumes
+Digestive Health,39,Biliary And Gallbladder,multi_select,Chronic fatigue or lethargy
+Digestive Health,39,Biliary And Gallbladder,multi_select,Feel sluggish after consuming fats
+Digestive Health,39,Biliary And Gallbladder,multi_select,"Difficulty digesting high fat foods (Bloating, water retention, feeling full for an extended period of time)"
+Digestive Health,40,Hepatic Biotransformation,multi_select,Acne or unhealthy skin
+Digestive Health,40,Hepatic Biotransformation,multi_select,Profuse smelling sweat
+Digestive Health,40,Hepatic Biotransformation,multi_select,Excessive hair loss
+Digestive Health,40,Hepatic Biotransformation,multi_select,Overall sense of bloating
+Digestive Health,40,Hepatic Biotransformation,multi_select,Poor bowel function
+Digestive Health,40,Hepatic Biotransformation,multi_select,Hormone imbalances
+Digestive Health,40,Hepatic Biotransformation,multi_select,Bodily swelling for no reason
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Bloating after eating (around belly button region)
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Food allergies / sensitivities
+Digestive Health,41,Small Intestines / Microbiome,multi_select,"Hay fever, congested sinuses or seasonal rashes"
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Diarrhoea or loose stools
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Constipation
+Digestive Health,41,Small Intestines / Microbiome,multi_select,History of food poisoning or traveler's bug (even if once off)
+Digestive Health,41,Small Intestines / Microbiome,multi_select,History of UTI's (Urinary tract infections)
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Dry eyes or mouth
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Nerve pain
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Pins and needles or sleeping limbs
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Brittle hair / fingernails
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Poor facial skin tone (e.g. looking washed out)
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Poor exercise tolerance (e.g. bad muscle soreness)
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Joint Pain / Neck Stiffness / Knee Pain / Finger Pain
+Digestive Health,41,Small Intestines / Microbiome,multi_select,Tooth or Mouth Sensitivity
+Digestive Health,42,Large Intestines / Colon,multi_select,Bloating lower down (below belly button)
+Digestive Health,42,Large Intestines / Colon,multi_select,Immediate bowel movements
+Digestive Health,42,Large Intestines / Colon,multi_select,Itchy Inner Ears
+Digestive Health,42,Large Intestines / Colon,multi_select,Anus or Vaginal itching
+Digestive Health,42,Large Intestines / Colon,multi_select,History of fungal or yeast infections (including athlete's foot)
+Digestive Health,42,Large Intestines / Colon,multi_select,"Jock itch, dermatitis, or fungal rashes"
+Digestive Health,42,Large Intestines / Colon,multi_select,Flakey skin on bottom of feet / heels
+Digestive Health,42,Large Intestines / Colon,multi_select,Excessively bad smelling gas
+Digestive Health,42,Large Intestines / Colon,multi_select,Frequently pass gas
+Digestive Health,42,Large Intestines / Colon,multi_select,Stomach cramps
+Digestive Health,42,Large Intestines / Colon,multi_select,Lower abdominal pain
+Digestive Health,42,Large Intestines / Colon,multi_select,Itchy Scalp / Dandruff
+Digestive Health,42,Large Intestines / Colon,multi_select,Anxiety or low motivation
+Digestive Health,42,Large Intestines / Colon,multi_select,Lethargy / fatigue
+Digestive Health,42,Large Intestines / Colon,multi_select,Feelings that your bowels do not completely empty
+Digestive Health,42,Large Intestines / Colon,multi_select,"Clinically diagnosed with IBD / Ulcerative colitis, Crohn's, Celiac disease etc."
+Digestive Health,42,Large Intestines / Colon,multi_select,Blood in stool
+Digestive Health,42,Large Intestines / Colon,multi_select,Sugar Craving
+Digestive Health,42,Large Intestines / Colon,multi_select,Rectal bleeding
+Digestive Health,42,Large Intestines / Colon,multi_select,Blood after wiping
+Digestive Health,42,Large Intestines / Colon,multi_select,Black colored stool
+Digestive Health,42,Large Intestines / Colon,multi_select,Passing stool brings on exhaustion
+Digestive Health,42,Large Intestines / Colon,multi_select,History of morphine use
+Digestive Health,42,Large Intestines / Colon,multi_select,Born via caesarean section
+Digestive Health,42,Large Intestines / Colon,multi_select,Coating on your tongue
+Digestive Health,42,Large Intestines / Colon,multi_select,Overly sensitive to alcohol
+Digestive Health,42,Large Intestines / Colon,multi_select,Taken more than 5 courses of antibiotics in your life
+Digestive Health,42,Large Intestines / Colon,multi_select,History of Roaccutane or other acne medication
+Digestive Health,42,Large Intestines / Colon,multi_select,History of chemotherapy
+Digestive Health,43,Bacteria,multi_select,More than 3 bowel movements per day
+Digestive Health,43,Bacteria,multi_select,Diarrhea / loose stools
+Digestive Health,43,Bacteria,multi_select,Constipation
+Digestive Health,43,Bacteria,multi_select,Alternating stool consistency
+Digestive Health,43,Bacteria,multi_select,Over 5 courses of antibiotics in lifetime
+Digestive Health,43,Bacteria,multi_select,Used antibiotics within the past 2 years
+Digestive Health,43,Bacteria,multi_select,History of binge eating disorder
+Digestive Health,43,Bacteria,multi_select,High histamine
+Digestive Health,43,Bacteria,multi_select,Pass gas daily
+Digestive Health,43,Bacteria,multi_select,Bloat in the evening
+Digestive Health,43,Bacteria,multi_select,Bloat after carbohydrates
+Digestive Health,43,Bacteria,multi_select,Crave carbohydrates
+Digestive Health,43,Bacteria,multi_select,Wake up multiple times during the night
+Digestive Health,43,Bacteria,multi_select,Bacterial infections / UTIs (Urinary tract infections)
+Digestive Health,43,Bacteria,multi_select,Intimate partner suffers from bacterial infection
+Digestive Health,43,Bacteria,multi_select,Depression
+Digestive Health,43,Bacteria,multi_select,Anxiety
+Digestive Health,43,Bacteria,multi_select,Apathy
+Digestive Health,43,Bacteria,multi_select,Unexplained brain fog
+Digestive Health,43,Bacteria,multi_select,Swim in chlorinated pool >5 times per week / spa
+Digestive Health,44,Parasites,multi_select,Unexplained weight loss
+Digestive Health,44,Parasites,multi_select,Fever
+Digestive Health,44,Parasites,multi_select,Anal itching
+Digestive Health,44,Parasites,multi_select,Wake up multiple times during the night
+Digestive Health,44,Parasites,multi_select,Insomnia
+Digestive Health,44,Parasites,multi_select,Nightmares
+Digestive Health,44,Parasites,multi_select,Night sweats
+Digestive Health,44,Parasites,multi_select,Teeth grinding
+Digestive Health,44,Parasites,multi_select,Muscle aches
+Digestive Health,44,Parasites,multi_select,Joint pain
+Digestive Health,44,Parasites,multi_select,Chronic fatigue
+Digestive Health,44,Parasites,multi_select,Constantly hungry
+Digestive Health,44,Parasites,multi_select,Intense cravings
+Digestive Health,44,Parasites,multi_select,Presence of worm in stool
+Digestive Health,44,Parasites,multi_select,Excess mucus in stool
+Digestive Health,44,Parasites,multi_select,Cramps
+Digestive Health,44,Parasites,multi_select,Intrusive thoughts
+Digestive Health,44,Parasites,multi_select,Symptoms worsen around the full moon
+Digestive Health,44,Parasites,multi_select,History of food poisoning
+Digestive Health,44,Parasites,multi_select,Traveler's diarrhea
+Digestive Health,44,Parasites,multi_select,Anemia
+Digestive Health,44,Parasites,multi_select,Biting nails
+Digestive Health,44,Parasites,multi_select,Unexplained brain fog
+Digestive Health,44,Parasites,multi_select,Depression
+Digestive Health,44,Parasites,multi_select,Anxiety
+Digestive Health,44,Parasites,multi_select,Apathy
+Digestive Health,44,Parasites,multi_select,Dry eyes
+Digestive Health,44,Parasites,multi_select,Red eyes
+Digestive Health,44,Parasites,multi_select,Itchy skin
+Digestive Health,45,Candida,multi_select,Oral thrush
+Digestive Health,45,Candida,multi_select,White patches in the mouth & tongue
+Digestive Health,45,Candida,multi_select,Red spots on tongue
+Digestive Health,45,Candida,multi_select,Cottony feeling in the mouth
+Digestive Health,45,Candida,multi_select,Yeast infections
+Digestive Health,45,Candida,multi_select,Vaginal itching
+Digestive Health,45,Candida,multi_select,Jock itch
+Digestive Health,45,Candida,multi_select,Diarrhea
+Digestive Health,45,Candida,multi_select,Cramps
+Digestive Health,45,Candida,multi_select,Nausea
+Digestive Health,45,Candida,multi_select,Gas
+Digestive Health,45,Candida,multi_select,Bloating
+Digestive Health,45,Candida,multi_select,Vision changes
+Digestive Health,45,Candida,multi_select,Headaches
+Digestive Health,45,Candida,multi_select,Feel worse after sugar
+Digestive Health,45,Candida,multi_select,Brain fog
+Digestive Health,45,Candida,multi_select,UTI's (Urinary tract infections)
+Digestive Health,45,Candida,multi_select,Chronic sinusitis
+Digestive Health,45,Candida,multi_select,Toenail fungus
+Digestive Health,45,Candida,multi_select,Athletes foot
+Digestive Health,45,Candida,multi_select,Skin fungus
+Digestive Health,45,Candida,multi_select,Joint pain
+Digestive Health,45,Candida,multi_select,Low mood
+Digestive Health,45,Candida,multi_select,Recurrent herpes outbrakes
+Digestive Health,46,Mycotoxins,multi_select,Fatigue
+Digestive Health,46,Mycotoxins,multi_select,Weakness
+Digestive Health,46,Mycotoxins,multi_select,Aches
+Digestive Health,46,Mycotoxins,multi_select,Cramps
+Digestive Health,46,Mycotoxins,multi_select,Unusual numbness
+Digestive Health,46,Mycotoxins,multi_select,Ice pick pains
+Digestive Health,46,Mycotoxins,multi_select,Headaches
+Digestive Health,46,Mycotoxins,multi_select,Light sensitivity
+Digestive Health,46,Mycotoxins,multi_select,Tearing of the eyes
+Digestive Health,46,Mycotoxins,multi_select,Blurred vision
+Digestive Health,46,Mycotoxins,multi_select,Red eyes
+Digestive Health,46,Mycotoxins,multi_select,Sinus issues
+Digestive Health,46,Mycotoxins,multi_select,Persistent tickly cough
+Digestive Health,46,Mycotoxins,multi_select,Shortness of breath
+Digestive Health,46,Mycotoxins,multi_select,"Acute, short, sharp abdominal pains"
+Digestive Health,46,Mycotoxins,multi_select,Diarrhea
+Digestive Health,46,Mycotoxins,multi_select,Joint pain
+Digestive Health,46,Mycotoxins,multi_select,Cognitive issues
+Digestive Health,46,Mycotoxins,multi_select,Poor concentration
+Digestive Health,46,Mycotoxins,multi_select,Profuse sweat
+Digestive Health,46,Mycotoxins,multi_select,Disorientation
+Digestive Health,46,Mycotoxins,multi_select,Apathy
+Digestive Health,46,Mycotoxins,multi_select,Skin sensitivity
+Digestive Health,46,Mycotoxins,multi_select,Loss of apatite
+Digestive Health,46,Mycotoxins,multi_select,Increased frequency of static shocks
+Digestive Health,46,Mycotoxins,multi_select,Tingling
+Digestive Health,46,Mycotoxins,multi_select,Excessive urination
+Digestive Health,46,Mycotoxins,multi_select,Tremors
+Digestive Health,46,Mycotoxins,multi_select,Metalic taste
+Digestive Health,46,Mycotoxins,multi_select,Low temperature
+Digestive Health,46,Mycotoxins,multi_select,Water retention
+Digestive Health,46,Mycotoxins,multi_select,Mold exposure in home
+Digestive Health,46,Mycotoxins,multi_select,Feel worse after coffee
+Digestive Health,46,Mycotoxins,multi_select,Air conditioning constantly on with no ventilation
+Digestive Health,46,Mycotoxins,multi_select,Lived in Asia
+Digestive Health,46,Mycotoxins,multi_select,Lived / worked in water damaged building
+Digestive Health,47,Intestinal Permeability,multi_select,Increasing frequency of food reactions
+Digestive Health,47,Intestinal Permeability,multi_select,Unpredictable food reactions
+Digestive Health,47,Intestinal Permeability,multi_select,"Aches, pains & swelling throughout the body"
+Digestive Health,47,Intestinal Permeability,multi_select,Frequent bloating after eating
+Digestive Health,47,Intestinal Permeability,multi_select,Long-term injuries which won't heal
+Digestive Health,47,Intestinal Permeability,multi_select,Sensitivity to gluten
+Digestive Health,47,Intestinal Permeability,multi_select,"Clinically diagnosed with IBD / Ulcerative colitis, Crohn's, Celiac disease etc."
+Digestive Health,47,Intestinal Permeability,multi_select,Pain on the left side of the rib cage
+Digestive Health,48,Endotoxemia Health Check,multi_select,Have not felt the same after antibiotic
+Digestive Health,48,Endotoxemia Health Check,multi_select,NAFLD (Non-alcoholic fatty liver disease)
+Digestive Health,48,Endotoxemia Health Check,multi_select,Old injuries flare up during anti-microbial phase
+Digestive Health,48,Endotoxemia Health Check,multi_select,Constipation
+Digestive Health,48,Endotoxemia Health Check,multi_select,Hemorrhoids
+Digestive Health,48,Endotoxemia Health Check,multi_select,Blood in stool
+Digestive Health,48,Endotoxemia Health Check,multi_select,Blood after wiping
+Digestive Health,48,Endotoxemia Health Check,multi_select,"Extended Herxheimer reactions over 7 days (flu-like symptoms including headache, joint and muscle pain, body aches, sore throat, general malaise, sweating, chills, nausea, or other symptoms)."
+Digestive Health,49,Stool Analysis,multi_select,"Type 1 - Separate hard lumps / ""rabbit droppings"""
+Digestive Health,49,Stool Analysis,multi_select,Type 2 - Lumps compacted together
+Digestive Health,49,Stool Analysis,multi_select,Type 3 - Log with cracks in the surface
+Digestive Health,49,Stool Analysis,multi_select,Type 4 - Smooth log
+Digestive Health,49,Stool Analysis,multi_select,Type 5 - Soft blobs with clear-cut edges
+Digestive Health,49,Stool Analysis,multi_select,Type 6 - Mushy consistency with ragged-edges
+Digestive Health,49,Stool Analysis,multi_select,Type 7 - Liquid consistency with no solid pieces
+Digestive Health,50,Bristol Stool Chart (reference image shown under Stool Analysis),image,
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Irritable if a meal is mised
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Shaky if a meal is missed
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Unable to train for long period of time
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Tired or weak when a meal is missed / or following a low-carb diet
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Lightheaded if a meal is missed / or following a low-carb diet
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Unable to follow a low-carb diet or Intermittent fasting
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Eating relieves fatigue
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,History of diabetes in family
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Tired immediately after eating
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Frequent urination
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Constant thirst
+"Blood Sugar, Adrenal, Kidney & Thyroid",51,Blood Sugar,multi_select,Numbness in toes
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,Difficulty falling asleep
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,Difficulty waking up or getting going in the morning
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,History of high or low blood pressure
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,Grinding teeth at night
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,Chronic back or knee pain
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,Become dizzy when standing suddenly
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,Crave salty foods
+"Blood Sugar, Adrenal, Kidney & Thyroid",52,Adrenal Function,multi_select,Emotionally traumatic events in the past
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,Urination problem
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,Pain in lower back
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,Swelling around the ankles
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,Excessive thirst
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,You drink less than 2 liters of water a day
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,Clear urine
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,You drink alcohol more than once a month
+"Blood Sugar, Adrenal, Kidney & Thyroid",53,Kidney Function,multi_select,You take synthetic recreational drugs
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Poor short term memory
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Struggle working under pressure
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Losing the outer third of the eyebrow
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Mercury fillings
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Enlarged eyes
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Difficulty losing weight
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Difficulty waking up or getting going in the morning
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Stiff muscles in the morning
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Weakened muscle
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Easily fatigued or sleepy during the day
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Constipation
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Hair loss
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Diagnosed with thyroid condition
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Consistently low mood
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Don't use a fluoride water filter for drinking
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,"Consume large fish more than twice per week (salmon, tuna, shark etc.)"
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Pale skin
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Dry skin
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Brittle hair and / or nails
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Cold hands and / or feet
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Sensitive to cold temperatures
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Muscle cramps
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Fertility issues
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Menstrual irregularities
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Water retention
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,History of Epstein Barr Virus
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Average morning body temperature 36.5°C
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Currently on the birth control pill
+"Blood Sugar, Adrenal, Kidney & Thyroid",54,Hypothyroidism,multi_select,Chronic dieting
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Heat intolerance
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Nervousness
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Hard to put on weight or build muscle
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Warm moist skin
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Trembling hands
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Heart palpitations
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Nausea
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Fast heart rate
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Anxiety
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Insomnia
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Night sweats
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Breathlessness
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Increased bowel movements
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Loose stools
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Light or absent menstrual cycle
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Use of thyroid medication
+"Blood Sugar, Adrenal, Kidney & Thyroid",55,Hyperthyroidism,multi_select,Hair loss
+Female Health,56,"Do you take birth control? If yes, which one?",short_text,
+Female Health,57,"Do you know that being on birth control, you are not experiencing a true cycle?",short_text,
+Female Health,58,Do you experience any side effects with birth control?,short_text,
+Female Health,59,"Were you placed on birth control for any other reason than birth control (acne, PCOS, endometriosis, migraines, irregular cycles etc.)?",short_text,
+Female Health,60,IF NO BIRTH CONTROL - Do you have a regular cycle? How long is it?,short_text,
+Female Health,61,Do you currently track ovulation and cervical mucus?,single_select,YES
+Female Health,61,Do you currently track ovulation and cervical mucus?,single_select,NO
+Female Health,62,Do you track your morning body temperature?,single_select,YES
+Female Health,62,Do you track your morning body temperature?,single_select,NO
+Female Health,63,What current PMS symptoms do you experience?,short_text,
+Female Health,64,"Have you been diagnosed with PCOS? If so, how (ultrasound, bloodwork...)?",short_text,
+Female Health,65,"Have you been diagnosed endometriosis, adenomyosis, fibroids or cysts?",short_text,
+Female Health,66,High Progesterone,multi_select,Breast discomfort
+Female Health,66,High Progesterone,multi_select,Insomnia
+Female Health,66,High Progesterone,multi_select,Drowsiness
+Female Health,66,High Progesterone,multi_select,Slight dizziness
+Female Health,66,High Progesterone,multi_select,Depression
+Female Health,66,High Progesterone,multi_select,Sense of physical instability
+Female Health,66,High Progesterone,multi_select,feeling of being drunk or spinning
+Female Health,66,High Progesterone,multi_select,Heaviness of the extremities
+Female Health,66,High Progesterone,multi_select,Fatigue
+Female Health,66,High Progesterone,multi_select,Feeling tense or irritable
+Female Health,66,High Progesterone,multi_select,Nausea
+Female Health,66,High Progesterone,multi_select,Change in appetite
+Female Health,66,High Progesterone,multi_select,Water retention
+Female Health,66,High Progesterone,multi_select,Weight gain
+Female Health,66,High Progesterone,multi_select,Acne
+Female Health,67,Low Progesterone,multi_select,Insomnia
+Female Health,67,Low Progesterone,multi_select,Anxiety
+Female Health,67,Low Progesterone,multi_select,Spoting
+Female Health,67,Low Progesterone,multi_select,Amenorrhea
+Female Health,67,Low Progesterone,multi_select,Oligomenorrhea
+Female Health,67,Low Progesterone,multi_select,Frequent periods
+Female Health,67,Low Progesterone,multi_select,PMS with early onset
+Female Health,67,Low Progesterone,multi_select,Endometriosis
+Female Health,67,Low Progesterone,multi_select,Fibrocystic breast tissue
+Female Health,67,Low Progesterone,multi_select,Water retention
+Female Health,68,High Estrogen,multi_select,Endometriosis
+Female Health,68,High Estrogen,multi_select,Heavy menstrual cycle
+Female Health,68,High Estrogen,multi_select,Uterine fibroids
+Female Health,68,High Estrogen,multi_select,Fibrocystic breasts
+Female Health,68,High Estrogen,multi_select,"Excessive mental chatter, dwell on things longer or harder to switch off from things"
+Female Health,68,High Estrogen,multi_select,Exaggerated stress response
+Female Health,68,High Estrogen,multi_select,Hold onto fat easily
+Female Health,68,High Estrogen,multi_select,Store fat or hold onto water retention easily on the glutes
+Female Health,68,High Estrogen,multi_select,Store fat or hold onto water retention easily on the thighs
+Female Health,68,High Estrogen,multi_select,Store fat or hold onto water retention easily on the back of the arms
+Female Health,68,High Estrogen,multi_select,Store fat or hold onto water retention easily on the hips
+Female Health,68,High Estrogen,multi_select,Store fat or hold onto water retention easily on the lower abdomen
+Female Health,68,High Estrogen,multi_select,Store fat or hold onto water retention easily on the chest
+Female Health,68,High Estrogen,multi_select,Crave sugar
+Female Health,68,High Estrogen,multi_select,Crave chocolate
+Female Health,68,High Estrogen,multi_select,Mood swings
+Female Health,68,High Estrogen,multi_select,Headaches
+Female Health,68,High Estrogen,multi_select,Poor circulation (including varicose veins)
+Female Health,68,High Estrogen,multi_select,Easy bruising
+Female Health,68,High Estrogen,multi_select,Bloating
+Female Health,68,High Estrogen,multi_select,Intolerance to heat
+Female Health,68,High Estrogen,multi_select,Sensitivity to caffeine
+Female Health,68,High Estrogen,multi_select,Histamine issues
+Female Health,68,High Estrogen,multi_select,Poor motility
+Female Health,69,Low Estrogen,multi_select,Hot flushes
+Female Health,69,Low Estrogen,multi_select,Night sweats
+Female Health,69,Low Estrogen,multi_select,Peri-menopausal / post-menopausal
+Female Health,69,Low Estrogen,multi_select,PCOS
+Female Health,69,Low Estrogen,multi_select,Absence of menstrual cycle
+Female Health,69,Low Estrogen,multi_select,Incontinence
+Female Health,69,Low Estrogen,multi_select,Frequent UTI infections
+Female Health,69,Low Estrogen,multi_select,Brain fog
+Female Health,69,Low Estrogen,multi_select,Lack of motivation
+Female Health,69,Low Estrogen,multi_select,Forgetfulness
+Female Health,69,Low Estrogen,multi_select,Insomnia
+Female Health,69,Low Estrogen,multi_select,Gaining fat around the mid-section
+Female Health,69,Low Estrogen,multi_select,Poor bone mineral density / osteoporosis
+Female Health,69,Low Estrogen,multi_select,Loss of fat and muscle on the lower body
+Female Health,69,Low Estrogen,multi_select,Feel better in week 2 of the menstrual cycle
+Female Health,69,Low Estrogen,multi_select,Facial hair
+Female Health,69,Low Estrogen,multi_select,Thinning hair
+Female Health,69,Low Estrogen,multi_select,Loss of breast fullness / sagging
+Female Health,69,Low Estrogen,multi_select,Vaginal dryness
+Female Health,69,Low Estrogen,multi_select,Menstrual flow is less than 3 days
+Female Health,69,Low Estrogen,multi_select,Painful intercourse
+Female Health,69,Low Estrogen,multi_select,Feel better after a glass of red wine
+Female Health,70,Low Testosterone (Females),multi_select,Loss of libido
+Female Health,70,Low Testosterone (Females),multi_select,Impaired sexual function
+Female Health,70,Low Testosterone (Females),multi_select,Increased aches and pains
+Female Health,70,Low Testosterone (Females),multi_select,Incontinence
+Female Health,70,Low Testosterone (Females),multi_select,Thinning skin
+Female Health,70,Low Testosterone (Females),multi_select,Thin tissue of the vulva and labia
+Female Health,70,Low Testosterone (Females),multi_select,Loss of muscle tone
+Female Health,70,Low Testosterone (Females),multi_select,Wrinkled skin
+Female Health,70,Low Testosterone (Females),multi_select,Hot flashes
+Female Health,70,Low Testosterone (Females),multi_select,Depression
+Female Health,70,Low Testosterone (Females),multi_select,Lack of drive and confidence
+Female Health,70,Low Testosterone (Females),multi_select,Lichen Sclerosus
+Female Health,71,Pcos,multi_select,Excess hair growth
+Female Health,71,Pcos,multi_select,Male pattern hair loss on head
+Female Health,71,Pcos,multi_select,Weight gain
+Female Health,71,Pcos,multi_select,Acne
+Female Health,71,Pcos,multi_select,Irregular cycles
+Female Health,71,Pcos,multi_select,Anovulatory cycles (absence of ovulation)
+Female Health,71,Pcos,multi_select,Anxiety
+Female Health,71,Pcos,multi_select,Sub-fertility
+Female Health,71,Pcos,multi_select,IBS
+Female Health,71,Pcos,multi_select,Food tolerances
+Female Health,71,Pcos,multi_select,Sugar cravings
+Female Health,71,Pcos,multi_select,Insulin resistance
+Female Health,72,Endometriosis,multi_select,Heavy bleeding
+Female Health,72,Endometriosis,multi_select,Painful periods
+Female Health,72,Endometriosis,multi_select,Ovulation pain
+Female Health,72,Endometriosis,multi_select,IBS
+Female Health,72,Endometriosis,multi_select,Nickel allergies
+Female Health,72,Endometriosis,multi_select,Painful intercourse
+Female Health,72,Endometriosis,multi_select,Blood clots
+Female Health,72,Endometriosis,multi_select,Histamine intolerance
+Female Health,72,Endometriosis,multi_select,Long follicular phase
+Female Health,72,Endometriosis,multi_select,Short luteal phase
+Female Health,72,Endometriosis,multi_select,Fertility challenges
+Female Health,72,Endometriosis,multi_select,Estrogen dominant profile
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Swollen lymph glands
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Feeling stiff after sitting too long
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Feeling stiff in the morning
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Imbalanced body temperature from one side to another
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,"Reoccurring infections of the ears, nose and / or throat"
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Cold sores
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Low immune system
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Boils & sites
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Slow wound healing
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,"Allergic symptoms (Discharge from the eyes, puffiness under eyes, excessive mucosa production)"
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Frequent headaches
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",73,Lymphatic System,multi_select,Tattoos
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",74,Environmental Factors,multi_select,You lived or worked in buildings with mold.
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",74,Environmental Factors,multi_select,You do NOT use a water filter for drinking.
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",74,Environmental Factors,multi_select,There is a Wi-Fi router in your bedroom.
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",74,Environmental Factors,multi_select,You have mercury fillings.
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",74,Environmental Factors,multi_select,You do NOT stand barefoot outdoors or on cement daily.
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",74,Environmental Factors,multi_select,You live next to power lines or industrial plants.
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",74,Environmental Factors,multi_select,"You work with chemicals or petroleum (e.g. hairdresser, at a factory, gas station etc.)."
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Average duration of sleep < 6 hours
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Go to sleep after 10PM
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Sleep more than 9 hours per night
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Wake during sleep
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Travel across time zones more than once a month
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Work shifts
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Use electronic screens within 1 hour of bed
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Use polyester bedsheets
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Poor air quality in bedroom
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Consume caffeine after 3PM
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Train after 5PM
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",75,Sleep,multi_select,Eat within 2 hours of sleeping
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",76,Mastication,multi_select,TMJ issues
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",76,Mastication,multi_select,Jaws clicks or crunches when chewing
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",76,Mastication,multi_select,Chew predominantly on one side
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",76,Mastication,multi_select,Pain in jaw
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,Last person to finish meals
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,Mouth does not reflect light
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,Bubbles near the sub-mandibular glands
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,High fiber food challenging to eat
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,Poorly controlled diabetes
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,"Use of prescribed medicines, Xanax or Zoloft"
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,Increasing frequency of food reactions
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",77,Oral Tolerance,multi_select,Unpredictable food reactions
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",78,Mouth Health,multi_select,White patches
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",78,Mouth Health,multi_select,Bleeding gums
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Zero visible sof palate contraction
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Fatigues soft palate contraction
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Lack of gag reflex
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Hypersensitive gag reflex
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Inability to swallow supplements
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Suffered from head trauma (whiplash etc.)
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Elevated HRV
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Delayed pupil response
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Lack of smell
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Dysautonomia
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Globus pharynges
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",79,Vagus Nerve Function,multi_select,Suffer from either Gastroparesis or Achalasia
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Perfectionism
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Competitiveness
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Self doubt
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Lack of self-worth
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Lack of self-identity
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Lack of direction
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Distrust
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Trauma
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Anxiety
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Irrational phobias
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Lack of social interaction
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Lack of support
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Anger
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Heartbreak
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Economic struggles
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",80,Psychoemotional Stress,multi_select,Body image
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Parasites
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Dysbiosis
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Mold exposure / fungal infection
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Intestinal permeability
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Endotoxemia
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Viruses
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Dyslipidemia
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,High toxic load
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Andropause / menopause
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Hypothyroidism
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Diabetes / Insulin resistance
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Nutrient deficiencies
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Inflammation
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Lack of sunlight
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Obesity
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",81,Physiological Stress,multi_select,Liver / kidney dysfunction
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,Excessive DOMS (Delayed onset muscle soreness )
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,High training volume
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,Poor posture
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,Injury
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,Lack of aerobic capacity
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,Restricted nasal breathing
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,Constipation
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",82,Physical Stress,multi_select,Stagnant / insufficient movement
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Overconsumption
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Underconsumption
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Stimulants
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Dehydration
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Trigger foods
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Blood sugar dysregulation
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Poor relationship to food
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",83,Dietary Stress,multi_select,Limited food diversity
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,Loss of a loved one
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,Loss of job
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,Changing job
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,Moving house
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,Divorce / break-up
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,Travel
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,School
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",84,Lifestyle Stress,multi_select,Lockdown
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Wake up before alarm clock
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Crave sugar
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Central obesity
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Shaky between meals
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Irritable
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Easily angered / short-fused
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Amenorrhea (loss of menstrual cycle)
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Hypertension / high blood pressure
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Grind teeth
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Frequent headaches
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Crave carbohydrates after midday / especially in the evening
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Wake up multiple times during the night
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Takes longer than 30 minutes to fall asleep
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Thoughts racing through head
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Sweet easily
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",85,Hyperfunction,multi_select,Tight muscles
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Use snooze button / set several alarms
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Require coffee in the mornings / feel tired without coffee
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Desire to nap midday
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Afternoon crash in energy
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Chronic weakness
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Fatigue
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Decrease stamina / poor exercise tolerance
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Decreased libido / Amenorrhea (loss of menstrual cycle)
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Crave salt
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Postural dizziness
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Muscle or joint pain / excessive DOMS
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Skin tender to apply pressure
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Bruise easily
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Hypotension / low blood pressure
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Emotionally flat
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Poor concertation & memory
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Feel overcommitted in daily life
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Reclusive behavior
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Hypermobile joints
+"Lymphatic, Environment, Sleep, Oral, Vagus & Stress",86,Hypofunction,multi_select,Medial bilateral knee pain
+Biofeedback Visual Markers,87,Nails,multi_select,Vertical ridges
+Biofeedback Visual Markers,87,Nails,multi_select,Brittle nails
+Biofeedback Visual Markers,87,Nails,multi_select,Bite
+Biofeedback Visual Markers,87,Nails,multi_select,Splitting
+Biofeedback Visual Markers,87,Nails,multi_select,Hangnails
+Biofeedback Visual Markers,87,Nails,multi_select,Discoloration to nails
+Biofeedback Visual Markers,87,Nails,multi_select,Thin dark band near the bottom of the finger nail
+Biofeedback Visual Markers,87,Nails,multi_select,Thick transverse lines which disappear under pressure
+Biofeedback Visual Markers,87,Nails,multi_select,Curve over the fingertip
+Biofeedback Visual Markers,87,Nails,multi_select,Curve backwards away from the fingertip
+Biofeedback Visual Markers,88,Nose,multi_select,Stuffy
+Biofeedback Visual Markers,88,Nose,multi_select,Sneezing
+Biofeedback Visual Markers,88,Nose,multi_select,Lost sense of smell
+Biofeedback Visual Markers,88,Nose,multi_select,Visible small red vessels
+Biofeedback Visual Markers,89,Ears,multi_select,Ear infection
+Biofeedback Visual Markers,89,Ears,multi_select,Deafness
+Biofeedback Visual Markers,89,Ears,multi_select,Dry patches behind the ear
+Biofeedback Visual Markers,89,Ears,multi_select,Ear piercings
+Biofeedback Visual Markers,90,Eyes,multi_select,Dark circles under the eyes
+Biofeedback Visual Markers,90,Eyes,multi_select,Swollen / puffy
+Biofeedback Visual Markers,90,Eyes,multi_select,Lymphatic rosary
+Biofeedback Visual Markers,90,Eyes,multi_select,Chronic red eyes
+Biofeedback Visual Markers,90,Eyes,multi_select,Pale flesh behind the eye lid
+Biofeedback Visual Markers,90,Eyes,multi_select,Cataract
+Biofeedback Visual Markers,90,Eyes,multi_select,Delayed pupil delation
+Biofeedback Visual Markers,90,Eyes,multi_select,Yellow spots and pimples under eye
+Biofeedback Visual Markers,91,Skin,multi_select,"Eczema, dermatitis, psoriasis"
+Biofeedback Visual Markers,91,Skin,multi_select,Yellow tone
+Biofeedback Visual Markers,91,Skin,multi_select,Rashes
+Biofeedback Visual Markers,91,Skin,multi_select,Brown / red tint on shins
+Biofeedback Visual Markers,91,Skin,multi_select,Itching
+Biofeedback Visual Markers,91,Skin,multi_select,Red nodules on triceps
+Biofeedback Visual Markers,91,Skin,multi_select,Red tone
+Biofeedback Visual Markers,91,Skin,multi_select,"Red, yellow or purple mottling on palms"
+Biofeedback Visual Markers,91,Skin,multi_select,Easy bruising
+Biofeedback Visual Markers,91,Skin,multi_select,Thick skin (tough to pinch)
+Biofeedback Visual Markers,91,Skin,multi_select,Dry
+Biofeedback Visual Markers,91,Skin,multi_select,Cracked heels
+Biofeedback Visual Markers,92,Tongue,multi_select,Yellow cast
+Biofeedback Visual Markers,92,Tongue,multi_select,Quivering
+Biofeedback Visual Markers,92,Tongue,multi_select,Mucosal film
+Biofeedback Visual Markers,92,Tongue,multi_select,Lateral serrations
+Biofeedback Visual Markers,92,Tongue,multi_select,Red spots
+Biofeedback Visual Markers,92,Tongue,multi_select,Glossitis
+Biofeedback Visual Markers,93,Hair,multi_select,Painful to brush
+Biofeedback Visual Markers,93,Hair,multi_select,Dandruff
+Biofeedback Visual Markers,93,Hair,multi_select,Dull & flat
+Biofeedback Visual Markers,93,Hair,multi_select,Premature greying
+Biofeedback Visual Markers,93,Hair,multi_select,Hirsutism
+Biofeedback Visual Markers,93,Hair,multi_select,Male pattern baldness
+Biofeedback Visual Markers,93,Hair,multi_select,Losing the outer third of eyebrow
+Biofeedback Visual Markers,93,Hair,multi_select,Hair falling out
+Biofeedback Visual Markers,93,Hair,multi_select,Alopecia
+Sign-off,94,Date,date,
+Sign-off,95,Signature,signature,

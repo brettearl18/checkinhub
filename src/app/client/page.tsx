@@ -280,6 +280,7 @@ export default function ClientHomePage() {
   const [perthWeather, setPerthWeather] = useState<PerthWeather | null>(null);
   const [localTimeLabel, setLocalTimeLabel] = useState("");
   const [savingWeatherCity, setSavingWeatherCity] = useState(false);
+  const [healthAssessmentOpen, setHealthAssessmentOpen] = useState(false);
 
   useEffect(() => {
     setWeatherCityId(getStoredWeatherCityId());
@@ -344,7 +345,7 @@ export default function ClientHomePage() {
     setLoading(true);
     setAuthError(false);
     try {
-      const [profileRes, assignmentsRes, measRes, habitsRes, historyRes, qpRes, goalsRes] =
+      const [profileRes, assignmentsRes, measRes, habitsRes, historyRes, qpRes, goalsRes, healthRes] =
         await Promise.all([
           fetchWithAuth("/api/client/profile"),
           fetchWithAuth("/api/check-in/assignments"),
@@ -353,6 +354,7 @@ export default function ClientHomePage() {
           fetchWithAuth("/api/client/history"),
           fetchWithAuth("/api/client/question-progress"),
           fetchWithAuth("/api/client/goals"),
+          fetchWithAuth("/api/client/health-assessment?includeForm=0"),
         ]);
 
       if (
@@ -373,6 +375,13 @@ export default function ClientHomePage() {
       if (assignmentsRes.ok) {
         const data = await assignmentsRes.json();
         setAssignments(Array.isArray(data) ? data : []);
+      }
+      if (healthRes.ok) {
+        const data = await healthRes.json();
+        const status = data.assignment?.status as string | undefined;
+        setHealthAssessmentOpen(status === "pending" || status === "started");
+      } else {
+        setHealthAssessmentOpen(false);
       }
       if (measRes.ok) {
         const data = await measRes.json();
@@ -808,13 +817,21 @@ export default function ClientHomePage() {
                   </div>
                 ) : null}
 
-                <div className="relative z-10 mt-5">
+                <div className="relative z-10 mt-5 flex flex-wrap items-center gap-3">
                   <Link
                     href={checkInCta.href}
                     className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#DAA450] px-5 text-sm font-semibold text-[#1C1A17] transition hover:bg-[#C48E3A]"
                   >
                     {checkInCta.label}
                   </Link>
+                  {healthAssessmentOpen ? (
+                    <Link
+                      href="/client/health-assessment"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/40 bg-white/15 px-5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/25"
+                    >
+                      Complete health assessment →
+                    </Link>
+                  ) : null}
                 </div>
               </div>
 

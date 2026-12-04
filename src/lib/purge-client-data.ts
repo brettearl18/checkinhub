@@ -85,6 +85,14 @@ export async function purgeClientData(db: Firestore, clientId: string): Promise<
     deleteByQuery(db, db.collection(CYCLE_DAILY_LOGS_COLLECTION).where("clientId", "==", clientId)),
     deleteByQuery(db, db.collection(CLIENT_ACHIEVEMENTS_COLLECTION).where("clientId", "==", clientId)),
     deleteByQuery(db, db.collection(PENDING_ACHIEVEMENTS_COLLECTION).where("clientId", "==", clientId)),
+    deleteByQuery(
+      db,
+      db.collection("health_assessment_assignments").where("clientId", "==", clientId)
+    ),
+    deleteByQuery(
+      db,
+      db.collection("health_assessment_responses").where("clientId", "==", clientId)
+    ),
     ...[...userIds].map((uid) =>
       deleteByQuery(db, db.collection("notifications").where("userId", "==", uid))
     ),

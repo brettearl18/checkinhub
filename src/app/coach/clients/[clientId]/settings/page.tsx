@@ -148,6 +148,23 @@ export default function CoachClientSettingsPage() {
   const [retryingInvoiceId, setRetryingInvoiceId] = useState<string | null>(null);
   const [reminderLoading, setReminderLoading] = useState(false);
   const [reminderMessage, setReminderMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [healthAssessment, setHealthAssessment] = useState<{
+    packageEligible: boolean;
+    formTitle: string;
+    assignment: {
+      id: string;
+      status: string;
+      sentAt: string;
+      startedAt: string | null;
+      completedAt: string | null;
+      responseId: string | null;
+    } | null;
+  } | null>(null);
+  const [healthAssessmentLoading, setHealthAssessmentLoading] = useState(false);
+  const [healthAssessmentMessage, setHealthAssessmentMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [resetPasswordLoading, setResetPasswordLoading] = useState(false);
@@ -303,6 +320,25 @@ export default function CoachClientSettingsPage() {
         if (checkInsRes.ok) {
           const data = await checkInsRes.json();
           setAllocationAssignments(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        // non-fatal
+      }
+    })();
+  }, [clientId, fetchWithAuth]);
+
+  useEffect(() => {
+    if (!clientId) return;
+    (async () => {
+      try {
+        const res = await fetchWithAuth(`/api/coach/clients/${clientId}/health-assessment`);
+        if (res.ok) {
+          const data = await res.json();
+          setHealthAssessment({
+            packageEligible: Boolean(data.packageEligible),
+            formTitle: typeof data.formTitle === "string" ? data.formTitle : "Health Assessment",
+            assignment: data.assignment ?? null,
+          });
         }
       } catch {
         // non-fatal
@@ -758,6 +794,113 @@ export default function CoachClientSettingsPage() {
                 role="alert"
               >
                 {reminderMessage.text}
+              </p>
+            )}
+          </Card>
+
+          {/* Health assessment (package clients) */}
+          <Card className="p-6">
+            <h2 className="text-lg font-medium text-[var(--color-text)] mb-1">Health assessment</h2>
+            <p className="text-sm text-[var(--color-text-muted)] mb-3">
+              Send the Detailed Symptom Assessment (Female) by email. The form is linked to this
+              client&apos;s account — they must sign in to complete it.
+            </p>
+            <p className="mb-4 text-sm text-[var(--color-text)]">
+              Status:{" "}
+              <span className="font-medium">
+                {!healthAssessment?.assignment
+                  ? "Not sent"
+                  : healthAssessment.assignment.status === "completed"
+                    ? `Completed${healthAssessment.assignment.completedAt ? ` · ${formatDateDisplay(healthAssessment.assignment.completedAt)}` : ""}`
+                    : healthAssessment.assignment.status === "started"
+                      ? `In progress${healthAssessment.assignment.startedAt ? ` · started ${formatDateDisplay(healthAssessment.assignment.startedAt)}` : ""}`
+                      : `Sent${healthAssessment.assignment.sentAt ? ` · ${formatDateDisplay(healthAssessment.assignment.sentAt)}` : ""}`}
+              </span>
+            </p>
+            {!healthAssessment?.packageEligible && (
+              <p className="mb-3 text-sm text-amber-800">
+                Available when this client has an active upfront package (set paid date and months below).
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={
+                  healthAssessmentLoading ||
+                  !form.email?.trim() ||
+                  !healthAssessment?.packageEligible
+                }
+                onClick={async () => {
+                  setHealthAssessmentMessage(null);
+                  setHealthAssessmentLoading(true);
+                  try {
+                    const res = await fetchWithAuth(
+                      `/api/coach/clients/${clientId}/health-assessment/send`,
+                      { method: "POST" }
+                    );
+                    const data = await res.json().catch(() => ({}));
+                    if (res.status === 401) {
+                      setAuthError(true);
+                      return;
+                    }
+                    if (res.ok) {
+                      setHealthAssessment({
+                        packageEligible: true,
+                        formTitle:
+                          typeof data.formTitle === "string"
+                            ? data.formTitle
+                            : healthAssessment?.formTitle || "Health Assessment",
+                        assignment: data.assignment ?? null,
+                      });
+                      setHealthAssessmentMessage({
+                        type: "success",
+                        text: (data.message as string) || "Health assessment email sent.",
+                      });
+                    } else {
+                      setHealthAssessmentMessage({
+                        type: "error",
+                        text: (data.error as string) || "Failed to send",
+                      });
+                    }
+                  } catch {
+                    setHealthAssessmentMessage({ type: "error", text: "Request failed" });
+                  } finally {
+                    setHealthAssessmentLoading(false);
+                  }
+                }}
+              >
+                {healthAssessmentLoading
+                  ? "Sending…"
+                  : healthAssessment?.assignment &&
+                      healthAssessment.assignment.status !== "completed"
+                    ? "Resend email"
+                    : "Send Health Assessment"}
+              </Button>
+              {healthAssessment?.assignment?.status === "completed" && (
+                <Link
+                  href={`/coach/clients/${clientId}/health-assessment`}
+                  className="text-sm font-medium text-[var(--color-primary)] hover:underline"
+                >
+                  View submission →
+                </Link>
+              )}
+              {healthAssessment?.assignment &&
+                healthAssessment.assignment.status !== "completed" && (
+                  <Link
+                    href={`/coach/clients/${clientId}/health-assessment`}
+                    className="text-sm text-[var(--color-text-muted)] hover:underline"
+                  >
+                    View status
+                  </Link>
+                )}
+            </div>
+            {healthAssessmentMessage && (
+              <p
+                className={`mt-3 text-sm ${healthAssessmentMessage.type === "success" ? "text-green-600 dark:text-green-400" : "text-[var(--color-error)]"}`}
+                role="alert"
+              >
+                {healthAssessmentMessage.text}
               </p>
             )}
           </Card>
