@@ -56,7 +56,9 @@ export default function CoachLayout({
     if (!user) {
       // Brief settle so a transient auth restore blip does not bounce to sign-in.
       const t = window.setTimeout(() => {
-        router.replace("/sign-in?next=/coach");
+        const nextPath =
+          pathname && pathname.startsWith("/coach") ? pathname : "/coach";
+        router.replace(`/sign-in?next=${encodeURIComponent(nextPath)}`);
       }, 400);
       return () => window.clearTimeout(t);
     }
@@ -64,7 +66,7 @@ export default function CoachLayout({
       router.replace("/");
       return;
     }
-  }, [authReady, user, identity, router]);
+  }, [authReady, user, identity, router, pathname]);
 
   useEffect(() => {
     setMenuOpen(false);

@@ -13,6 +13,11 @@ export interface SendEmailOptions {
   cc?: string | string[];
   /** Override MAILGUN_FROM_NAME for this message (e.g. "Coach Silvi"). */
   fromName?: string;
+  /**
+   * Skip Mailgun click tracking so links stay on the real HTTPS app URL.
+   * Tracking redirects (email.mg.*) can fail SSL and break deep links.
+   */
+  disableClickTracking?: boolean;
 }
 
 function isConfigured(): boolean {
@@ -33,7 +38,7 @@ export async function sendEmail(options: SendEmailOptions): Promise<{ ok: boolea
     return { ok: false, error: "Email not configured" };
   }
 
-  const { to, subject, html, text, replyTo, cc, fromName } = options;
+  const { to, subject, html, text, replyTo, cc, fromName, disableClickTracking } = options;
   const testEmail = process.env.MAILGUN_TEST_EMAIL?.trim();
   const actualTo = Array.isArray(to) ? to : [to];
   const toList = testEmail ? [testEmail] : actualTo;
@@ -55,6 +60,9 @@ export async function sendEmail(options: SendEmailOptions): Promise<{ ok: boolea
   form.append("html", html);
   if (text) form.append("text", text);
   if (replyTo) form.append("h:Reply-To", replyTo);
+  if (disableClickTracking) {
+    form.append("o:tracking-clicks", "no");
+  }
 
   const url = `https://api.mailgun.net/v3/${domain}/messages`;
   const res = await fetch(url, {

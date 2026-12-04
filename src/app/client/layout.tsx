@@ -261,14 +261,17 @@ export default function ClientLayout({
   useEffect(() => {
     if (!authReady) return;
     if (!user) {
-      router.replace("/sign-in?next=/client");
+      // Keep deep links (e.g. /client/health-assessment from email) after sign-in.
+      const nextPath =
+        pathname && pathname.startsWith("/client") ? pathname : "/client";
+      router.replace(`/sign-in?next=${encodeURIComponent(nextPath)}`);
       return;
     }
     if (identity && identity.role !== "client") {
       router.replace("/");
       return;
     }
-  }, [authReady, user, identity, router]);
+  }, [authReady, user, identity, router, pathname]);
 
   useEffect(() => {
     setDrawerOpen(false);

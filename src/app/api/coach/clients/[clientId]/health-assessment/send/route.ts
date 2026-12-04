@@ -103,7 +103,13 @@ export async function POST(
     coachName,
   });
 
-  const result = await sendEmail({ to: email, subject, html, text });
+  const result = await sendEmail({
+    to: email,
+    subject,
+    html,
+    text,
+    disableClickTracking: true,
+  });
   if (!result.ok) {
     return NextResponse.json(
       { error: result.error || "Failed to send email" },
