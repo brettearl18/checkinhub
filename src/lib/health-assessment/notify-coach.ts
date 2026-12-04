@@ -7,7 +7,6 @@ import {
   wrapClientEmail,
 } from "@/lib/client-email-layout";
 import { sendPushToUser } from "@/lib/push-server";
-import { resolveCoachNotifySmsNumber, sendSms } from "@/lib/sms-service";
 import { getHealthAssessmentTitle } from "@/lib/health-assessment/female-form-spec";
 
 export async function notifyCoachHealthAssessmentSubmitted(options: {
@@ -92,19 +91,6 @@ export async function notifyCoachHealthAssessmentSubmitted(options: {
     console.error("[health-assessment] coach email failed:", err);
   }
 
-  // SMS (Twilio) — only when configured
-  try {
-    const smsTo = resolveCoachNotifySmsNumber();
-    if (smsTo) {
-      const smsBody = `Vana Health: ${clientName} submitted their health assessment. View: ${reviewUrl}`;
-      const result = await sendSms({ to: smsTo, body: smsBody });
-      if (!result.ok && !result.skipped) {
-        console.error("[health-assessment] SMS failed:", result.error);
-      }
-    }
-  } catch (err) {
-    console.error("[health-assessment] SMS notify failed:", err);
-  }
 }
 
 function escapeBasic(value: string): string {
