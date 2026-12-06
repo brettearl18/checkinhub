@@ -282,15 +282,23 @@ export async function getClientIdByStripeCustomerId(
  * True when an upfront package is still in force (paid in full / package months not expired).
  * Used so cancelled Stripe subscriptions do not lock out package clients.
  */
-export function hasActiveUpfrontPackage(data: Record<string, unknown>): boolean {
+/** Calendar expiry (YYYY-MM-DD, Australia/Perth) for an upfront package, or null. */
+export function upfrontPackageExpiresOn(data: Record<string, unknown>): string | null {
   const paidAt = parseClientTimestamp(data.packagePaidAt);
   const months = typeof data.packageMonths === "number" ? data.packageMonths : null;
-  if (!paidAt || months == null || months < 1) return false;
+  if (!paidAt || months == null || months < 1) return null;
   const freeWeeks = typeof data.packageFreeWeeks === "number" ? data.packageFreeWeeks : 0;
   const expires = new Date(paidAt.getTime());
   expires.setMonth(expires.getMonth() + months);
   expires.setDate(expires.getDate() + freeWeeks * 7);
-  return expires.getTime() >= Date.now();
+  return expires.toLocaleDateString("en-CA", { timeZone: "Australia/Perth" });
+}
+
+export function hasActiveUpfrontPackage(data: Record<string, unknown>): boolean {
+  const expiresOn = upfrontPackageExpiresOn(data);
+  if (!expiresOn) return false;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Perth" });
+  return expiresOn >= today;
 }
 
 /** Stripe billing ended but account not yet closed (3-day email grace). */
