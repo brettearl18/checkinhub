@@ -100,7 +100,8 @@ export async function runPackageExpiryReminders(): Promise<{
       const email = coachUser.data()?.email;
       if (typeof email === "string") coachEmail = email.trim();
     }
-    if (!coachEmail) coachEmail = CLIENT_ACCOUNT_CLOSED_CC_EMAIL;
+    const infoEmail =
+      process.env.CLIENT_ACCOUNT_CLOSED_CC_EMAIL?.trim() || CLIENT_ACCOUNT_CLOSED_CC_EMAIL;
 
     const coach = await resolveCoachEmailContext(db, coachId || undefined);
     const coachName = coach.coachName || resolveClientEmailCoachName();
@@ -123,6 +124,7 @@ export async function runPackageExpiryReminders(): Promise<{
         });
         const emailResult = await sendEmail({
           to: clientEmail,
+          cc: clientEmail.toLowerCase() === infoEmail.toLowerCase() ? undefined : infoEmail,
           subject,
           html,
           text: `Hi ${firstName || "there"},\n\nYour paid-in-full package ends ${timing}. After that date, portal access stops unless it is extended.\n\n${portal}\n\n${coachName}`,
@@ -144,8 +146,12 @@ export async function runPackageExpiryReminders(): Promise<{
           <p style="margin:20px 0 8px;">${emailButton(settings, "Open client settings")}</p>
         `.trim(),
       });
+      const staffRecipients = [infoEmail];
+      if (coachEmail && coachEmail.toLowerCase() !== infoEmail.toLowerCase()) {
+        staffRecipients.push(coachEmail);
+      }
       const coachMail = await sendEmail({
-        to: coachEmail,
+        to: staffRecipients,
         subject: coachSubject,
         html: coachHtml,
         text: `${clientName}'s upfront package ends ${timing}.\n\n${settings}`,

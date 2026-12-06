@@ -45,7 +45,7 @@ Emails are sent via **Mailgun**. If Mailgun is not configured, no emails are sen
 | Manual check-in nudge | Client | Quick reminder – your check-in is waiting | Coach sends from client page |
 | Health assessment | Client | Your health assessment from {Coach} | Coach sends from Client Settings |
 | Health assessment submitted | Coach | {Client} submitted a health assessment | Client submits form (also in-app + push) |
-| Package ending | Client and coach | Your package ends … / {Client}'s package ends … | Daily cron at 14 days, 3 days, and on the expiry day. SMS too when Twilio is set. |
+| Package ending | Client, coach, and info@ | Your package ends … / {Client}'s package ends … | Daily cron at 14 days, 3 days, and on the expiry day. info@ always receives both emails. SMS too when Twilio is set. |
 
 Account closed / reactivated / deletion emails use the branded template and send **from Coach Silvi** (or `CLIENT_EMAIL_COACH_NAME`).
 
