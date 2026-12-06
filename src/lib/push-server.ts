@@ -1,4 +1,5 @@
 import { getAdminDb, getAdminMessaging } from "@/lib/firebase-admin";
+import { resolveAppBaseUrl } from "@/lib/app-url";
 
 const PUSH_TOKENS_COLLECTION = "pushTokens";
 
@@ -47,7 +48,7 @@ export async function sendPushToUser(options: SendPushOptions): Promise<{ sent: 
     .filter((t): t is { ref: typeof t.ref; token: string } => typeof t.token === "string" && t.token.length > 0);
   if (tokenDocs.length === 0) return { sent: 0, failed: 0 };
 
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "").replace(/\/$/, "");
+  const baseUrl = resolveAppBaseUrl();
   const link = baseUrl ? `${baseUrl}${actionPath}` : actionPath;
 
   let messaging;

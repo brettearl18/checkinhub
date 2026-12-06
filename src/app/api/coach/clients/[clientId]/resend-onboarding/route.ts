@@ -5,6 +5,7 @@ import { sendEmail } from "@/lib/email-service";
 import { isClosedClientStatus } from "@/lib/client-status";
 import { Timestamp } from "firebase-admin/firestore";
 import crypto from "crypto";
+import { resolveAppBaseUrl } from "@/lib/app-url";
 
 /**
  * POST /api/coach/clients/[clientId]/resend-onboarding
@@ -71,17 +72,7 @@ export async function POST(
     updatedAt: Timestamp.fromDate(now),
   });
 
-  let baseUrl =
-    process.env.NEXT_PUBLIC_APP_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
-  if (!baseUrl && typeof request.url === "string") {
-    try {
-      baseUrl = new URL(request.url).origin;
-    } catch {
-      // ignore
-    }
-  }
-  baseUrl = baseUrl.replace(/\/$/, "");
+  const baseUrl = resolveAppBaseUrl(request.url);
 
   const invitePath = `/client-onboarding?token=${encodeURIComponent(onboardingToken)}&email=${encodeURIComponent(email)}`;
   const inviteLink = baseUrl ? `${baseUrl}${invitePath}` : invitePath;

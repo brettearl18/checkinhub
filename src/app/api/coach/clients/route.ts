@@ -5,6 +5,7 @@ import { sendEmail } from "@/lib/email-service";
 import { SCORING_PROFILES, DEFAULT_PROFILE } from "@/lib/scoring-utils";
 import { Timestamp } from "firebase-admin/firestore";
 import crypto from "crypto";
+import { resolveAppBaseUrl } from "@/lib/app-url";
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -157,18 +158,8 @@ export async function POST(request: Request) {
   const ts = Timestamp.fromDate(now);
   const displayName = [firstName, lastName].filter(Boolean).join(" ").trim() || email;
 
-  // Full app URL for emails – env first, then request origin so the link always has a domain
-  let baseUrl =
-    process.env.NEXT_PUBLIC_APP_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
-  if (!baseUrl && typeof request.url === "string") {
-    try {
-      baseUrl = new URL(request.url).origin;
-    } catch {
-      // ignore
-    }
-  }
-  baseUrl = baseUrl.replace(/\/$/, "");
+  // Live portal domain — never *.vercel.app preview hosts.
+  const baseUrl = resolveAppBaseUrl(request.url);
 
   try {
     if (hasPassword) {

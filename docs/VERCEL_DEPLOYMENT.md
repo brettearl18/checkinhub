@@ -43,7 +43,7 @@ In the Vercel project: **Settings → Environment Variables**. Add these for **P
 
 | Variable | Example | Notes |
 |----------|---------|--------|
-| `NEXT_PUBLIC_APP_URL` | `https://checkinhub-alpha.vercel.app` (or your custom domain) | Used for client onboarding invite links. Set this to your primary app URL so invite links point to the right place. If unset, Vercel uses `https://${VERCEL_URL}` automatically. |
+| `NEXT_PUBLIC_APP_URL` | `https://checkin.vanahealth.com.au` | Used for emails, invites, and notification links. `*.vercel.app` hosts are ignored so links always use the live domain. |
 
 ### Stripe (if you use payments)
 

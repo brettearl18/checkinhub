@@ -5,6 +5,7 @@ import { sendPushToUser } from "@/lib/push-server";
 import { nextMondayPerth, thisMondayPerth } from "@/lib/perth-date";
 import { isClosedClientStatus } from "@/lib/client-status";
 import { formatDateDdMmYyyy } from "@/lib/format-date";
+import { resolveAppBaseUrl } from "@/lib/app-url";
 
 const RESUMABLE_STATUSES = ["pending", "active", "overdue", "started"];
 const RESUMABLE_STATUS_SET = new Set(RESUMABLE_STATUSES);
@@ -121,8 +122,7 @@ export async function runReminders(type: ReminderType): Promise<RunRemindersResu
   let pushSent = 0;
   let emailSent = 0;
   const now = new Date();
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
-  const appUrl = baseUrl.replace(/\/$/, "");
+  const appUrl = resolveAppBaseUrl();
   const weekLabel = formatDateDdMmYyyy(weekStart);
   const title =
     type === "open"
@@ -186,6 +186,7 @@ export async function runReminders(type: ReminderType): Promise<RunRemindersResu
         subject,
         html,
         text,
+        disableClickTracking: true,
       });
       if (emailResult.ok) emailSent++;
     }

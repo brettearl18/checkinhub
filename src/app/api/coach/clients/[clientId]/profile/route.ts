@@ -12,6 +12,7 @@ import {
 } from "@/lib/client-account-closure";
 import type { ClientBadgeAwardMode } from "@/lib/badge-approval";
 import { resolveThresholds, SCORING_PROFILES, type ScoringProfileId } from "@/lib/scoring-utils";
+import { resolveAppBaseUrl } from "@/lib/app-url";
 
 function toIso(v: unknown): string | null {
   if (!v) return null;
@@ -416,8 +417,7 @@ export async function PATCH(
       const firstName = clientData.firstName?.trim() || "there";
       const planLabel = newMealPlanLinks[0]?.label || "Meal plan";
       const planUrl = newMealPlanLinks[0]?.url || "";
-      const baseUrl = process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
-      const clientPortal = baseUrl ? `${baseUrl.replace(/\/$/, "")}/client` : "/client";
+      const clientPortal = `${resolveAppBaseUrl()}/client`;
       await sendEmail({
         to: toEmail,
         subject: "Your meal plan has been updated",

@@ -5,6 +5,7 @@ import { isAdminConfigured } from "@/lib/firebase-admin";
 import { sendEmail } from "@/lib/email-service";
 import { buildManualReminderEmailContent } from "@/lib/check-in-reminders-cron";
 import { isClosedClientStatus } from "@/lib/client-status";
+import { resolveAppBaseUrl } from "@/lib/app-url";
 
 /**
  * POST /api/coach/clients/[clientId]/send-check-in-reminder
@@ -47,7 +48,7 @@ export async function POST(
     );
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
+  const appUrl = resolveAppBaseUrl(_request.url);
   const firstName = (data.firstName && typeof data.firstName === "string" ? data.firstName.trim() : "") || "there";
   // Use coach's first name from users doc if available, otherwise "Coach Silvi"
   let coachName = "Coach Silvi";
@@ -56,7 +57,7 @@ export async function POST(
   if (coachFirstName) coachName = `Coach ${coachFirstName.charAt(0).toUpperCase() + coachFirstName.slice(1).toLowerCase()}`;
   const { subject, html, text } = buildManualReminderEmailContent(firstName, appUrl || "https://example.com", coachName);
 
-  const result = await sendEmail({ to: email, subject, html, text });
+  const result = await sendEmail({ to: email, subject, html, text, disableClickTracking: true });
   if (!result.ok) {
     return NextResponse.json(
       { error: result.error || "Failed to send email" },
