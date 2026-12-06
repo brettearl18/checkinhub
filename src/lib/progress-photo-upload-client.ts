@@ -83,18 +83,29 @@ export async function uploadProgressPhotoDirect(options: {
   const origins =
     typeof window !== "undefined" ? [window.location.origin, ...APP_ORIGINS] : APP_ORIGINS;
 
+  const fileHint = `${fileName} · ${contentType} · ${Math.round(uploadBlob.size / 1024)} KB`;
+  const host =
+    typeof window !== "undefined" ? window.location.host : "server";
+
   onStatus?.("Starting upload…");
-  const startRes = await fetchWithAuth(`${apiBase}/direct`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      action: "start",
-      contentType,
-      fileName,
-      byteSize: uploadBlob.size,
-      origins,
-    }),
-  });
+  let startRes: Response;
+  try {
+    startRes = await fetchWithAuth(`${apiBase}/direct`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "start",
+        contentType,
+        fileName,
+        byteSize: uploadBlob.size,
+        origins,
+      }),
+    });
+  } catch (err) {
+    throw new PhotoPrepareError(
+      `Could not reach CheckinHUB to start the upload (${networkReason(err)}). ${fileHint}. Site: ${host}`
+    );
+  }
   if (startRes.status === 401) {
     const err = new Error("Unauthorized");
     (err as Error & { status: number }).status = 401;
@@ -103,7 +114,7 @@ export async function uploadProgressPhotoDirect(options: {
   if (!startRes.ok) {
     const body = await startRes.json().catch(() => ({}));
     throw new PhotoPrepareError(
-      (body as { error?: string }).error || "Could not start photo upload."
+      `Start failed (${startRes.status}): ${(body as { error?: string }).error || "no details"}. ${fileHint}`
     );
   }
   const start = (await startRes.json()) as {
@@ -112,31 +123,46 @@ export async function uploadProgressPhotoDirect(options: {
   };
 
   onStatus?.("Uploading photo…");
-  const putRes = await fetch(start.uploadUrl, {
-    method: "PUT",
-    headers: { "Content-Type": contentType },
-    body: uploadBlob,
-  });
-  if (!putRes.ok) {
+  let putRes: Response;
+  try {
+    putRes = await fetch(start.uploadUrl, {
+      method: "PUT",
+      headers: { "Content-Type": contentType },
+      body: uploadBlob,
+    });
+  } catch (err) {
     throw new PhotoPrepareError(
-      "Upload to storage failed. Please try again on Wi‑Fi, or close and reopen the app."
+      `Storage upload blocked (${networkReason(err)}). Often a connection or browser security block. ${fileHint}. Site: ${host}`
+    );
+  }
+  if (!putRes.ok) {
+    const putBody = await putRes.text().catch(() => "");
+    throw new PhotoPrepareError(
+      `Storage rejected the photo (${putRes.status}${putBody ? `: ${putBody.slice(0, 140)}` : ""}). ${fileHint}`
     );
   }
 
   onStatus?.("Saving…");
-  const completeRes = await fetchWithAuth(`${apiBase}/direct`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      action: "complete",
-      storagePath: start.storagePath,
-      contentType,
-      fileName,
-      imageType: meta.imageType,
-      caption: meta.caption ?? null,
-      photoDate: meta.photoDate ?? null,
-    }),
-  });
+  let completeRes: Response;
+  try {
+    completeRes = await fetchWithAuth(`${apiBase}/direct`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "complete",
+        storagePath: start.storagePath,
+        contentType,
+        fileName,
+        imageType: meta.imageType,
+        caption: meta.caption ?? null,
+        photoDate: meta.photoDate ?? null,
+      }),
+    });
+  } catch (err) {
+    throw new PhotoPrepareError(
+      `Photo uploaded but saving failed (${networkReason(err)}). ${fileHint}`
+    );
+  }
   if (completeRes.status === 401) {
     const err = new Error("Unauthorized");
     (err as Error & { status: number }).status = 401;
@@ -145,8 +171,13 @@ export async function uploadProgressPhotoDirect(options: {
   if (!completeRes.ok) {
     const body = await completeRes.json().catch(() => ({}));
     throw new PhotoPrepareError(
-      (body as { error?: string }).error || "Could not save photo."
+      `Save failed (${completeRes.status}): ${(body as { error?: string }).error || "no details"}. ${fileHint}`
     );
   }
   return (await completeRes.json()) as ProgressPhotoUploadResult;
+}
+
+function networkReason(err: unknown): string {
+  if (err instanceof Error && err.message) return err.message;
+  return "network error";
 }

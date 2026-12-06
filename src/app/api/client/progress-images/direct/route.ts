@@ -153,11 +153,11 @@ export async function POST(request: Request) {
         newlyEarned,
       });
     } catch (err) {
+      const reason = err instanceof Error ? err.message : "unknown error";
       console.error("[client/progress-images/direct complete]", err);
       return NextResponse.json(
         {
-          error:
-            "Could not process this photo. Please try again, or choose the photo from Recents as a JPEG.",
+          error: `Could not process this photo (${reason.slice(0, 180)}). File was ${fileName} (${contentType}).`,
         },
         { status: 500 }
       );

@@ -200,7 +200,10 @@ export function photoUploadCatchMessage(err: unknown): string {
   if (err instanceof Error && (err as Error & { status?: number }).status === 401) {
     return "Please sign in again, then try uploading.";
   }
-  return "Upload failed.";
+  if (err instanceof Error && err.message) {
+    return `Upload failed: ${err.message}`;
+  }
+  return "Upload failed (no details).";
 }
 
 /** User-facing message for a failed photo upload response. */

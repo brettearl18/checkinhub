@@ -165,7 +165,9 @@ export async function POST(
     } catch (err) {
       console.error("[coach/progress-images/direct complete]", err);
       return NextResponse.json(
-        { error: "Could not process this photo. Please try again." },
+        {
+          error: `Could not process this photo (${err instanceof Error ? err.message.slice(0, 180) : "unknown error"}).`,
+        },
         { status: 500 }
       );
     }

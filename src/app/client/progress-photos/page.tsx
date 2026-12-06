@@ -292,7 +292,7 @@ export default function ProgressPhotosPage() {
               placeholder="e.g. Week 4"
             />
             {error && (
-              <p className="text-sm text-[var(--color-error)]" role="alert">
+              <p className="whitespace-pre-wrap break-words text-sm text-[var(--color-error)]" role="alert">
                 {error}
               </p>
             )}
