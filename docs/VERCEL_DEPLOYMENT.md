@@ -61,10 +61,12 @@ In the Vercel project: **Settings → Environment Variables**. Add these for **P
 | `MAILGUN_FROM_EMAIL` | From address (e.g. `noreply@mg.yourdomain.com`) |
 | `MAILGUN_FROM_NAME` | From display name (e.g. `CheckinHUB`) |
 | `MAILGUN_TEST_EMAIL` | Optional: redirect all emails to this address and prefix subject with `[TEST]` |
-| `TWILIO_ACCOUNT_SID` | Optional: Twilio account SID for package-expiry SMS |
-| `TWILIO_AUTH_TOKEN` | Optional: Twilio auth token |
-| `TWILIO_FROM_NUMBER` | Optional: Twilio From number (E.164) |
-| `COACH_NOTIFY_SMS` | Optional: Silvi’s mobile for package-expiry SMS (`04…` or `+614…`) |
+| `TWILIO_ACCOUNT_SID` | Twilio account SID for package-expiry SMS |
+| `TWILIO_AUTH_TOKEN` | Twilio auth token, or use the API key pair below |
+| `TWILIO_API_KEY_SID` | Twilio API key SID (used when auth token is not set) |
+| `TWILIO_API_KEY_SECRET` | Twilio API key secret |
+| `TWILIO_FROM_NUMBER` | Twilio From number (E.164) |
+| `COACH_NOTIFY_SMS` | Silvi’s mobile for package-expiry SMS (`04…` or `+614…`) |
 
 ### Cron (check-in reminders)
 
