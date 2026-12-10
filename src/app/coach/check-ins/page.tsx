@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { AuthErrorRetry } from "@/components/client/AuthErrorRetry";
+import { CheckInAnonymousExportModal } from "@/components/coach/CheckInAnonymousExportModal";
 import { useApiClient } from "@/lib/api-client";
 import { formatDateDisplay } from "@/lib/format-date";
 
@@ -55,6 +56,7 @@ export default function CoachCheckInsPage() {
   const [checkInsTab, setCheckInsTab] = useState<"toReview" | "completed">("toReview");
   const [sort, setSort] = useState<"newest" | "oldest">("newest");
   const [dateRange, setDateRange] = useState<string>("all");
+  const [exportOpen, setExportOpen] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -112,17 +114,28 @@ export default function CoachCheckInsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <Link href="/coach" className="text-sm text-[var(--color-primary)] hover:underline">
-          ← Dashboard
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold text-[var(--color-text)]">
-          Check-ins Management
-        </h1>
-        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-          Review and respond to client check-ins. Filter by date range and sort as needed.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <Link href="/coach" className="text-sm text-[var(--color-primary)] hover:underline">
+            ← Dashboard
+          </Link>
+          <h1 className="mt-1 text-2xl font-semibold text-[var(--color-text)]">
+            Check-ins Management
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+            Review and respond to client check-ins. Filter by date range and sort as needed.
+          </p>
+        </div>
+        <Button type="button" variant="secondary" onClick={() => setExportOpen(true)}>
+          Export for Claude (CSV)
+        </Button>
       </div>
+
+      <CheckInAnonymousExportModal
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        initialDays={dateRange}
+      />
 
       {loading && (
         <div className="animate-pulse space-y-3">

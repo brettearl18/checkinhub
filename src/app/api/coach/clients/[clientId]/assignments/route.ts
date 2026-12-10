@@ -2,22 +2,11 @@ import { NextResponse } from "next/server";
 import { requireCoach } from "@/lib/api-auth";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { isAdminConfigured } from "@/lib/firebase-admin";
+import { isClosedClientStatus } from "@/lib/client-status";
+import { isStripePortalAccessSuspended } from "@/lib/client-account-closure";
+import { getWeekStarts } from "@/lib/check-in-pause-resume";
 
 const RECURRING_WEEKS = 52;
-
-/** Given a Monday YYYY-MM-DD, return the next N Mondays (including start). */
-function getWeekStarts(startMonday: string, count: number): string[] {
-  const out: string[] = [];
-  const d = new Date(startMonday + "T12:00:00Z");
-  for (let i = 0; i < count; i++) {
-    const y = d.getUTCFullYear();
-    const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-    const day = String(d.getUTCDate()).padStart(2, "0");
-    out.push(`${y}-${m}-${day}`);
-    d.setUTCDate(d.getUTCDate() + 7);
-  }
-  return out;
-}
 
 // POST: create check-in assignment(s) for this client. recurring=true → create for next 52 weeks.
 export async function POST(
@@ -54,8 +43,21 @@ export async function POST(
   if (!clientSnap.exists) {
     return NextResponse.json({ error: "Client not found" }, { status: 404 });
   }
-  if ((clientSnap.data() as { coachId?: string }).coachId !== coachId) {
+  const clientData = clientSnap.data() as Record<string, unknown>;
+  if ((clientData.coachId as string | undefined) !== coachId) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  if (
+    isClosedClientStatus(clientData.status as string | undefined) ||
+    isStripePortalAccessSuspended(clientData)
+  ) {
+    return NextResponse.json(
+      {
+        error:
+          "This client’s account is cancelled or subscription-ended. Set them Active (and Resume check-ins) before assigning new weeks.",
+      },
+      { status: 400 }
+    );
   }
 
   const formSnap = await db.collection("forms").doc(formId).get();

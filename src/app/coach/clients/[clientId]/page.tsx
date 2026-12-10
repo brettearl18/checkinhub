@@ -75,6 +75,11 @@ export default function CoachClientCheckInsPage() {
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [clearPendingOpen, setClearPendingOpen] = useState(false);
+  const [clearFromWeek, setClearFromWeek] = useState("2026-03-09");
+  const [clearToWeek, setClearToWeek] = useState("2026-11-30");
+  const [clearMode, setClearMode] = useState<"range" | "all">("range");
+  const [clearResult, setClearResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [assignOpen, setAssignOpen] = useState(false);
   const [forms, setForms] = useState<FormOption[]>([]);
@@ -102,9 +107,32 @@ export default function CoachClientCheckInsPage() {
   const [profileSummary, setProfileSummary] = useState<{
     paymentStatus: string | null;
     mealPlanLinksCount: number;
+    status: string;
+    checkInResumeNeeded: boolean;
   } | null>(null);
+  const [resumeWeek, setResumeWeek] = useState(() => getMonday(new Date()));
+  const [resumeWeeks, setResumeWeeks] = useState(12);
+  const [resumeFormId, setResumeFormId] = useState("");
+  const [resumeForms, setResumeForms] = useState<FormOption[]>([]);
+  const [resuming, setResuming] = useState(false);
+  const [resumeMessage, setResumeMessage] = useState<string | null>(null);
+  const [resumeError, setResumeError] = useState<string | null>(null);
 
   const weekOptions = useMemo(() => getWeekOptions(2), []);
+  const thisMonday = useMemo(() => getMonday(new Date()), []);
+  const incompleteBacklogCount = useMemo(
+    () =>
+      list.filter(
+        (r) =>
+          ["pending", "overdue", "started", "active"].includes(r.status) &&
+          r.reflectionWeekStart != null &&
+          r.reflectionWeekStart < thisMonday
+      ).length,
+    [list, thisMonday]
+  );
+  const showResumeCard =
+    profileSummary?.status === "active" &&
+    (profileSummary.checkInResumeNeeded || incompleteBacklogCount > 0);
 
   function getNextMonday(): string {
     const d = new Date();
@@ -164,6 +192,8 @@ export default function CoachClientCheckInsPage() {
         setProfileSummary({
           paymentStatus: profile.paymentStatus ?? null,
           mealPlanLinksCount: Array.isArray(profile.mealPlanLinks) ? profile.mealPlanLinks.length : 0,
+          status: profile.status ?? "active",
+          checkInResumeNeeded: profile.checkInResumeNeeded === true,
         });
       } else {
         setProfileSummary(null);
@@ -242,27 +272,107 @@ export default function CoachClientCheckInsPage() {
     }
   };
 
-  const handleDeletePending = async () => {
-    setDeleting(true);
-    setError(null);
+  useEffect(() => {
+    if (!showResumeCard) return;
+    setResumeWeek(getMonday(new Date()));
+    setResumeMessage(null);
+    setResumeError(null);
+    (async () => {
+      try {
+        const res = await fetchWithAuth("/api/coach/forms");
+        if (res.ok) {
+          const list = await res.json();
+          const opts = Array.isArray(list) ? list : [];
+          setResumeForms(opts);
+          if (opts.length) {
+            setResumeFormId((prev) => prev || opts[0].id);
+          }
+        }
+      } catch {
+        setResumeForms([]);
+      }
+    })();
+  }, [showResumeCard, fetchWithAuth]);
+
+  const handleResumeCheckIns = async () => {
+    if (!resumeFormId || !resumeWeek) return;
+    setResuming(true);
+    setResumeError(null);
+    setResumeMessage(null);
     try {
-      const res = await fetchWithAuth("/api/coach/check-ins/delete-pending", {
+      const res = await fetchWithAuth(`/api/coach/clients/${clientId}/check-ins/resume`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ clientId }),
+        body: JSON.stringify({
+          formId: resumeFormId,
+          resumeWeek,
+          weeks: resumeWeeks,
+          voidBeforeResume: true,
+        }),
       });
       if (res.status === 401) {
         setAuthError(true);
         return;
       }
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const text = await res.text();
-        setError(text || "Delete failed.");
+        setResumeError((data as { error?: string }).error || "Resume failed.");
         return;
       }
+      const voided = (data as { voided?: number }).voided ?? 0;
+      const created = (data as { created?: number }).created ?? 0;
+      setResumeMessage(
+        `Resumed from ${formatDateDisplay(resumeWeek)}: cleared ${voided} old week${voided === 1 ? "" : "s"}, created ${created} new check-in${created === 1 ? "" : "s"}.`
+      );
       await load();
     } catch {
-      setError("Delete failed.");
+      setResumeError("Resume failed.");
+    } finally {
+      setResuming(false);
+    }
+  };
+
+  const handleDeletePending = async () => {
+    setDeleting(true);
+    setError(null);
+    setClearResult(null);
+    try {
+      const body: {
+        clientId: string;
+        fromWeek?: string;
+        toWeek?: string;
+      } = { clientId };
+      if (clearMode === "range") {
+        if (!clearFromWeek || !clearToWeek) {
+          setError("Choose a from and to week.");
+          setDeleting(false);
+          return;
+        }
+        body.fromWeek = clearFromWeek;
+        body.toWeek = clearToWeek;
+      }
+      const res = await fetchWithAuth("/api/coach/check-ins/delete-pending", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (res.status === 401) {
+        setAuthError(true);
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError((data as { error?: string }).error || "Clear failed.");
+        return;
+      }
+      const voided =
+        (data as { voided?: number }).voided ?? (data as { deleted?: number }).deleted ?? 0;
+      setClearResult(
+        `Cleared ${voided} incomplete check-in${voided === 1 ? "" : "s"} (kept as missed for history).`
+      );
+      await load();
+    } catch {
+      setError("Clear failed.");
     } finally {
       setDeleting(false);
     }
@@ -379,6 +489,76 @@ export default function CoachClientCheckInsPage() {
               </Link>
             </span>
           </div>
+        </Card>
+      )}
+
+      {showResumeCard && (
+        <Card className="border-[var(--color-primary)]/40 p-4">
+          <h2 className="text-sm font-semibold text-[var(--color-text)]">Resume check-ins</h2>
+          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+            This client is back after a break
+            {incompleteBacklogCount > 0
+              ? ` (${incompleteBacklogCount} incomplete past week${incompleteBacklogCount === 1 ? "" : "s"} still open)`
+              : ""}
+            . Choose a resume Monday, clear the backlog as missed, and start a fresh run (default 12 weeks — not a full year).
+          </p>
+          <div className="mt-3 flex flex-wrap items-end gap-3">
+            <div className="min-w-[180px]">
+              <label className="mb-1 block text-xs font-medium text-[var(--color-text)]">Form</label>
+              <select
+                value={resumeFormId}
+                onChange={(e) => setResumeFormId(e.target.value)}
+                className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1.5 text-sm text-[var(--color-text)]"
+              >
+                <option value="">Select form</option>
+                {resumeForms.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.title ?? f.id}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-[var(--color-text)]">
+                Resume week (Monday)
+              </label>
+              <input
+                type="date"
+                value={resumeWeek}
+                onChange={(e) => setResumeWeek(e.target.value)}
+                className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1.5 text-sm text-[var(--color-text)]"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-[var(--color-text)]">Weeks ahead</label>
+              <select
+                value={resumeWeeks}
+                onChange={(e) => setResumeWeeks(Number(e.target.value))}
+                className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1.5 text-sm text-[var(--color-text)]"
+              >
+                <option value={8}>8 weeks</option>
+                <option value={12}>12 weeks</option>
+                <option value={26}>26 weeks</option>
+                <option value={52}>52 weeks</option>
+              </select>
+            </div>
+            <Button
+              type="button"
+              variant="primary"
+              onClick={handleResumeCheckIns}
+              disabled={resuming || !resumeFormId || !resumeWeek}
+            >
+              {resuming ? "Resuming…" : "Resume check-ins"}
+            </Button>
+          </div>
+          {resumeError && (
+            <p className="mt-2 text-sm text-[var(--color-error)]" role="alert">
+              {resumeError}
+            </p>
+          )}
+          {resumeMessage && (
+            <p className="mt-2 text-sm text-green-700 dark:text-green-400">{resumeMessage}</p>
+          )}
         </Card>
       )}
 
@@ -514,13 +694,115 @@ export default function CoachClientCheckInsPage() {
             </Button>
             <Button
               variant="secondary"
-              onClick={handleDeletePending}
+              onClick={() => {
+                setClearResult(null);
+                setError(null);
+                setClearMode("range");
+                setClearPendingOpen(true);
+              }}
               disabled={deleting}
             >
-              {deleting ? "Deleting…" : "Delete pending"}
+              Clear outstanding…
             </Button>
           </div>
         </Card>
+      )}
+
+      {clearPendingOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="clear-pending-title"
+        >
+          <div className="w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 shadow-xl">
+            <h2 id="clear-pending-title" className="text-lg font-semibold text-[var(--color-text)]">
+              Clear outstanding check-ins
+            </h2>
+            <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+              Marks incomplete weeks as missed (pending / overdue / started). Completed check-ins
+              stay. Prefer <span className="font-medium">Resume check-ins</span> after a full break.
+            </p>
+
+            <div className="mt-4 space-y-2">
+              <label className="flex items-center gap-2 text-sm text-[var(--color-text)]">
+                <input
+                  type="radio"
+                  name="clear-mode"
+                  checked={clearMode === "range"}
+                  onChange={() => setClearMode("range")}
+                />
+                Clear weeks in a range
+              </label>
+              <label className="flex items-center gap-2 text-sm text-[var(--color-text)]">
+                <input
+                  type="radio"
+                  name="clear-mode"
+                  checked={clearMode === "all"}
+                  onChange={() => setClearMode("all")}
+                />
+                Clear all incomplete (every pending week)
+              </label>
+            </div>
+
+            {clearMode === "range" && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-[var(--color-text)]">
+                    From week (Monday)
+                  </label>
+                  <input
+                    type="date"
+                    value={clearFromWeek}
+                    onChange={(e) => setClearFromWeek(e.target.value)}
+                    className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-[var(--color-text)]">
+                    To week (Monday)
+                  </label>
+                  <input
+                    type="date"
+                    value={clearToWeek}
+                    onChange={(e) => setClearToWeek(e.target.value)}
+                    className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)]"
+                  />
+                </div>
+              </div>
+            )}
+
+            {clearMode === "range" && clearFromWeek && clearToWeek && (
+              <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+                Will remove incomplete weeks from {formatDateDisplay(clearFromWeek)} through{" "}
+                {formatDateDisplay(clearToWeek)}. Weeks outside this range are kept.
+              </p>
+            )}
+
+            {error && (
+              <p className="mt-3 text-sm text-[var(--color-error)]" role="alert">
+                {error}
+              </p>
+            )}
+            {clearResult && (
+              <p className="mt-3 text-sm text-green-700 dark:text-green-400">{clearResult}</p>
+            )}
+
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setClearPendingOpen(false)}
+                disabled={deleting}
+              >
+                Close
+              </Button>
+              <Button type="button" variant="primary" onClick={handleDeletePending} disabled={deleting}>
+                {deleting ? "Clearing…" : "Clear check-ins"}
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
 
       {pendingCount === 0 && (

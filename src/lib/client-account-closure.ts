@@ -10,6 +10,7 @@ import {
 import { buildDataDeletionLink, ensureDataDeletionToken } from "@/lib/client-data-deletion-token";
 import { resolveAppBaseUrl } from "@/lib/app-url";
 import { formatDateDisplay } from "@/lib/format-date";
+import { pauseClientCheckIns } from "@/lib/check-in-pause-resume";
 
 export const CLIENT_DATA_RETENTION_MONTHS = 12;
 /** Send deletion warning this many months after cancellation (30 days before 12-month retention ends). */
@@ -124,6 +125,18 @@ export async function closeClientAccount(
   }
 
   await ref.update(patch);
+
+  // Always void incomplete weeks (idempotent). Status may already be cancelled
+  // when the coach profile save runs closeClientAccount after writing status.
+  try {
+    await pauseClientCheckIns(db, clientId, {
+      authUid: typeof data.authUid === "string" ? data.authUid : undefined,
+      email: typeof data.email === "string" ? data.email : undefined,
+    });
+  } catch (err) {
+    console.error("[closeClientAccount] pause check-ins failed:", err);
+  }
+
   return { ok: true, alreadyClosed, emailSent };
 }
 
@@ -195,6 +208,8 @@ export async function reactivateClientAccount(
   if (fullClosureRestore) {
     patch.status = normalizeClientStatusForStorage("active");
     Object.assign(patch, closureFieldsToClear());
+    // Coach should run Resume check-ins after a break.
+    patch.checkInResumeNeeded = true;
   }
 
   let emailSent = false;
@@ -239,6 +254,8 @@ export async function scheduleStripeCancellationClosure(
     stripeCancellationPendingAt: new Date(),
     updatedAt: new Date(),
   });
+  // Incomplete check-ins are voided on closeClientAccount (after grace), not here —
+  // so a resubscribe within the grace window keeps their week queue intact.
 }
 
 /** Client resubscribed — cancel the pending Stripe closure. */

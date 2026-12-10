@@ -895,7 +895,11 @@ export default function CoachClientSettingsPage() {
           <Card className="p-6">
             <h2 className="text-lg font-medium text-[var(--color-text)] mb-1">Check-in allocation</h2>
             <p className="text-sm text-[var(--color-text-muted)] mb-4">
-              Choose a check-in form and the first week this client&apos;s check-ins start (week beginning Monday). You can also assign from the client&apos;s Check-ins tab.
+              Choose a check-in form and the first week this client&apos;s check-ins start (week beginning Monday). After a break, use{" "}
+              <Link href={`/coach/clients/${clientId}`} className="text-[var(--color-primary)] hover:underline">
+                Resume check-ins
+              </Link>{" "}
+              on their Check-ins page instead of assigning a full year of backlog.
             </p>
             <div className="flex flex-wrap items-end gap-3 mb-4">
               <div className="min-w-[200px]">

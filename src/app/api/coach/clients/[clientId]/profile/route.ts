@@ -99,6 +99,9 @@ export async function GET(
     packageMonths?: number | null;
     packageFreeWeeks?: number | null;
     badgeAwardMode?: ClientBadgeAwardMode;
+    checkInResumeNeeded?: boolean;
+    checkInsPausedAt?: unknown;
+    checkInsResumeWeek?: string;
   };
   if (data.coachId !== coachId) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -196,6 +199,10 @@ export async function GET(
       d.setDate(d.getDate() + weeks * 7);
       return d.toISOString().slice(0, 10);
     })(),
+    checkInResumeNeeded: data.checkInResumeNeeded === true,
+    checkInsPausedAt: toIso(data.checkInsPausedAt) ?? null,
+    checkInsResumeWeek:
+      typeof data.checkInsResumeWeek === "string" ? data.checkInsResumeWeek : null,
   });
 }
 

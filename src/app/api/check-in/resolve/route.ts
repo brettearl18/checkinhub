@@ -51,7 +51,22 @@ export async function POST(request: Request) {
   const db = getAdminDb();
   const clientSnapForStart = await db.collection("clients").doc(clientId).get();
   if (clientSnapForStart.exists) {
-    const clientData = clientSnapForStart.data() as { createdAt?: unknown; programStartDate?: string };
+    const clientData = clientSnapForStart.data() as {
+      createdAt?: unknown;
+      programStartDate?: string;
+      status?: string;
+    };
+    const { isClosedClientStatus } = await import("@/lib/client-status");
+    const { isStripePortalAccessSuspended } = await import("@/lib/client-account-closure");
+    if (
+      isClosedClientStatus(clientData.status) ||
+      isStripePortalAccessSuspended(clientData as Record<string, unknown>)
+    ) {
+      return NextResponse.json(
+        { error: "Your account can’t start new check-ins right now." },
+        { status: 403 }
+      );
+    }
     const toDate = (v: unknown): Date | null => {
       if (!v) return null;
       if (v instanceof Date) return v;
