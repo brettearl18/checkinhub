@@ -17,6 +17,7 @@ import { QuestionTrendGauge } from "@/components/ui/QuestionTrendGauge";
 import { getAllQuestionTrends } from "@/lib/question-trends";
 import { MEASUREMENT_SLOT_COUNT, type SlotChartRow } from "@/components/ui/MeasurementSlotTrendChart";
 import type { PairedSlotChartRow } from "@/components/ui/MeasurementPairedSlotTrendChart";
+import { ClientPhaseFilter, type PhaseFilterValue, type PhaseOption } from "@/components/coach/ClientPhaseFilter";
 import { useApiClient } from "@/lib/api-client";
 import { formatDateDisplay } from "@/lib/format-date";
 import type { HabitDefinition } from "@/lib/habits";
@@ -304,6 +305,9 @@ export default function CoachClientProgressPage() {
   const [habitRange, setHabitRange] = useState<HabitStripRange>("30d");
   const [measurementRange, setMeasurementRange] = useState<MeasurementRangeKey>("180d");
   const [cycleGlance, setCycleGlance] = useState<CoachCycleGlanceData | null>(null);
+  const [phases, setPhases] = useState<PhaseOption[]>([]);
+  const [phaseFilter, setPhaseFilter] = useState<PhaseFilterValue>("current");
+  const [activePhaseLabel, setActivePhaseLabel] = useState<string | null>(null);
 
   const applyProgressPayload = useCallback((data: Record<string, unknown>) => {
     const c = (data.client ?? {}) as { firstName?: string; lastName?: string };
@@ -321,16 +325,23 @@ export default function CoachClientProgressPage() {
     setTrafficLightOrangeMax(
       typeof data.trafficLightOrangeMax === "number" ? data.trafficLightOrangeMax : 70
     );
+    const phaseList = Array.isArray(data.phases) ? (data.phases as PhaseOption[]) : [];
+    setPhases(phaseList);
+    const active = data.activePhase as { label?: string } | null | undefined;
+    if (active?.label) setActivePhaseLabel(active.label);
+    else if (data.phaseId === "all") setActivePhaseLabel("All phases");
+    else setActivePhaseLabel(null);
   }, []);
 
   const reloadProgressImages = useCallback(async () => {
     if (!clientId) return;
-    const progressRes = await fetchWithAuth(`/api/coach/clients/${clientId}/progress`);
+    const qs = phaseFilter && phaseFilter !== "all" ? `?phaseId=${encodeURIComponent(phaseFilter)}` : "";
+    const progressRes = await fetchWithAuth(`/api/coach/clients/${clientId}/progress${qs}`);
     if (progressRes.ok) {
       const data = await progressRes.json();
       setProgressImages(Array.isArray(data.progressImages) ? data.progressImages : []);
     }
-  }, [clientId, fetchWithAuth]);
+  }, [clientId, fetchWithAuth, phaseFilter]);
 
   useEffect(() => {
     if (!clientId) return;
@@ -338,8 +349,9 @@ export default function CoachClientProgressPage() {
       setLoading(true);
       setAuthError(false);
       try {
+        const phaseQs = `?phaseId=${encodeURIComponent(phaseFilter)}`;
         const [progressRes, habitsRes, cycleRes] = await Promise.all([
-          fetchWithAuth(`/api/coach/clients/${clientId}/progress`),
+          fetchWithAuth(`/api/coach/clients/${clientId}/progress${phaseQs}`),
           fetchWithAuth(`/api/coach/clients/${clientId}/habits`),
           fetchWithAuth(`/api/coach/clients/${clientId}/cycle`),
         ]);
@@ -367,7 +379,7 @@ export default function CoachClientProgressPage() {
         setLoading(false);
       }
     })();
-  }, [clientId, fetchWithAuth, applyProgressPayload]);
+  }, [clientId, fetchWithAuth, applyProgressPayload, phaseFilter]);
 
   const latest = measurements[0];
   const baseline = measurements.find((m) => m.isBaseline) ?? measurements[measurements.length - 1];
@@ -503,6 +515,7 @@ export default function CoachClientProgressPage() {
           </h1>
           <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
             Scores, body measurements, habits, cycle, and photos at a glance
+            {activePhaseLabel ? ` · showing ${activePhaseLabel}` : ""}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -517,6 +530,15 @@ export default function CoachClientProgressPage() {
           </Button>
         </div>
       </div>
+
+      {phases.length >= 2 && (
+        <ClientPhaseFilter
+          phases={phases}
+          value={phaseFilter}
+          onChange={setPhaseFilter}
+          showAll
+        />
+      )}
 
       {loading && <p className="text-[var(--color-text-muted)]">Loading…</p>}
 

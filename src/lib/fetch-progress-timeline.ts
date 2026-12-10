@@ -105,12 +105,21 @@ async function buildHabitsHistory(db: ReturnType<typeof getAdminDb>, clientId: s
 
 export async function fetchProgressTimelineForClient(
   clientId: string,
-  options?: { extraClientIds?: string[] }
+  options?: { extraClientIds?: string[]; phaseId?: string | null }
 ) {
   const db = getAdminDb();
   const idsToQuery = [clientId, ...(options?.extraClientIds ?? [])].filter(
     (id, i, arr) => arr.indexOf(id) === i
   );
+
+  const { listClientPhases, resolvePhaseFilter, isWeekInPhase } = await import(
+    "@/lib/client-phases"
+  );
+  const phases = await listClientPhases(db, clientId);
+  const defaultPhaseId =
+    phases.length >= 2 ? (options?.phaseId?.trim() || "all") : "all";
+  const { phase: activePhase } = resolvePhaseFilter(phases, defaultPhaseId);
+  const resolvedPhaseId = activePhase?.id ?? "all";
 
   const [measSnap, imagesSnap, scoringSnap, weekScoreFallback, habits, ...checkInSnaps] =
     await Promise.all([
@@ -197,7 +206,7 @@ export async function fetchProgressTimelineForClient(
     }
   }
 
-  const weeks = buildProgressTimeline(
+  let weeks = buildProgressTimeline(
     checkIns,
     measurements,
     photos,
@@ -205,5 +214,42 @@ export async function fetchProgressTimelineForClient(
     weekScoreFallback
   );
 
-  return { weeks, trafficLightRedMax, trafficLightOrangeMax };
+  if (activePhase) {
+    weeks = weeks.filter((w) => isWeekInPhase(w.weekStart, activePhase));
+  }
+
+  // Break markers for "all phases" view — gaps between closed and next phase.
+  const breakGaps: Array<{ afterWeekStart: string; label: string; from: string; to: string }> = [];
+  if (!activePhase && phases.length >= 2) {
+    for (let i = 0; i < phases.length - 1; i++) {
+      const a = phases[i];
+      const b = phases[i + 1];
+      if (a.endedOn && b.startedOn && a.endedOn < b.startedOn) {
+        breakGaps.push({
+          afterWeekStart: a.endedOn,
+          label: `Break · before ${b.label}`,
+          from: a.endedOn,
+          to: b.startedOn,
+        });
+      }
+    }
+  }
+
+  return {
+    weeks,
+    trafficLightRedMax,
+    trafficLightOrangeMax,
+    phases,
+    phaseId: resolvedPhaseId,
+    activePhase: activePhase
+      ? {
+          id: activePhase.id,
+          label: activePhase.label,
+          phaseNumber: activePhase.phaseNumber,
+          startedOn: activePhase.startedOn,
+          endedOn: activePhase.endedOn,
+        }
+      : null,
+    breakGaps,
+  };
 }

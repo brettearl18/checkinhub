@@ -1,6 +1,7 @@
 import type { DocumentReference, Firestore } from "firebase-admin/firestore";
 import { FieldValue } from "firebase-admin/firestore";
 import { thisMondayPerth } from "@/lib/perth-date";
+import { openPhaseOnResume, type ClientPhase } from "@/lib/client-phases";
 
 export const INCOMPLETE_ASSIGNMENT_STATUSES = [
   "pending",
@@ -157,6 +158,57 @@ export async function voidIncompleteAssignments(
   return { voided };
 }
 
+/**
+ * Hard-delete skipped (Missed) assignments in an optional week range.
+ * Use for ghost future weeks that were never real completions.
+ */
+export async function purgeSkippedAssignments(
+  db: Firestore,
+  options: {
+    clientId: string;
+    clientData?: { authUid?: string; email?: string };
+    fromWeek?: string | null;
+    toWeek?: string | null;
+    formId?: string | null;
+    /** If true, only weeks on/after this Monday (e.g. this week) */
+    fromWeekInclusive?: string | null;
+  }
+): Promise<{ deleted: number }> {
+  const idsToQuery = await resolveAssignmentClientIds(db, options.clientId, options.clientData);
+  const toDelete: DocumentReference[] = [];
+  const seen = new Set<string>();
+
+  for (const id of idsToQuery) {
+    const snap = await db.collection("check_in_assignments").where("clientId", "==", id).get();
+    for (const d of snap.docs) {
+      if (seen.has(d.id)) continue;
+      seen.add(d.id);
+      const data = d.data() as Record<string, unknown>;
+      if (String(data.status ?? "") !== "skipped") continue;
+      if (options.formId && data.formId !== options.formId) continue;
+
+      const week = weekKeyFromAssignment(data);
+      if (!week) continue;
+      if (options.fromWeekInclusive && week < options.fromWeekInclusive) continue;
+      if (options.fromWeek && week < options.fromWeek) continue;
+      if (options.toWeek && week > options.toWeek) continue;
+
+      toDelete.push(d.ref);
+    }
+  }
+
+  let deleted = 0;
+  for (let i = 0; i < toDelete.length; i += 450) {
+    const chunk = toDelete.slice(i, i + 450);
+    const batch = db.batch();
+    chunk.forEach((ref) => batch.delete(ref));
+    await batch.commit();
+    deleted += chunk.length;
+  }
+
+  return { deleted };
+}
+
 /** Pause check-ins when account cancels or Stripe ends — void all incomplete weeks. */
 export async function pauseClientCheckIns(
   db: Firestore,
@@ -198,6 +250,7 @@ export interface ResumeClientCheckInsResult {
   skippedExisting: number;
   resumeWeek: string;
   weeks: number;
+  phase: ClientPhase | null;
 }
 
 export async function resumeClientCheckIns(
@@ -265,6 +318,15 @@ export async function resumeClientCheckIns(
     }
   }
 
+  // Archive prior engagement as Phase N and open the next phase from resumeWeek.
+  let phase: ClientPhase | null = null;
+  try {
+    const phaseResult = await openPhaseOnResume(db, { clientId, coachId, resumeWeek });
+    phase = phaseResult.newPhase;
+  } catch (err) {
+    console.error("[resumeClientCheckIns] openPhaseOnResume failed:", err);
+  }
+
   const toCreate = weekStarts.filter((w) => !existingWeeks.has(w));
   const now = new Date();
   let created = 0;
@@ -285,6 +347,8 @@ export async function resumeClientCheckIns(
         reflectionWeekStart: week,
         status: "pending",
         responseId: null,
+        phaseId: phase?.id ?? null,
+        phaseNumber: phase?.phaseNumber ?? null,
         createdAt: now,
         updatedAt: now,
       });
@@ -310,6 +374,7 @@ export async function resumeClientCheckIns(
     skippedExisting: weeks - created,
     resumeWeek,
     weeks,
+    phase,
   };
 }
 

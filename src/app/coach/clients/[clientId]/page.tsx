@@ -78,7 +78,9 @@ export default function CoachClientCheckInsPage() {
   const [clearPendingOpen, setClearPendingOpen] = useState(false);
   const [clearFromWeek, setClearFromWeek] = useState("2026-03-09");
   const [clearToWeek, setClearToWeek] = useState("2026-11-30");
-  const [clearMode, setClearMode] = useState<"range" | "all">("range");
+  const [clearMode, setClearMode] = useState<"range" | "all" | "missed_future" | "missed_range">(
+    "missed_future"
+  );
   const [clearResult, setClearResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [assignOpen, setAssignOpen] = useState(false);
@@ -109,6 +111,7 @@ export default function CoachClientCheckInsPage() {
     mealPlanLinksCount: number;
     status: string;
     checkInResumeNeeded: boolean;
+    phaseCount: number;
   } | null>(null);
   const [resumeWeek, setResumeWeek] = useState(() => getMonday(new Date()));
   const [resumeWeeks, setResumeWeeks] = useState(12);
@@ -130,9 +133,16 @@ export default function CoachClientCheckInsPage() {
       ).length,
     [list, thisMonday]
   );
+  const completedCount = useMemo(
+    () => list.filter((r) => r.status === "completed").length,
+    [list]
+  );
+  // Show after a break even when backlog was already cleared (e.g. Chrissie).
   const showResumeCard =
     profileSummary?.status === "active" &&
-    (profileSummary.checkInResumeNeeded || incompleteBacklogCount > 0);
+    (profileSummary.checkInResumeNeeded ||
+      incompleteBacklogCount > 0 ||
+      ((profileSummary.phaseCount ?? 0) === 0 && completedCount > 0));
 
   function getNextMonday(): string {
     const d = new Date();
@@ -147,11 +157,12 @@ export default function CoachClientCheckInsPage() {
     setAuthError(false);
     setError(null);
     try {
-      const [clientsRes, checkInsRes, programRes, profileRes] = await Promise.all([
+      const [clientsRes, checkInsRes, programRes, profileRes, phasesRes] = await Promise.all([
         fetchWithAuth("/api/coach/clients"),
         fetchWithAuth(`/api/coach/clients/${clientId}/check-ins`),
         fetchWithAuth(`/api/coach/clients/${clientId}/program`),
         fetchWithAuth(`/api/coach/clients/${clientId}/profile`),
+        fetchWithAuth(`/api/coach/clients/${clientId}/phases`),
       ]);
       if (clientsRes.status === 401 || checkInsRes.status === 401) {
         setAuthError(true);
@@ -187,6 +198,11 @@ export default function CoachClientCheckInsPage() {
       } else {
         setProgramAssignment(null);
       }
+      let phaseCount = 0;
+      if (phasesRes.ok) {
+        const phasesData = await phasesRes.json();
+        phaseCount = Array.isArray(phasesData.phases) ? phasesData.phases.length : 0;
+      }
       if (profileRes.ok) {
         const profile = await profileRes.json();
         setProfileSummary({
@@ -194,6 +210,7 @@ export default function CoachClientCheckInsPage() {
           mealPlanLinksCount: Array.isArray(profile.mealPlanLinks) ? profile.mealPlanLinks.length : 0,
           status: profile.status ?? "active",
           checkInResumeNeeded: profile.checkInResumeNeeded === true,
+          phaseCount,
         });
       } else {
         setProfileSummary(null);
@@ -321,8 +338,12 @@ export default function CoachClientCheckInsPage() {
       }
       const voided = (data as { voided?: number }).voided ?? 0;
       const created = (data as { created?: number }).created ?? 0;
+      const phase = (data as { phase?: { label?: string; phaseNumber?: number } | null }).phase;
+      const phaseBit = phase?.label
+        ? ` Archived prior weeks as Phase ${(phase.phaseNumber ?? 1) - 1 || 1} and opened ${phase.label}.`
+        : "";
       setResumeMessage(
-        `Resumed from ${formatDateDisplay(resumeWeek)}: cleared ${voided} old week${voided === 1 ? "" : "s"}, created ${created} new check-in${created === 1 ? "" : "s"}.`
+        `Resumed from ${formatDateDisplay(resumeWeek)}: cleared ${voided} old week${voided === 1 ? "" : "s"}, created ${created} new check-in${created === 1 ? "" : "s"}.${phaseBit}`
       );
       await load();
     } catch {
@@ -341,16 +362,33 @@ export default function CoachClientCheckInsPage() {
         clientId: string;
         fromWeek?: string;
         toWeek?: string;
+        target?: "incomplete" | "missed" | "missed_future";
       } = { clientId };
-      if (clearMode === "range") {
+
+      if (clearMode === "missed_future") {
+        body.target = "missed_future";
+      } else if (clearMode === "missed_range") {
         if (!clearFromWeek || !clearToWeek) {
           setError("Choose a from and to week.");
           setDeleting(false);
           return;
         }
+        body.target = "missed";
         body.fromWeek = clearFromWeek;
         body.toWeek = clearToWeek;
+      } else if (clearMode === "range") {
+        if (!clearFromWeek || !clearToWeek) {
+          setError("Choose a from and to week.");
+          setDeleting(false);
+          return;
+        }
+        body.target = "incomplete";
+        body.fromWeek = clearFromWeek;
+        body.toWeek = clearToWeek;
+      } else {
+        body.target = "incomplete";
       }
+
       const res = await fetchWithAuth("/api/coach/check-ins/delete-pending", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -365,11 +403,16 @@ export default function CoachClientCheckInsPage() {
         setError((data as { error?: string }).error || "Clear failed.");
         return;
       }
-      const voided =
-        (data as { voided?: number }).voided ?? (data as { deleted?: number }).deleted ?? 0;
-      setClearResult(
-        `Cleared ${voided} incomplete check-in${voided === 1 ? "" : "s"} (kept as missed for history).`
-      );
+      const deleted = (data as { deleted?: number }).deleted ?? 0;
+      const voided = (data as { voided?: number }).voided ?? 0;
+      const target = (data as { target?: string }).target;
+      if (target === "missed" || target === "missed_future") {
+        setClearResult(`Removed ${deleted} missed check-in${deleted === 1 ? "" : "s"} from the list.`);
+      } else {
+        setClearResult(
+          `Cleared ${voided || deleted} incomplete check-in${(voided || deleted) === 1 ? "" : "s"} (kept as missed for history).`
+        );
+      }
       await load();
     } catch {
       setError("Clear failed.");
@@ -407,6 +450,13 @@ export default function CoachClientCheckInsPage() {
   };
 
   const pendingCount = list.filter((r) => ["pending", "overdue", "started"].includes(r.status)).length;
+  const missedCount = list.filter((r) => r.status === "skipped").length;
+  const openClearModal = () => {
+    setClearResult(null);
+    setError(null);
+    setClearMode(missedCount > 0 ? "missed_future" : "range");
+    setClearPendingOpen(true);
+  };
 
   if (authError) {
     return <AuthErrorRetry onRetry={load} />;
@@ -496,11 +546,11 @@ export default function CoachClientCheckInsPage() {
         <Card className="border-[var(--color-primary)]/40 p-4">
           <h2 className="text-sm font-semibold text-[var(--color-text)]">Resume check-ins</h2>
           <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-            This client is back after a break
+            Start a new engagement phase after a break
             {incompleteBacklogCount > 0
               ? ` (${incompleteBacklogCount} incomplete past week${incompleteBacklogCount === 1 ? "" : "s"} still open)`
               : ""}
-            . Choose a resume Monday, clear the backlog as missed, and start a fresh run (default 12 weeks — not a full year).
+            . Archives past completed weeks as Phase 1, opens Phase 2 from your resume Monday, and assigns a short run (default 12 weeks).
           </p>
           <div className="mt-3 flex flex-wrap items-end gap-3">
             <div className="min-w-[180px]">
@@ -692,17 +742,8 @@ export default function CoachClientCheckInsPage() {
             >
               {diagnosticLoading ? "Checking…" : "Troubleshoot check-ins"}
             </Button>
-            <Button
-              variant="secondary"
-              onClick={() => {
-                setClearResult(null);
-                setError(null);
-                setClearMode("range");
-                setClearPendingOpen(true);
-              }}
-              disabled={deleting}
-            >
-              Clear outstanding…
+            <Button variant="secondary" onClick={openClearModal} disabled={deleting}>
+              Clear check-ins…
             </Button>
           </div>
         </Card>
@@ -717,35 +758,71 @@ export default function CoachClientCheckInsPage() {
         >
           <div className="w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 shadow-xl">
             <h2 id="clear-pending-title" className="text-lg font-semibold text-[var(--color-text)]">
-              Clear outstanding check-ins
+              Clear check-ins
             </h2>
             <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
-              Marks incomplete weeks as missed (pending / overdue / started). Completed check-ins
-              stay. Prefer <span className="font-medium">Resume check-ins</span> after a full break.
+              Completed check-ins are never removed. Prefer{" "}
+              <span className="font-medium">Resume check-ins</span> after a full break.
             </p>
 
             <div className="mt-4 space-y-2">
-              <label className="flex items-center gap-2 text-sm text-[var(--color-text)]">
+              <label className="flex items-start gap-2 text-sm text-[var(--color-text)]">
                 <input
                   type="radio"
                   name="clear-mode"
+                  className="mt-1"
+                  checked={clearMode === "missed_future"}
+                  onChange={() => setClearMode("missed_future")}
+                />
+                <span>
+                  <span className="font-medium">Remove future Missed weeks</span>
+                  <span className="mt-0.5 block text-xs text-[var(--color-text-muted)]">
+                    Deletes Missed rows from this Monday onward (ghost future weeks).
+                  </span>
+                </span>
+              </label>
+              <label className="flex items-start gap-2 text-sm text-[var(--color-text)]">
+                <input
+                  type="radio"
+                  name="clear-mode"
+                  className="mt-1"
+                  checked={clearMode === "missed_range"}
+                  onChange={() => setClearMode("missed_range")}
+                />
+                <span>
+                  <span className="font-medium">Remove Missed in a date range</span>
+                </span>
+              </label>
+              <label className="flex items-start gap-2 text-sm text-[var(--color-text)]">
+                <input
+                  type="radio"
+                  name="clear-mode"
+                  className="mt-1"
                   checked={clearMode === "range"}
                   onChange={() => setClearMode("range")}
                 />
-                Clear weeks in a range
+                <span>
+                  <span className="font-medium">Mark pending as Missed (range)</span>
+                  <span className="mt-0.5 block text-xs text-[var(--color-text-muted)]">
+                    Keeps history as Missed — does not delete.
+                  </span>
+                </span>
               </label>
-              <label className="flex items-center gap-2 text-sm text-[var(--color-text)]">
+              <label className="flex items-start gap-2 text-sm text-[var(--color-text)]">
                 <input
                   type="radio"
                   name="clear-mode"
+                  className="mt-1"
                   checked={clearMode === "all"}
                   onChange={() => setClearMode("all")}
                 />
-                Clear all incomplete (every pending week)
+                <span>
+                  <span className="font-medium">Mark all pending as Missed</span>
+                </span>
               </label>
             </div>
 
-            {clearMode === "range" && (
+            {(clearMode === "range" || clearMode === "missed_range") && (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-sm font-medium text-[var(--color-text)]">
@@ -772,12 +849,18 @@ export default function CoachClientCheckInsPage() {
               </div>
             )}
 
-            {clearMode === "range" && clearFromWeek && clearToWeek && (
+            {clearMode === "missed_future" && (
               <p className="mt-2 text-xs text-[var(--color-text-muted)]">
-                Will remove incomplete weeks from {formatDateDisplay(clearFromWeek)} through{" "}
-                {formatDateDisplay(clearToWeek)}. Weeks outside this range are kept.
+                Permanently removes Missed check-ins from this week forward. Past Missed history stays.
               </p>
             )}
+            {(clearMode === "range" || clearMode === "missed_range") &&
+              clearFromWeek &&
+              clearToWeek && (
+                <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+                  Range: {formatDateDisplay(clearFromWeek)} – {formatDateDisplay(clearToWeek)}.
+                </p>
+              )}
 
             {error && (
               <p className="mt-3 text-sm text-[var(--color-error)]" role="alert">
@@ -805,40 +888,59 @@ export default function CoachClientCheckInsPage() {
         </div>
       )}
 
-      {pendingCount === 0 && (
+      {(pendingCount === 0 || missedCount > 0) && (
         <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
           <span className="text-sm text-[var(--color-text-secondary)]">
-            Completed check-ins not showing?
+            {missedCount > 0
+              ? `${missedCount} missed check-in${missedCount !== 1 ? "s" : ""} on the list (including future weeks).`
+              : "Completed check-ins not showing?"}
           </span>
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={diagnosticLoading}
-            onClick={async () => {
-              setDiagnosticLoading(true);
-              setDiagnosticResult(null);
-              try {
-                const res = await fetchWithAuth(`/api/coach/clients/${clientId}/check-ins/diagnostic`);
-                const data = await res.json().catch(() => ({}));
-                if (res.ok) {
+          <div className="flex flex-wrap items-center gap-2">
+            {missedCount > 0 && (
+              <Button type="button" variant="primary" onClick={openClearModal} disabled={deleting}>
+                Clear missed…
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={diagnosticLoading}
+              onClick={async () => {
+                setDiagnosticLoading(true);
+                setDiagnosticResult(null);
+                try {
+                  const res = await fetchWithAuth(`/api/coach/clients/${clientId}/check-ins/diagnostic`);
+                  const data = await res.json().catch(() => ({}));
+                  if (res.ok) {
+                    setDiagnosticResult({
+                      idsQueried: data.idsQueried ?? [],
+                      assignmentCountByClientId: data.assignmentCountByClientId ?? {},
+                      totalAssignments: data.totalAssignments ?? 0,
+                      suggestion: data.suggestion ?? null,
+                    });
+                  } else {
+                    setDiagnosticResult({
+                      idsQueried: [],
+                      assignmentCountByClientId: {},
+                      totalAssignments: 0,
+                      suggestion: data.error ?? "Diagnostic failed.",
+                    });
+                  }
+                } catch {
                   setDiagnosticResult({
-                    idsQueried: data.idsQueried ?? [],
-                    assignmentCountByClientId: data.assignmentCountByClientId ?? {},
-                    totalAssignments: data.totalAssignments ?? 0,
-                    suggestion: data.suggestion ?? null,
+                    idsQueried: [],
+                    assignmentCountByClientId: {},
+                    totalAssignments: 0,
+                    suggestion: "Request failed.",
                   });
-                } else {
-                  setDiagnosticResult({ idsQueried: [], assignmentCountByClientId: {}, totalAssignments: 0, suggestion: data.error ?? "Diagnostic failed." });
+                } finally {
+                  setDiagnosticLoading(false);
                 }
-              } catch {
-                setDiagnosticResult({ idsQueried: [], assignmentCountByClientId: {}, totalAssignments: 0, suggestion: "Request failed." });
-              } finally {
-                setDiagnosticLoading(false);
-              }
-            }}
-          >
-            {diagnosticLoading ? "Checking…" : "Troubleshoot check-ins"}
-          </Button>
+              }}
+            >
+              {diagnosticLoading ? "Checking…" : "Troubleshoot check-ins"}
+            </Button>
+          </div>
         </Card>
       )}
 

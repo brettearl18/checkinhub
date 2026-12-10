@@ -33,7 +33,8 @@ export async function GET(
   }
 
   try {
-    const payload = await fetchProgressTimelineForClient(clientId);
+    const phaseId = new URL(request.url).searchParams.get("phaseId");
+    const payload = await fetchProgressTimelineForClient(clientId, { phaseId });
     return NextResponse.json(payload);
   } catch (err) {
     console.error("[coach/clients/progress-timeline]", err);

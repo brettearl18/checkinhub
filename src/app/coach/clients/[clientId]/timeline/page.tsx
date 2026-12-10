@@ -6,9 +6,17 @@ import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { AuthErrorRetry } from "@/components/client/AuthErrorRetry";
 import { ProgressTimeline } from "@/components/client/ProgressTimeline";
+import {
+  ClientPhaseFilter,
+  type PhaseFilterValue,
+  type PhaseOption,
+} from "@/components/coach/ClientPhaseFilter";
 import { useApiClient } from "@/lib/api-client";
 import type { TimelineWeek } from "@/lib/progress-timeline";
 import { coachTimelineLinks } from "@/lib/timeline-links";
+import { formatDateDisplay } from "@/lib/format-date";
+
+type BreakGap = { afterWeekStart: string; label: string; from: string; to: string };
 
 export default function CoachClientTimelinePage() {
   const params = useParams();
@@ -21,6 +29,9 @@ export default function CoachClientTimelinePage() {
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [phases, setPhases] = useState<PhaseOption[]>([]);
+  const [phaseFilter, setPhaseFilter] = useState<PhaseFilterValue>("all");
+  const [breakGaps, setBreakGaps] = useState<BreakGap[]>([]);
 
   const links = useMemo(() => coachTimelineLinks(clientId ?? ""), [clientId]);
 
@@ -31,8 +42,9 @@ export default function CoachClientTimelinePage() {
       setAuthError(false);
       setError(null);
       try {
+        const phaseQs = `?phaseId=${encodeURIComponent(phaseFilter)}`;
         const [timelineRes, profileRes] = await Promise.all([
-          fetchWithAuth(`/api/coach/clients/${clientId}/progress-timeline`),
+          fetchWithAuth(`/api/coach/clients/${clientId}/progress-timeline${phaseQs}`),
           fetchWithAuth(`/api/coach/clients/${clientId}/profile`),
         ]);
         if (timelineRes.status === 401 || profileRes.status === 401) {
@@ -49,6 +61,14 @@ export default function CoachClientTimelinePage() {
         setTrafficLightOrangeMax(
           typeof data.trafficLightOrangeMax === "number" ? data.trafficLightOrangeMax : 70
         );
+        setPhases(Array.isArray(data.phases) ? data.phases : []);
+        setBreakGaps(Array.isArray(data.breakGaps) ? data.breakGaps : []);
+        if (typeof data.phaseId === "string" && data.phaseId && data.phaseId !== "current") {
+          // Keep "all" / concrete ids stable; don't force-switch away from user choice.
+          if (phaseFilter !== "all" && phaseFilter !== "current") {
+            /* leave */
+          }
+        }
         if (profileRes.ok) {
           const profile = await profileRes.json();
           const name = [profile.firstName, profile.lastName].filter(Boolean).join(" ");
@@ -60,7 +80,13 @@ export default function CoachClientTimelinePage() {
         setLoading(false);
       }
     })();
-  }, [clientId, fetchWithAuth]);
+  }, [clientId, fetchWithAuth, phaseFilter]);
+
+  const weeksWithBreaks = useMemo(() => {
+    if (!breakGaps.length || phaseFilter !== "all") return weeks;
+    // Annotate: ProgressTimeline doesn't support gaps natively — show a banner list instead.
+    return weeks;
+  }, [weeks, breakGaps, phaseFilter]);
 
   if (!clientId) {
     return <p className="text-[var(--color-text-muted)]">Invalid client.</p>;
@@ -99,20 +125,43 @@ export default function CoachClientTimelinePage() {
         </div>
       </div>
 
+      {phases.length >= 2 && (
+        <ClientPhaseFilter
+          phases={phases}
+          value={phaseFilter}
+          onChange={setPhaseFilter}
+          showAll
+        />
+      )}
+
+      {phaseFilter === "all" && breakGaps.length > 0 && (
+        <div className="space-y-2">
+          {breakGaps.map((g) => (
+            <div
+              key={`${g.from}-${g.to}`}
+              className="rounded-lg border border-dashed border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 text-sm text-[var(--color-text-secondary)]"
+            >
+              <span className="font-medium text-[var(--color-text)]">{g.label}</span>
+              <span className="mt-0.5 block text-xs text-[var(--color-text-muted)]">
+                {formatDateDisplay(g.from)} → {formatDateDisplay(g.to)} (no check-ins in this gap)
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
       {loading && <p className="text-[var(--color-text-muted)]">Loading…</p>}
-      {error && (
+      {error && !loading && (
         <p className="text-sm text-[var(--color-error)]" role="alert">
           {error}
         </p>
       )}
-
       {!loading && !error && (
         <ProgressTimeline
-          weeks={weeks}
+          weeks={weeksWithBreaks}
           trafficLightRedMax={trafficLightRedMax}
           trafficLightOrangeMax={trafficLightOrangeMax}
           links={links}
-          audience="coach"
         />
       )}
     </div>

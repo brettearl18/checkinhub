@@ -3,20 +3,33 @@ import { requireCoach } from "@/lib/api-auth";
 import { getAdminDb, isAdminConfigured } from "@/lib/firebase-admin";
 import {
   SKIP_REASON_CLEARED_BY_COACH,
+  purgeSkippedAssignments,
   voidIncompleteAssignments,
 } from "@/lib/check-in-pause-resume";
+import { thisMondayPerth } from "@/lib/perth-date";
 
 /**
- * POST: Clear incomplete check-in assignments for a client (marks skipped — keeps history).
- * Body: { clientId, formId?, fromWeek?, toWeek? }
- * fromWeek/toWeek are Monday YYYY-MM-DD (reflectionWeekStart). Omit both to clear all incomplete.
+ * POST: Clear check-in assignments for a client.
+ * Body: {
+ *   clientId, formId?, fromWeek?, toWeek?,
+ *   target?: "incomplete" | "missed" | "missed_future"
+ * }
+ * - incomplete (default): mark pending/overdue/started as skipped
+ * - missed: hard-delete skipped (Missed) rows in range
+ * - missed_future: hard-delete skipped rows from this Monday onward
  */
 export async function POST(request: Request) {
   const authResult = await requireCoach(request);
   if ("error" in authResult) return authResult.error;
   const coachId = authResult.identity.coachId!;
 
-  let body: { clientId?: string; formId?: string; fromWeek?: string; toWeek?: string };
+  let body: {
+    clientId?: string;
+    formId?: string;
+    fromWeek?: string;
+    toWeek?: string;
+    target?: string;
+  };
   try {
     body = await request.json();
   } catch {
@@ -36,6 +49,8 @@ export async function POST(request: Request) {
     typeof body.toWeek === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.toWeek.trim())
       ? body.toWeek.trim()
       : null;
+  const target =
+    body.target === "missed" || body.target === "missed_future" ? body.target : "incomplete";
 
   if (fromWeek && toWeek && fromWeek > toWeek) {
     return NextResponse.json({ error: "fromWeek must be on or before toWeek" }, { status: 400 });
@@ -55,20 +70,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  const owner = {
+    authUid: clientData.authUid,
+    email: clientData.email,
+  };
+
   try {
+    if (target === "missed" || target === "missed_future") {
+      const { deleted } = await purgeSkippedAssignments(db, {
+        clientId,
+        clientData: owner,
+        formId,
+        fromWeek: target === "missed" ? fromWeek : null,
+        toWeek: target === "missed" ? toWeek : null,
+        fromWeekInclusive: target === "missed_future" ? thisMondayPerth() : null,
+      });
+      return NextResponse.json({ deleted, voided: 0, target, fromWeek, toWeek });
+    }
+
     const { voided } = await voidIncompleteAssignments(db, {
       clientId,
-      clientData: {
-        authUid: clientData.authUid,
-        email: clientData.email,
-      },
+      clientData: owner,
       reason: SKIP_REASON_CLEARED_BY_COACH,
       fromWeek,
       toWeek,
       formId,
     });
-    // `deleted` kept for older UI; assignments are skipped, not hard-deleted.
-    return NextResponse.json({ deleted: voided, voided, fromWeek, toWeek });
+    return NextResponse.json({ deleted: voided, voided, target, fromWeek, toWeek });
   } catch (err) {
     console.error("[coach/check-ins/delete-pending]", err);
     return NextResponse.json({ error: "Failed to clear check-ins" }, { status: 500 });

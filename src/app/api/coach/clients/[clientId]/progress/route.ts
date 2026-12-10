@@ -5,6 +5,12 @@ import { isAdminConfigured } from "@/lib/firebase-admin";
 import { resolveThresholds } from "@/lib/scoring-utils";
 import { getPerQuestionScores } from "@/lib/check-in-score";
 import { formatDateDisplay, toLocalDateString } from "@/lib/format-date";
+import {
+  isDateInPhase,
+  isWeekInPhase,
+  listClientPhases,
+  resolvePhaseFilter,
+} from "@/lib/client-phases";
 
 function getMondayOf(date: Date): string {
   const d = new Date(date);
@@ -23,14 +29,16 @@ function toDate(v: unknown): string | null {
 }
 
 // GET: client progress summary for coach (profile, measurements, goals, progress images).
+// Optional ?phaseId=all|current|<phaseDocId> — defaults to current when multiple phases exist.
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ clientId: string }> }
 ) {
-  const authResult = await requireCoach(_request);
+  const authResult = await requireCoach(request);
   if ("error" in authResult) return authResult.error;
   const coachId = authResult.identity.coachId!;
   const { clientId } = await params;
+  const phaseParam = new URL(request.url).searchParams.get("phaseId");
 
   if (!isAdminConfigured()) {
     return NextResponse.json({
@@ -42,6 +50,8 @@ export async function GET(
       trafficLightRedMax: 40,
       trafficLightOrangeMax: 70,
       questionProgress: { questions: [], weeks: [], grid: {} },
+      phases: [],
+      phaseId: "all",
     });
   }
 
@@ -54,6 +64,13 @@ export async function GET(
   if (clientData.coachId !== coachId) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+
+  const phases = await listClientPhases(db, clientId);
+  const defaultPhaseId =
+    phases.length >= 2 ? (phaseParam?.trim() || "current") : "all";
+  const { mode: phaseMode, phase: activePhase } = resolvePhaseFilter(phases, defaultPhaseId);
+  const resolvedPhaseId =
+    phaseMode === "phase" && activePhase ? activePhase.id : "all";
 
   const data = clientSnap.data()!;
   const client = {
@@ -92,7 +109,7 @@ export async function GET(
     clientScoring: scoringData ?? undefined,
   });
 
-  const measurements = measSnap.docs.map((d) => {
+  let measurements = measSnap.docs.map((d) => {
     const m = d.data();
     const date = m.date?.toDate?.() ?? m.date;
     return {
@@ -103,6 +120,9 @@ export async function GET(
       isBaseline: m.isBaseline ?? false,
     };
   });
+  if (activePhase) {
+    measurements = measurements.filter((m) => isDateInPhase(m.date, activePhase));
+  }
 
   const goals = goalsSnap.docs.map((d) => {
     const g = d.data();
@@ -121,7 +141,7 @@ export async function GET(
     };
   });
 
-  const progressImages = imagesSnap.docs.map((d) => {
+  let progressImages = imagesSnap.docs.map((d) => {
     const img = d.data();
     return {
       id: d.id,
@@ -132,8 +152,13 @@ export async function GET(
       uploadedAt: toDate(img.uploadedAt),
     };
   });
+  if (activePhase) {
+    progressImages = progressImages.filter((img) =>
+      isDateInPhase(img.uploadedAt?.slice(0, 10) ?? null, activePhase)
+    );
+  }
 
-  const checkInScores = responsesSnap.docs.map((d) => {
+  let checkInScores = responsesSnap.docs.map((d) => {
     const r = d.data();
     const submittedAt = r.submittedAt?.toDate?.() ?? r.submittedAt;
     return {
@@ -143,6 +168,11 @@ export async function GET(
       score: typeof r.score === "number" ? r.score : 0,
     };
   });
+  if (activePhase) {
+    checkInScores = checkInScores.filter((c) =>
+      isDateInPhase(c.submittedAt?.slice(0, 10) ?? null, activePhase)
+    );
+  }
 
   const weekSet = new Set<string>();
   const grid: Record<string, Record<string, number>> = {};
@@ -191,12 +221,16 @@ export async function GET(
     const responses = (r.responses as Array<{ questionId: string; answer: string | number | string[] }>) ?? [];
     responsesByWeek.push({ weekKey, formId: r.formId as string, responses });
   }
-  const weeks = Array.from(weekSet).sort();
+  let weeks = Array.from(weekSet).sort();
+  if (activePhase) {
+    weeks = weeks.filter((w) => isWeekInPhase(w, activePhase));
+  }
   const questionProgressQuestions = Array.from(allQuestionIds).map((qid) => {
     const q = questionDocs.get(qid);
     return { id: qid, text: q?.text ?? qid };
   });
   for (const row of responsesByWeek) {
+    if (activePhase && !isWeekInPhase(row.weekKey, activePhase)) continue;
     const formQIds = questionIdsByForm.get(row.formId) ?? [];
     const scoringQuestions = formQIds
       .map((id) => questionDocs.get(id))
@@ -222,5 +256,16 @@ export async function GET(
       weeks: questionProgressWeeks,
       grid,
     },
+    phases,
+    phaseId: resolvedPhaseId,
+    activePhase: activePhase
+      ? {
+          id: activePhase.id,
+          label: activePhase.label,
+          phaseNumber: activePhase.phaseNumber,
+          startedOn: activePhase.startedOn,
+          endedOn: activePhase.endedOn,
+        }
+      : null,
   });
 }
