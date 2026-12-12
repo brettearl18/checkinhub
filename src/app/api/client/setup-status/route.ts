@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { requireClient } from "@/lib/api-auth";
 import { getAdminDb, isAdminConfigured } from "@/lib/firebase-admin";
 import { isValidHeightCm, parseHeightCm } from "@/lib/client-height";
+import { parseDateOfBirth } from "@/lib/client-dob";
 
 /**
  * GET /api/client/setup-status
  * Returns whether the client has completed first-time setup:
- * baseline measurement, progress photo, push notifications, height.
+ * baseline measurement, progress photo, push notifications, height, date of birth.
  */
 export async function GET(request: Request) {
   const authResult = await requireClient(request);
@@ -19,6 +20,7 @@ export async function GET(request: Request) {
       hasProgressPhoto: false,
       hasPushEnabled: false,
       hasHeight: false,
+      hasDateOfBirth: false,
     });
   }
 
@@ -43,12 +45,15 @@ export async function GET(request: Request) {
     db.collection("clients").doc(clientId!).get(),
   ]);
 
-  const heightCm = parseHeightCm(clientSnap.data()?.heightCm);
+  const clientData = clientSnap.data();
+  const heightCm = parseHeightCm(clientData?.heightCm);
+  const dateOfBirth = parseDateOfBirth(clientData?.dateOfBirth);
 
   return NextResponse.json({
     hasBaselineMeasurement: !measurementsSnap.empty,
     hasProgressPhoto: !photosSnap.empty,
     hasPushEnabled: !pushSnap.empty,
     hasHeight: isValidHeightCm(heightCm),
+    hasDateOfBirth: dateOfBirth != null,
   });
 }

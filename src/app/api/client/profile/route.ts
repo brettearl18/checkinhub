@@ -10,6 +10,7 @@ import {
 } from "@/lib/client-account-closure";
 import { fetchCycleProfile } from "@/lib/cycle-tracking-server";
 import { isValidHeightCm, normalizeHeightCmInput, parseHeightCm } from "@/lib/client-height";
+import { normalizeDateOfBirthInput, parseDateOfBirth } from "@/lib/client-dob";
 import {
   DEFAULT_WEATHER_CITY_ID,
   isWeatherCityId,
@@ -30,6 +31,7 @@ export async function GET(request: Request) {
       timezone: "Australia/Perth",
       weatherCity: DEFAULT_WEATHER_CITY_ID,
       heightCm: null,
+      dateOfBirth: null,
       profile: {},
       profilePersonalization: { quote: null, showQuote: false, colorTheme: "#daa450", icon: null },
       paymentStatus: null,
@@ -67,6 +69,7 @@ export async function GET(request: Request) {
   const portalAccessLimited = accountClosed || subscriptionAccessSuspended;
   const retentionUntil = accountClosed ? resolveDataRetentionUntil(data) : null;
   const heightCm = parseHeightCm(data.heightCm);
+  const dateOfBirth = parseDateOfBirth(data.dateOfBirth);
   const profile = {
     id: clientSnap.id,
     firstName: data.firstName ?? "",
@@ -76,6 +79,7 @@ export async function GET(request: Request) {
     timezone: data.timezone ?? "",
     weatherCity: isWeatherCityId(data.weatherCity) ? data.weatherCity : DEFAULT_WEATHER_CITY_ID,
     heightCm: isValidHeightCm(heightCm) ? heightCm : null,
+    dateOfBirth,
     profile: data.profile ?? {},
     profilePersonalization: data.profilePersonalization ?? {
       quote: null,
@@ -147,6 +151,18 @@ export async function PATCH(request: Request) {
         return NextResponse.json({ error: normalized.error }, { status: 400 });
       }
       update.heightCm = normalized.heightCm;
+    }
+  }
+
+  if (body.dateOfBirth !== undefined) {
+    if (body.dateOfBirth === null || body.dateOfBirth === "") {
+      update.dateOfBirth = null;
+    } else {
+      const normalized = normalizeDateOfBirthInput(body.dateOfBirth);
+      if (!normalized.ok) {
+        return NextResponse.json({ error: normalized.error }, { status: 400 });
+      }
+      update.dateOfBirth = normalized.dateOfBirth;
     }
   }
 

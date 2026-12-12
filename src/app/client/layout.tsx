@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { TimelineAnnouncementModal } from "@/components/client/TimelineAnnouncementModal";
 import { ClientHeightPromptModal } from "@/components/client/ClientHeightPromptModal";
+import { ClientDateOfBirthPromptModal } from "@/components/client/ClientDateOfBirthPromptModal";
 import { ClientPushPromptModal } from "@/components/client/ClientPushPromptModal";
 import { ClientPushForegroundListener } from "@/components/client/ClientPushForegroundListener";
 import { VanaBrandBar } from "@/components/client/VanaBrandBar";
@@ -306,6 +307,7 @@ export default function ClientLayout({
     >
       <TimelineAnnouncementModal userId={announcementUserId} />
       <ClientHeightPromptModal enabled={Boolean(user) && !portalAccessLimited} />
+      <ClientDateOfBirthPromptModal enabled={Boolean(user) && !portalAccessLimited} />
       <ClientPushPromptModal enabled={Boolean(user) && !portalAccessLimited} />
       <ClientPushForegroundListener enabled={Boolean(user) && !portalAccessLimited} />
       {/* Desktop sidebar */}

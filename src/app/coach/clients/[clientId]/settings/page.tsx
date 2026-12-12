@@ -26,6 +26,7 @@ interface ClientSettings {
   email: string;
   phone: string;
   heightCm: string;
+  dateOfBirth: string;
   timezone: string;
   status: string;
   scoringProfile: string;
@@ -54,6 +55,7 @@ const DEFAULT_SETTINGS: ClientSettings = {
   email: "",
   phone: "",
   heightCm: "",
+  dateOfBirth: "",
   timezone: "",
   status: "active",
   scoringProfile: "moderate",
@@ -268,6 +270,7 @@ export default function CoachClientSettingsPage() {
             email: data.email ?? "",
             phone: data.phone ?? "",
             heightCm: data.heightCm != null ? String(data.heightCm) : "",
+            dateOfBirth: typeof data.dateOfBirth === "string" ? data.dateOfBirth : "",
             timezone: data.timezone ?? "",
             status: data.status ?? "active",
             scoringProfile: typeof data.scoringProfile === "string" ? data.scoringProfile : "moderate",
@@ -465,6 +468,7 @@ export default function CoachClientSettingsPage() {
           email: form.email,
           phone: form.phone,
           heightCm: form.heightCm.trim() ? Number(form.heightCm) : null,
+          dateOfBirth: form.dateOfBirth.trim() || null,
           timezone: form.timezone,
           status: form.status,
           scoringProfile: form.scoringProfile || undefined,
@@ -634,6 +638,12 @@ export default function CoachClientSettingsPage() {
                 value={form.heightCm}
                 onChange={(e) => setForm((p) => ({ ...p, heightCm: e.target.value }))}
                 placeholder="e.g. 165"
+              />
+              <Input
+                label="Date of birth"
+                type="date"
+                value={form.dateOfBirth}
+                onChange={(e) => setForm((p) => ({ ...p, dateOfBirth: e.target.value }))}
               />
               <Input
                 label="Timezone (e.g. Australia/Perth)"

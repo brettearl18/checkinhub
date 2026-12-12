@@ -13,6 +13,7 @@ import {
 import type { ClientBadgeAwardMode } from "@/lib/badge-approval";
 import { resolveThresholds, SCORING_PROFILES, type ScoringProfileId } from "@/lib/scoring-utils";
 import { resolveAppBaseUrl } from "@/lib/app-url";
+import { normalizeDateOfBirthInput, parseDateOfBirth } from "@/lib/client-dob";
 
 function toIso(v: unknown): string | null {
   if (!v) return null;
@@ -39,6 +40,7 @@ export async function GET(
       email: "",
       phone: "",
       heightCm: null as number | null,
+      dateOfBirth: null as string | null,
       timezone: "",
       status: "active",
       trafficLightRedMax: 60,
@@ -79,6 +81,7 @@ export async function GET(
     email?: string;
     phone?: string;
     heightCm?: number | null;
+    dateOfBirth?: string | null;
     timezone?: string;
     status?: string;
     profile?: { preferences?: { checkInFrequency?: string; communication?: string } };
@@ -144,6 +147,7 @@ export async function GET(
 
   const { parseHeightCm, isValidHeightCm } = await import("@/lib/client-height");
   const heightCm = parseHeightCm(data.heightCm);
+  const dateOfBirth = parseDateOfBirth(data.dateOfBirth);
 
   return NextResponse.json({
     firstName: data.firstName ?? "",
@@ -151,6 +155,7 @@ export async function GET(
     email: data.email ?? "",
     phone: data.phone ?? "",
     heightCm: isValidHeightCm(heightCm) ? heightCm : null,
+    dateOfBirth,
     timezone: data.timezone ?? "",
     status: normalizeClientStatusForApi(data.status ?? "active"),
     trafficLightRedMax: redMax,
@@ -275,6 +280,17 @@ export async function PATCH(
         return NextResponse.json({ error: normalized.error }, { status: 400 });
       }
       clientUpdate.heightCm = normalized.heightCm;
+    }
+  }
+  if (body.dateOfBirth !== undefined) {
+    if (body.dateOfBirth === null || body.dateOfBirth === "") {
+      clientUpdate.dateOfBirth = null;
+    } else {
+      const normalized = normalizeDateOfBirthInput(body.dateOfBirth);
+      if (!normalized.ok) {
+        return NextResponse.json({ error: normalized.error }, { status: 400 });
+      }
+      clientUpdate.dateOfBirth = normalized.dateOfBirth;
     }
   }
   if (body.timezone !== undefined) clientUpdate.timezone = body.timezone;

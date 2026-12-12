@@ -41,6 +41,7 @@ interface Profile {
   timezone: string;
   weatherCity?: string;
   heightCm: number | null;
+  dateOfBirth: string | null;
   profile: Record<string, unknown>;
   profilePersonalization: { quote: string | null; showQuote: boolean; colorTheme: string; icon: string | null };
   cycleTrackingEnabled?: boolean;
@@ -78,6 +79,7 @@ export default function ClientProfilePage() {
     timezone: "",
     weatherCity: DEFAULT_WEATHER_CITY_ID as WeatherCityId,
     heightCm: "",
+    dateOfBirth: "",
   });
   const [measurements, setMeasurements] = useState<Measurement[]>([]);
   const [weightInput, setWeightInput] = useState("");
@@ -126,6 +128,7 @@ export default function ClientProfilePage() {
           ? data.weatherCity
           : DEFAULT_WEATHER_CITY_ID,
         heightCm: data.heightCm != null ? String(data.heightCm) : "",
+        dateOfBirth: typeof data.dateOfBirth === "string" ? data.dateOfBirth : "",
       });
     } catch {
       setError("Could not load profile.");
@@ -259,6 +262,7 @@ export default function ClientProfilePage() {
         }
         payload.heightCm = n;
       }
+      payload.dateOfBirth = form.dateOfBirth.trim() || null;
       const res = await fetchWithAuth("/api/client/profile", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -599,6 +603,13 @@ export default function ClientProfilePage() {
             value={form.heightCm}
             onChange={(e) => setForm((p) => ({ ...p, heightCm: e.target.value }))}
             placeholder="e.g. 165"
+          />
+          <Input
+            label="Date of birth"
+            type="date"
+            value={form.dateOfBirth}
+            onChange={(e) => setForm((p) => ({ ...p, dateOfBirth: e.target.value }))}
+            max={new Date().toISOString().slice(0, 10)}
           />
           <div>
             <label
